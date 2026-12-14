@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-temperament="steady">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy in Golemite</title>
+<meta name="description" content="In plain words: what Golemite does with what it sees and hears, what leaves your PC, what stays on it, and what this website collects.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<style>:root { --rune: #6fb3d9; }</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon-64.png" alt="" width="30" height="30">Golemite</a>
+    <nav aria-label="Site">
+      <a href="./#does">What it does</a>
+      <a href="./#characters">Characters</a>
+      <a href="./#price">Price</a>
+      <a href="./#faq">Questions</a>
+    </nav>
+    <a class="btn primary sm" href="https://github.com/shedris-ship-it/golemite-releases/releases/latest">Download</a>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap">
+    <span class="kicker">Privacy</span>
+    <h1>Privacy in Golemite</h1>
+    <p class="lead">This page says in plain words what Golemite does with what it sees and hears. The same summary is in the app: Settings, under App, &ldquo;What leaves this PC&rdquo;.</p>
+    <p class="updated">Last changed 14 December 2026, for Golemite 0.19.0.</p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>Golemite has no accounts and no tracking. The people who make Golemite receive nothing from your sessions: no screenshots, no sound, no conversations, no usage numbers.</li>
+      <li>You bring your own key for an AI service. During a session, what Golemite sees and hears goes straight from your PC to that service, on your key, and nowhere else.</li>
+      <li>Everything Golemite keeps (your keys, its notes about you, recaps, the list of past sessions, the log) stays on your PC.</li>
+    </ul>
+
+    <h2>What goes to the AI service, and when</h2>
+    <p>Only while a session is running:</p>
+    <ul>
+      <li><b>Pictures of the window or screen you picked.</b> Never any other window. In Workshop, Golemite only ever watches a window or screen you picked by hand, shows a badge while it looks, and looks away from password managers, banking pages, chat apps (WhatsApp, Discord, Slack, Teams and the like, where other people's messages are) and other private windows.</li>
+      <li><b>Your microphone's sound</b>, so it can hear you. Mute stops it.</li>
+      <li><b>What is said</b>, as text, so it can follow the conversation.</li>
+      <li><b>Your PC's sound</b>, only with &ldquo;Hear the game&rdquo; switched on.</li>
+      <li><b>The picked window's title</b>, when you watch something together, so it knows what is on. A title that looks private is never used.</li>
+      <li><b>Text you copied</b>, only when you ask for &ldquo;Explain what I copied&rdquo; in Workshop.</li>
+      <li><b>Your Golemite's personality</b>: the name you gave it, your notes on how it should be, and what you asked it to call you, so it can be that character.</li>
+    </ul>
+    <p>Which service that is depends on the brain you chose:</p>
+    <table>
+      <thead><tr><th>Brain</th><th>Where it goes</th></tr></thead>
+      <tbody>
+        <tr><td>Pebble (free) and Gemini Live</td><td>Google, on your Gemini API key</td></tr>
+        <tr><td>Claude</td><td>Anthropic, on your Anthropic key, and Deepgram for hearing and speaking. With a Google voice chosen, the words Golemite says also go to Google to be spoken.</td></tr>
+      </tbody>
+    </table>
+    <p>Before you press Start, Pebble and Gemini send nothing. With an Anthropic key saved, picking a window Golemite doesn't recognise sends one picture of it to Anthropic to name the game.</p>
+    <p>What each service does with what it receives is set by its own terms, which you accepted when you made your key.</p>
+
+    <h3>Free Google keys</h3>
+    <p>Pebble runs on Google's free tier. Under Google's Gemini API terms, on the free tier Google may use what is sent (and the answers) to improve its products, and people at Google may review some of it after it has been separated from your account and key. Google asks that nothing sensitive, confidential or personal is sent on the free tier. This does not apply once billing is turned on for the key's project, or to people in the European Economic Area, the United Kingdom and Switzerland, where Google applies its paid-tier terms to free use as well.</p>
+    <p>So on a free key, keep anything private off the window you share. The current terms are at <a href="https://ai.google.dev/gemini-api/terms">ai.google.dev/gemini-api/terms</a>.</p>
+
+    <h2>Looking things up</h2>
+    <p>With &ldquo;Look things up&rdquo; on (it is on by default; the switch is in Settings), a few search words taken from your question go to the game's own wiki, to Wikipedia, to Steam, or to Google on your key. Never a screenshot, the conversation, or anything about you.</p>
+
+    <h2>What the app contacts by itself</h2>
+    <ul>
+      <li><b>GitHub</b>, to check for a new version of Golemite and download it.</li>
+      <li><b>The Golemite Plus store (Polar)</b>, only if you entered a Plus key: the key and the store's public id are sent to check that the subscription is active.</li>
+      <li><b>A pack source</b>, only if you set one in Settings.</li>
+    </ul>
+
+    <h2>Buying Golemite Plus</h2>
+    <p>Golemite Plus is sold through <a href="https://polar.sh">Polar</a>. Buying happens on Polar's own pages, under Polar's privacy policy: Polar takes the payment, handles sales tax and gives you the license key. Golemite never sees your payment details. The app only ever sends Polar the key itself and the store's public id, to check that the subscription is active.</p>
+
+    <h2>What stays on your PC</h2>
+    <p>In Golemite's data folder (<code>%APPDATA%\golemite</code>):</p>
+    <ul>
+      <li>Your API keys and Plus key, encrypted by Windows.</li>
+      <li>Your settings and your Golemite's personality.</li>
+      <li>Notes Golemite keeps about how you play, inside jokes and session recaps (Golemite Plus). You can read, change and clear them under Your Golemite, Memory.</li>
+      <li>The list of past sessions: when, which game, how long, what it cost. With it, a count of your sessions together and a month's total of what paid sessions cost.</li>
+      <li>A log of warnings, with anything shaped like a key removed. It never holds screenshots or conversations.</li>
+      <li>Voice samples you played, so hearing one again sends nothing.</li>
+    </ul>
+    <p>Screenshots are held in memory only and are never written to disk.</p>
+    <p>To delete all of it at once, open Settings, App, &ldquo;What leaves this PC&rdquo; and press <b>Erase everything kept on this PC</b>. It asks once more, deletes everything in the list above, takes a Plus key off the PC (the subscription itself is not cancelled) and starts Golemite again as new. Uninstalling Golemite leaves the folder in place, so that a reinstall remembers you: erase first, or delete the folder by hand, if you want nothing left.</p>
+    <p>A backup is only made when you ask for one (Settings, App, &ldquo;What leaves this PC&rdquo;, <b>Save a backup</b>). It is one file, saved where you choose, holding your Golemite's personality, your settings, its notes about you and the count of your sessions together, in plain text. Your keys are never in it. Golemite sends it nowhere; where it goes after that is up to you.</p>
+
+    <h2>The clipboard</h2>
+    <p>Golemite reads the clipboard in three cases only: while setup is waiting for you to copy a Gemini key, after you press &ldquo;Get Golemite Plus&rdquo; while it waits for the Plus key, and when you ask it to explain what you copied. In the first two it uses only text shaped exactly like the key it is waiting for.</p>
+
+    <h2>Children</h2>
+    <p>Golemite is a tool for people old enough to make their own account with the AI service they use. Those services set their own minimum ages.</p>
+
+    <h2>This website</h2>
+    <ul>
+      <li>This site sets no cookies and has no analytics, no ads and no trackers. Its fonts and pictures are served from the site itself.</li>
+      <li>It is hosted on GitHub Pages. GitHub logs the IP address of visitors to sites it hosts, for security purposes, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+      <li>To show the newest version next to the download button, the page asks GitHub once for the latest Golemite release. The download itself comes from GitHub too.</li>
+    </ul>
+
+    <h2>Changes</h2>
+    <p>If what Golemite sends or keeps changes, this page and the summary in the app change with it, and the release notes say so.</p>
+
+    <h2 data-contact hidden>Questions</h2>
+    <p data-contact hidden>Write to <span data-support></span>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="./"><img src="img/icon-64.png" alt="" width="24" height="24">Golemite</a>
+      <a href="./">Home</a>
+      <a href="https://github.com/shedris-ship-it/golemite-releases/releases">All releases</a>
+      <a href="./#price">Price</a>
+      <a href="./#help">Help</a>
+    </div>
+    <p>Game and app names belong to their owners. Golemite is not affiliated with them or endorsed by them, or by Anthropic, Google or Deepgram. Golemite Plus is sold through Polar.</p>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script>
+(function () {
+  var mail = String((window.GOLEMITE_SITE || {}).supportEmail || "");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return;
+  document.querySelectorAll("[data-support]").forEach(function (n) {
+    var a = document.createElement("a");
+    a.href = "mailto:" + mail;
+    a.textContent = mail;
+    n.appendChild(a);
+  });
+  document.querySelectorAll("[data-contact]").forEach(function (n) { n.hidden = false; });
+})();
+</script>
+</body>
+</html>

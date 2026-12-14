@@ -1,0 +1,174 @@
+/* The Golemite mascot (drawing in src/renderer/golem.ts). Loaded by the main window and the mini window.
+   Cheap on purpose: no filters, no blur, and only transforms and opacity are animated. */
+.golem {
+  --s-hi: #cbc2b1; --s-hi2: #a99f8f; --s-mid: #8e8576; --s-lo: #585146; --carve: #47413a;
+  --hot: color-mix(in srgb, var(--rune) 78%, #fff);
+}
+.golem[data-t=gruff] { --s-hi: #c4b49c; --s-hi2: #a39480; --s-mid: #877a69; --s-lo: #4e463b; --carve: #3d362d; }
+.golem[data-t=cheeky] { --s-hi: #c5caa9; --s-hi2: #a3a98a; --s-mid: #888e70; --s-lo: #4e5440; --carve: #3d4332; }
+.golem[data-t=hype] { --s-hi: #dccbc5; --s-hi2: #b8a6a1; --s-mid: #9b8b87; --s-lo: #605453; --carve: #4d4241; }
+.golem[data-t=sage] { --s-hi: #c6c4d4; --s-hi2: #a4a2b6; --s-mid: #87859b; --s-lo: #514f64; --carve: #403e52; }
+.golem[data-t=righteous] { --s-hi: #e4decd; --s-hi2: #c2bba8; --s-mid: #a9a18f; --s-lo: #6b6454; --carve: #585142; }
+.golem[data-t=bard] { --s-hi: #d1c8b2; --s-hi2: #b0a791; --s-mid: #938b77; --s-lo: #5b5547; --carve: #474237; }
+.golem[data-t=wicked] { --s-hi: #9a919f; --s-hi2: #7a7281; --s-mid: #5d5766; --s-lo: #2d2934; --carve: #1d1a22; }
+
+/* Stone looks (Golemite Plus): the same golem in another stone. After the temperaments, so the look wins. */
+.golem[data-stone=obsidian] { --s-hi: #77748a; --s-hi2: #55526a; --s-mid: #383544; --s-lo: #16151c; --carve: #0b0a10; }
+.golem[data-stone=crystal] { --s-hi: #e6dcfa; --s-hi2: #bfa9ea; --s-mid: #9580cf; --s-lo: #51407f; --carve: #3d2f63; }
+.golem[data-stone=ember] { --s-hi: #85706b; --s-hi2: #64514d; --s-mid: #493a37; --s-lo: #201716; --carve: #f0702c; }
+.golem[data-stone=moss] { --s-hi: #bccba2; --s-hi2: #96a97d; --s-mid: #758960; --s-lo: #3f4d34; --carve: #303c27; }
+.golem[data-stone=gold] { --s-hi: #f6e2a0; --s-hi2: #dcbd66; --s-mid: #ba9440; --s-lo: #6f5420; --carve: #574019; }
+.golem[data-stone=frost] { --s-hi: #e8f4f9; --s-hi2: #c0dcea; --s-mid: #97c0d3; --s-lo: #4f7b92; --carve: #3d6479; }
+.golem[data-stone=ember] .crack { opacity: 1; }
+
+.golem .s-hi { stop-color: var(--s-hi); }
+.golem .s-hi2 { stop-color: var(--s-hi2); }
+.golem .s-mid { stop-color: var(--s-mid); }
+.golem .s-lo { stop-color: var(--s-lo); }
+.golem .rune-stop { stop-color: var(--rune); }
+
+/* costume parts: only the current temperament's are drawn */
+.golem .only { display: none; }
+.golem[data-t=steady] .only.steady, .golem[data-t=gruff] .only.gruff, .golem[data-t=cheeky] .only.cheeky, .golem[data-t=hype] .only.hype,
+.golem[data-t=sage] .only.sage, .golem[data-t=righteous] .only.righteous, .golem[data-t=bard] .only.bard, .golem[data-t=wicked] .only.wicked { display: inline; }
+.golem[data-t=sage] .pebbles, .golem[data-t=hype] .pebbles, .golem[data-t=bard] .pebbles, .golem[data-t=wicked] .mosses, .golem[data-t=righteous] .mosses { display: none; }
+
+/* stone details */
+.golem .crack { fill: none; stroke: var(--carve); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.golem .speckles { fill: var(--carve); opacity: .5; }
+.golem .rim { stroke: var(--rune); stroke-width: 1.4; stroke-linecap: round; opacity: .38; transition: opacity .4s; }
+.golem .moss { fill: #6f8f4a; }
+.golem .moss-hi { fill: none; stroke: #9cbf68; stroke-width: .9; stroke-linecap: round; }
+.golem[data-t=cheeky] .moss { fill: #5f8a3c; }
+.golem[data-t=sage] .moss { fill: #6d8a86; }
+.golem[data-t=sage] .moss-hi { stroke: #a5c7c1; }
+.golem .sprout path { fill: none; stroke: #5f8a3c; stroke-width: 1.3; stroke-linecap: round; }
+.golem .sprout .leaf { fill: #8fc15a; stroke: #5f8a3c; stroke-width: .6; }
+.golem .sprout { transform-box: fill-box; transform-origin: 40% 100%; animation: sway 5s steps(20) infinite; }
+
+/* the rune in its chest */
+.golem .core-glow { opacity: .8; transition: opacity .4s; }
+.golem .socket { fill: #17120f; opacity: .42; }
+.golem .glow-crack { fill: none; stroke: var(--rune); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; opacity: .5; transition: opacity .4s; }
+.golem .rune-mark path { stroke: var(--hot); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.golem .rune-mark { transition: opacity .4s; }
+
+/* face */
+.golem .eye { fill: var(--hot); transform-box: fill-box; transform-origin: center; transition: transform .35s var(--ease, ease), fill .4s; }
+.golem .eye-glow { opacity: .6; transition: opacity .4s; }
+.golem .eyes-happy, .golem .eyes-dizzy { display: none; stroke: var(--hot); }
+.golem .brows { stroke: var(--carve); stroke-width: 2.6; stroke-linecap: round; transition: transform .4s var(--ease, ease); }
+.golem .mouth { stroke: var(--carve); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+.golem .mouth .fill, .golem .mouth .fill.only { fill: var(--carve); stroke: none; }
+.golem .mouth .teeth { stroke: var(--s-hi); stroke-width: .9; }
+.golem[data-t=hype] .eye { y: 30.6px; height: 5px; rx: 2.3px; }
+.golem[data-t=cheeky] .eye:first-child { y: 29.6px; height: 6.4px; rx: 3px; }
+.golem[data-t=cheeky] .eye:last-child { x: 65.4px; width: 5.2px; }
+.golem[data-t=wicked] .eye { y: 32.1px; height: 2.6px; }
+.golem[data-t=sage] .eye { y: 32px; height: 2.6px; }
+.golem[data-t=righteous] .eye { y: 31px; height: 4.2px; rx: 1.9px; }
+.golem[data-t=bard] .eye { y: 31.2px; height: 3.9px; }
+
+/* poses */
+.golem .arm { transition: transform .5s var(--ease, ease); }
+.golem[data-t=hype] .arm.left { transform: translate(5px, -27px); }
+.golem[data-t=hype] .arm.right { transform: translate(-5px, -27px); }
+.golem[data-t=wicked] .arm.left { transform: translate(18px, 23px); }
+.golem[data-t=wicked] .arm.right { transform: translate(-18px, 23px); }
+.golem[data-t=gruff] .arm.left { transform: translate(7px, 16px); }
+.golem[data-t=gruff] .arm.right { transform: translate(-7px, 16px); }
+.golem[data-t=cheeky] .arm.left { transform: translate(3px, 12px); }
+.golem[data-t=cheeky] .arm.right { transform: translate(-3px, 12px); }
+.golem[data-t=bard] .arm.right { transform: translate(2px, -13px); }
+
+/* costumes */
+.golem .hat-brim { fill: #4f4330; }
+.golem .hat-crown { fill: #6e5d40; }
+.golem .hat-dent { fill: #564830; }
+.golem .hat-band { fill: var(--rune); }
+.golem .scar { fill: none; stroke: var(--carve); stroke-width: 1.5; stroke-linecap: round; }
+.golem .ear-in { fill: var(--s-lo); opacity: .7; }
+.golem .shroom-stem { fill: #e9dfc6; }
+.golem .shroom-cap { fill: #c9563f; }
+.golem .shroom-dot { fill: #f4ecd8; }
+.golem .headband path { fill: var(--rune); }
+.golem .headband .tail { fill: color-mix(in srgb, var(--rune) 72%, #000); transform-box: fill-box; transform-origin: 0 50%; animation: flutter 2.5s steps(10) infinite; }
+.golem .blush { fill: var(--rune); opacity: .45; }
+.golem .sparkles path { fill: var(--hot); }
+.golem .specs { stroke: #ecd9a0; stroke-width: 1.1; stroke-linecap: round; }
+.golem .crystal { fill: color-mix(in srgb, var(--rune) 62%, #fff); stroke: color-mix(in srgb, var(--rune) 80%, #1d1830); stroke-width: .7; stroke-linejoin: round; }
+.golem .beard { fill: #e6e0d4; }
+.golem .beard-line { fill: none; stroke: #aaa292; stroke-width: .9; stroke-linecap: round; }
+.golem .plume, .golem .pennant { fill: #d2473f; }
+.golem .pennant { transform-box: fill-box; transform-origin: 0 50%; animation: flutter 2.5s steps(10) infinite; }
+.golem .shield-face { fill: #26365a; }
+.golem .shield-rune { fill: none; stroke: #f4d67c; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.golem .cap-top { fill: color-mix(in srgb, var(--rune) 58%, #10202a); }
+.golem .cap-band { fill: color-mix(in srgb, var(--rune) 30%, #10202a); }
+.golem .feather { fill: #f3eee1; stroke: #b5ad9b; stroke-width: .7; transform-box: fill-box; transform-origin: 0% 100%; animation: feather 3.75s steps(15) infinite; }
+.golem .ruff ellipse { fill: #f1ede4; stroke: #b8b1a2; stroke-width: .6; }
+.golem .ruff path { stroke: #b8b1a2; stroke-width: .7; }
+.golem .notes { fill: var(--rune); stroke: var(--rune); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.golem .cape { fill: color-mix(in srgb, var(--rune) 14%, #1d1722); }
+.golem .cape-collar { fill: color-mix(in srgb, var(--rune) 62%, #1a0b10); }
+.golem .cape-lining { stroke: color-mix(in srgb, var(--rune) 55%, #1d1722); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.golem .horns path { fill: #3b2c30; }
+.golem .horns .horn-tip { fill: var(--rune); }
+
+/* life
+   The idle loops are slow and small, so they move in steps on one shared beat of 8 a second instead of
+   60 frames a second. It looks the same (each step is a fraction of a pixel) and the drawing is redone
+   8 times a second, not 60. Speaking and reactions stay smooth: they are short. */
+.golem .aura { transition: opacity .6s; }
+.golem .head { animation: head-bob 5s steps(20) infinite; transform-origin: 60px 40px; }
+.golem .body { animation: breathe 5s steps(20) infinite; transform-origin: 60px 104px; }
+.golem .fist.left { animation: float-l 5s steps(20) infinite; }
+.golem .fist.right { animation: float-r 5s steps(20) infinite; }
+.golem .pebble { animation: orbit 7.5s steps(30) infinite; transform-box: fill-box; transform-origin: center; }
+.golem .p2 { animation-delay: -2.25s; animation-duration: 10s; animation-timing-function: steps(40); }
+.golem .p3 { animation-delay: -4s; animation-duration: 5s; animation-timing-function: steps(20); }
+.golem .zz { opacity: 0; fill: var(--muted); font: 700 11px "Inter", sans-serif; transition: opacity .4s; }
+/* each temperament carries itself differently */
+.golem[data-t=cheeky] .head { animation: head-tilt 3.5s steps(14) infinite; }
+.golem[data-t=hype] .body { animation: bounce 1.75s steps(7) infinite; }
+.golem[data-t=hype] .head { animation-duration: 1.75s; animation-timing-function: steps(7); }
+.golem[data-t=wicked] .head, .golem[data-t=wicked] .body, .golem[data-t=sage] .head, .golem[data-t=sage] .body { animation-duration: 7.5s; animation-timing-function: steps(30); }
+.golem[data-t=gruff] .head { animation-name: none; }
+
+.mascot.talk .golem .mouth { stroke: var(--hot); animation: speak .22s ease-in-out infinite alternate; }
+.mascot.talk .golem .mouth .fill { fill: var(--hot); }
+.mascot.talk .golem .mouth .teeth { stroke: var(--carve); }
+.mascot.talk .golem .brows { transform: translateY(-.8px); }
+.mascot.talk .golem .eye, .mascot.watch .golem .eye { animation: blink 6s infinite; }
+.mascot.talk .golem .core-glow { animation: glow .45s ease-in-out infinite alternate; }
+.mascot.talk .golem .head { animation: talk-bob .9s ease-in-out infinite; }
+.mascot.talk .golem .rim { opacity: .6; }
+.mascot.sleep .golem .brows { transform: translateY(1.2px); }
+.mascot.sleep .golem .eye { transform: scaleY(.18); fill: var(--carve); }
+.mascot.sleep .golem .eye-glow { opacity: 0; }
+.mascot.sleep .golem .rune-mark { opacity: .4; }
+.mascot.sleep .golem .core-glow { opacity: .14; }
+.mascot.sleep .golem .glow-crack { opacity: .12; }
+.mascot.sleep .golem .aura { opacity: .25; }
+.mascot.sleep .golem .rim { opacity: .08; }
+.mascot.sleep .golem .head { animation-duration: 7.5s; animation-timing-function: steps(30); }
+.mascot.sleep .golem .zz { opacity: 1; animation: zz 3.75s steps(15) infinite; }
+/* a portrait that holds still (the rune picker draws eight of them) */
+.mascot.still .golem *, .mascot.still .golem { animation: none !important; }
+
+@keyframes speak { from { transform: scale(.8, .7); } to { transform: scale(1.08, 1.7); } }
+@keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes head-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2.4px) rotate(-1deg); } }
+@keyframes head-tilt { 0%, 100% { transform: rotate(-5deg); } 50% { transform: translateY(-1.5px) rotate(4deg); } }
+@keyframes talk-bob { 0%, 100% { transform: translateY(-1px) rotate(1deg); } 50% { transform: translateY(-3px) rotate(-1.5deg); } }
+@keyframes float-l { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-1px, -3px); } }
+@keyframes float-r { 0%, 100% { transform: translate(0, -1px); } 50% { transform: translate(1px, 2px); } }
+@keyframes orbit { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(1px, -4px) rotate(14deg); } }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes glow { from { opacity: .5; } to { opacity: 1; } }
+@keyframes zz { 0%, 100% { transform: translate(0, 0); opacity: .9; } 50% { transform: translate(3px, -4px); opacity: .4; } }
+@keyframes feather { 50% { transform: rotate(-6deg); } }
+@keyframes flutter { 50% { transform: skewY(-7deg) scaleX(.94); } }
+@keyframes sway { 50% { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) { .golem *, .golem { animation: none !important; } }
