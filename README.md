@@ -8,7 +8,7 @@ Plain files, no build step: what is here is what is served.
 | --- | --- |
 | `index.html` | The home page: what Golemite does, the characters, the price, questions |
 | `privacy.html` | The privacy page, the same promises as `PRIVACY.md` in the app |
-| `js/config.js` | The Plus checkout link, the customer portal link and the support email. An empty checkout link shows as "Opening soon". The email is also written into `index.html` and `privacy.html`, so change it in all three |
+| `js/config.js` | The Plus checkout link, the customer portal link and the support email. All three are also written straight into `index.html` (and the email into `privacy.html`) so they show without JavaScript: change them in both places |
 | `js/site.js` | The character picker, the newest download (asked of GitHub's API), the Plus button |
 | `js/golem.js`, `css/golem.css` | The mascot, taken from the app (`src/renderer/golem.ts`, `static/golem.css`) so the site draws the same golem |
 | `fonts/` | Inter, under the SIL Open Font License (`fonts/LICENSE.txt`) |

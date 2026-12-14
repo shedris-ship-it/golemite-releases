@@ -127,11 +127,11 @@
   }
 
   // ---- Golemite Plus: the button is live once the store is ----
+  // The page already carries the live link; the config can move it without touching the page.
   var buy = byId("plusBuy");
   if (buy && /^https:\/\//.test(config.checkoutUrl || "")) {
     buy.href = config.checkoutUrl;
     buy.removeAttribute("aria-disabled");
-    buy.textContent = "Get Golemite Plus";
   }
   document.querySelectorAll("[data-portal]").forEach(function (a) {
     if (/^https:\/\//.test(config.portalUrl || "")) a.href = config.portalUrl;
