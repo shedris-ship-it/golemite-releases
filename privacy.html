@@ -109,8 +109,8 @@
     <h2>Changes</h2>
     <p>If what Golemite sends or keeps changes, this page and the summary in the app change with it, and the release notes say so.</p>
 
-    <h2 data-contact hidden>Questions</h2>
-    <p data-contact hidden>Write to <span data-support></span>.</p>
+    <h2>Questions</h2>
+    <p>Write to <span data-support><a href="mailto:GolemiteSupport@gmail.com">GolemiteSupport@gmail.com</a></span>.</p>
   </div>
 </main>
 
@@ -135,6 +135,7 @@
     var a = document.createElement("a");
     a.href = "mailto:" + mail;
     a.textContent = mail;
+    n.textContent = "";
     n.appendChild(a);
   });
   document.querySelectorAll("[data-contact]").forEach(function (n) { n.hidden = false; });

@@ -6,5 +6,5 @@ window.GOLEMITE_SITE = {
   // Polar's customer portal for the live store, where a subscriber cancels.
   portalUrl: "",
   // Where people write for help. Empty: the help card points at GitHub only.
-  supportEmail: "",
+  supportEmail: "GolemiteSupport@gmail.com",
 };
