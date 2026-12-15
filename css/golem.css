@@ -11,6 +11,14 @@
 .golem[data-t=righteous] { --s-hi: #e4decd; --s-hi2: #c2bba8; --s-mid: #a9a18f; --s-lo: #6b6454; --carve: #585142; }
 .golem[data-t=bard] { --s-hi: #d1c8b2; --s-hi2: #b0a791; --s-mid: #938b77; --s-lo: #5b5547; --carve: #474237; }
 .golem[data-t=wicked] { --s-hi: #9a919f; --s-hi2: #7a7281; --s-mid: #5d5766; --s-lo: #2d2934; --carve: #1d1a22; }
+.golem[data-t=eldritch] { --s-hi: #8f86b4; --s-hi2: #6c6494; --s-mid: #4b4470; --s-lo: #1f1a38; --carve: #120e24; }
+.golem[data-t=stack] { --s-hi: #d3c6a2; --s-hi2: #b3a580; --s-mid: #968a68; --s-lo: #5a5139; --carve: #453d2a; }
+.golem[data-t=salty] { --s-hi: #cfcac0; --s-hi2: #aeaaa0; --s-mid: #908c83; --s-lo: #56534d; --carve: #413e39; }
+.golem[data-t=meemaw] { --s-hi: #e2d3d3; --s-hi2: #c2b0b3; --s-mid: #a59396; --s-lo: #655659; --carve: #524548; }
+.golem[data-t=don] { --s-hi: #e3e1dc; --s-hi2: #c2c0bb; --s-mid: #a3a19c; --s-lo: #5f5d5a; --carve: #48464a; }
+.golem[data-t=narrator] { --s-hi: #ddd0bb; --s-hi2: #bcae98; --s-mid: #9f927d; --s-lo: #5f5546; --carve: #4a4135; }
+.golem[data-t=crashout] { --s-hi: #b9bcc6; --s-hi2: #9a9da8; --s-mid: #7c7f8a; --s-lo: #44464f; --carve: #33353d; }
+.golem[data-t=stoner] { --s-hi: #dccfae; --s-hi2: #bcae8c; --s-mid: #9f9272; --s-lo: #5f5540; --carve: #4a4130; }
 
 /* Stone looks (Golemite Plus): the same golem in another stone. After the temperaments, so the look wins. */
 .golem[data-stone=obsidian] { --s-hi: #77748a; --s-hi2: #55526a; --s-mid: #383544; --s-lo: #16151c; --carve: #0b0a10; }
@@ -30,10 +38,78 @@
 /* costume parts: only the current temperament's are drawn */
 .golem .only { display: none; }
 .golem[data-t=steady] .only.steady, .golem[data-t=gruff] .only.gruff, .golem[data-t=cheeky] .only.cheeky, .golem[data-t=hype] .only.hype,
-.golem[data-t=sage] .only.sage, .golem[data-t=righteous] .only.righteous, .golem[data-t=bard] .only.bard, .golem[data-t=wicked] .only.wicked { display: inline; }
-.golem[data-t=sage] .pebbles, .golem[data-t=hype] .pebbles, .golem[data-t=bard] .pebbles, .golem[data-t=wicked] .mosses, .golem[data-t=righteous] .mosses { display: none; }
+.golem[data-t=sage] .only.sage, .golem[data-t=righteous] .only.righteous, .golem[data-t=bard] .only.bard, .golem[data-t=wicked] .only.wicked,
+.golem[data-t=eldritch] .only.eldritch, .golem[data-t=stack] .only.stack, .golem[data-t=salty] .only.salty, .golem[data-t=meemaw] .only.meemaw,
+.golem[data-t=don] .only.don, .golem[data-t=narrator] .only.narrator, .golem[data-t=crashout] .only.crashout, .golem[data-t=stoner] .only.stoner { display: inline; }
+.golem[data-t=sage] .pebbles, .golem[data-t=hype] .pebbles, .golem[data-t=bard] .pebbles, .golem[data-t=wicked] .mosses, .golem[data-t=righteous] .mosses,
+.golem[data-t=eldritch] .mosses, .golem[data-t=stack] .mosses, .golem[data-t=salty] .mosses, .golem[data-t=meemaw] .mosses, .golem[data-t=meemaw] .pebbles,
+.golem[data-t=bard] .mosses.on-body, .golem[data-t=righteous] .pebbles .p2, .golem[data-t=wicked] .pebbles .p1, .golem[data-t=wicked] .pebbles .p2, .golem[data-t=eldritch] .fist .crack { display: none; }
 
 /* stone details */
+.golem .st { stroke: color-mix(in srgb, var(--carve) 70%, #000); stroke-width: .8; stroke-linejoin: round; }
+.golem .edge-hi { fill: none; stroke: #fff; stroke-width: .8; stroke-linecap: round; opacity: .26; }
+.golem .facet-hi { fill: #fff; opacity: .16; }
+.golem .facet-lo { fill: #000; opacity: .2; }
+.golem .shade { fill: #000; opacity: .2; }
+.golem .gloss { fill: none; stroke: #fff; stroke-width: 1; stroke-linecap: round; opacity: .28; }
+.golem .gloss-fill { fill: #fff; opacity: .13; }
+.golem .hat-shade { display: none; fill: #000; opacity: .24; }
+.golem[data-t=gruff] .hat-shade, .golem[data-t=righteous] .hat-shade, .golem[data-t=salty] .hat-shade, .golem[data-t=bard] .hat-shade, .golem[data-t=meemaw] .hat-shade { display: inline; }
+.golem .rim.kick { opacity: .16; stroke-width: 1.1; }
+.golem .rim.under { opacity: .3; stroke-width: 1.2; }
+.golem .moss-lo { fill: #3f5a2a; opacity: .7; }
+.golem .eye-sockets { fill: #000; opacity: .2; }
+.golem .eye-glints rect { fill: #fff; opacity: .85; transform-box: fill-box; transform-origin: center; }
+.mascot.sleep .golem .eye-glints, .golem[data-t=wicked] .eye-glints { display: none; }
+.mascot.talk .golem .eye-glints rect, .mascot.watch .golem .eye-glints rect { animation: blink 6s infinite; }
+.golem .strata { fill: none; stroke: #000; stroke-width: .8; opacity: .1; stroke-linecap: round; }
+.golem .strata-hi { fill: none; stroke: #fff; stroke-width: .6; opacity: .1; stroke-linecap: round; }
+.golem .sigil circle:first-child { fill: none; stroke: var(--carve); stroke-width: .8; stroke-dasharray: 3.4 2.2; opacity: .55; }
+.golem .sigil .sigil-dot { fill: var(--hot); opacity: .75; }
+.golem[data-t=eldritch] .sigil { display: none; }
+.golem .tufts { fill: none; stroke: #6f8f4a; stroke-width: .9; stroke-linecap: round; }
+.golem[data-t=wicked] .tufts, .golem[data-t=eldritch] .tufts, .golem[data-t=stack] .tufts, .golem[data-t=salty] .tufts, .golem[data-t=meemaw] .tufts, .golem[data-t=righteous] .tufts { display: none; }
+.golem .vine > path:first-child { fill: none; stroke: #5f8a3c; stroke-width: 1.1; stroke-linecap: round; }
+.golem .vine .leaf { fill: #8fc15a; stroke: #5f8a3c; stroke-width: .5; stroke-linejoin: round; }
+.golem .cord { fill: none; stroke: #2b2620; stroke-width: .8; stroke-linecap: round; }
+.golem .necklace .cord { stroke: #5a4630; }
+.golem .necklace .tooth { fill: #efe8d2; stroke: #9a927c; stroke-width: .35; stroke-linejoin: round; }
+.golem .chin-cord { fill: none; stroke: #2b2620; stroke-width: .7; stroke-linecap: round; opacity: .75; }
+.golem .rope .rope-line { fill: none; stroke: #b59a6a; stroke-width: 1.9; stroke-linecap: round; stroke-dasharray: 1.6 .5; }
+.golem .rope .rope-lo { fill: none; stroke: #000; stroke-width: 1.6; opacity: .25; }
+.golem .rope .rope-tail { fill: none; stroke: #b59a6a; stroke-width: 1.2; stroke-linecap: round; }
+.golem .rope .rope-knot { fill: #c9ad78; stroke: #7d6942; stroke-width: .5; }
+.golem .rope .scroll { fill: #efe6cf; stroke: #a8996f; stroke-width: .5; }
+.golem .rope .scroll-end { fill: none; stroke: #a8996f; stroke-width: .5; }
+.golem .rope .scroll-tie { fill: none; stroke: var(--rune); stroke-width: 1.1; }
+.golem .medal .ribbon { fill: none; stroke: var(--rune); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.golem .medal .medal-star { fill: #fff6d0; }
+.golem .lute .lute-hole { fill: #3a2410; }
+.golem .yarn .ball { fill: var(--rune); stroke: color-mix(in srgb, var(--rune) 55%, #3a1626); stroke-width: .6; }
+.golem .yarn .wrap { fill: none; stroke: color-mix(in srgb, var(--rune) 55%, #3a1626); stroke-width: .5; stroke-linecap: round; opacity: .8; }
+.golem .yarn .needle { fill: none; stroke: #cfd4d9; stroke-width: .9; stroke-linecap: round; }
+.golem .yarn .needle-end { fill: #e9edf0; }
+.golem .orb .orb-ball { fill: #170d12; stroke: color-mix(in srgb, var(--rune) 60%, #000); stroke-width: .7; }
+.golem .orb .orb-core { fill: var(--hot); animation: glow 2.5s steps(10) infinite alternate; }
+.golem .hero-cape > path:first-child { fill: #a8342e; stroke: #6e1f1b; stroke-width: .8; stroke-linejoin: round; }
+.golem .lute .lute-body { fill: #a8743a; stroke: #5d3d1c; stroke-width: .9; }
+.golem .lute .lute-neck { fill: none; stroke: #5d3d1c; stroke-width: 2.8; stroke-linecap: round; }
+.golem .lute .lute-head { fill: none; stroke: #5d3d1c; stroke-width: 3.2; stroke-linecap: round; }
+.golem .lute .lute-peg { fill: none; stroke: #d9c9a0; stroke-width: 1; stroke-linecap: round; }
+.golem .lute .lute-string { fill: none; stroke: #e9dfc6; stroke-width: .4; opacity: .8; }
+.golem .name-patch { fill: #f4efe6; stroke: #b8500f; stroke-width: .35; }
+.golem .name-line { fill: none; stroke: #413e39; stroke-width: .6; stroke-linecap: round; }
+.golem .pencil { fill: none; stroke: #f2c94c; stroke-width: 1.5; stroke-linecap: round; }
+.golem .pencil-tip { fill: none; stroke: #413e39; stroke-width: 1.1; stroke-linecap: round; }
+.golem[data-t=stack] .eye-sockets { display: none; }
+.golem .ground-light { opacity: .3; transition: opacity .4s; }
+.golem .mote { fill: var(--hot); animation: mote 5s steps(20) infinite; }
+.golem .mote.m2 { animation-duration: 7.5s; animation-timing-function: steps(30); animation-delay: -2s; }
+.golem .mote.m3 { animation-duration: 10s; animation-timing-function: steps(40); animation-delay: -5s; }
+.golem .mote.m4 { animation-delay: -3s; }
+.golem .socket-lo { fill: none; stroke: #fff; stroke-width: .8; stroke-linecap: round; opacity: .2; }
+.golem .socket-hi { fill: none; stroke: #000; stroke-width: 1; stroke-linecap: round; opacity: .32; }
+.golem .rune-mark path.under { stroke: var(--rune); stroke-width: 4.4; opacity: .3; }
 .golem .crack { fill: none; stroke: var(--carve); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
 .golem .speckles { fill: var(--carve); opacity: .5; }
 .golem .rim { stroke: var(--rune); stroke-width: 1.4; stroke-linecap: round; opacity: .38; transition: opacity .4s; }
@@ -54,7 +130,7 @@
 .golem .rune-mark { transition: opacity .4s; }
 
 /* face */
-.golem .eye { fill: var(--hot); transform-box: fill-box; transform-origin: center; transition: transform .35s var(--ease, ease), fill .4s; }
+.golem .eye { fill: color-mix(in srgb, var(--rune) 58%, #fff); stroke: var(--rune); stroke-width: .55; paint-order: stroke; transform-box: fill-box; transform-origin: center; transition: transform .35s var(--ease, ease), fill .4s; }
 .golem .eye-glow { opacity: .6; transition: opacity .4s; }
 .golem .eyes-happy, .golem .eyes-dizzy { display: none; stroke: var(--hot); }
 .golem .brows { stroke: var(--carve); stroke-width: 2.6; stroke-linecap: round; transition: transform .4s var(--ease, ease); }
@@ -62,12 +138,18 @@
 .golem .mouth .fill, .golem .mouth .fill.only { fill: var(--carve); stroke: none; }
 .golem .mouth .teeth { stroke: var(--s-hi); stroke-width: .9; }
 .golem[data-t=hype] .eye { y: 30.6px; height: 5px; rx: 2.3px; }
-.golem[data-t=cheeky] .eye:first-child { y: 29.6px; height: 6.4px; rx: 3px; }
-.golem[data-t=cheeky] .eye:last-child { x: 65.4px; width: 5.2px; }
+.golem[data-t=cheeky] .eye:first-of-type { y: 29.6px; height: 6.4px; rx: 3px; }
+.golem[data-t=cheeky] .eye:last-of-type { x: 65.4px; width: 5.2px; }
 .golem[data-t=wicked] .eye { y: 32.1px; height: 2.6px; }
 .golem[data-t=sage] .eye { y: 32px; height: 2.6px; }
 .golem[data-t=righteous] .eye { y: 31px; height: 4.2px; rx: 1.9px; }
 .golem[data-t=bard] .eye { y: 31.2px; height: 3.9px; }
+.golem[data-t=eldritch] .eyes .eye { y: 31.9px; height: 2.8px; }
+.golem[data-t=stack] .eye:first-of-type { x: 49.4px; width: 5.2px; y: 30.8px; height: 4.6px; rx: 2.3px; }
+.golem[data-t=stack] .eye:last-of-type { x: 65.8px; width: 4.6px; y: 31.4px; height: 3.6px; rx: 1.8px; }
+.golem[data-t=salty] .eye { y: 32px; height: 2.9px; }
+.golem[data-t=meemaw] .eye { y: 31.6px; height: 3.6px; x: 49.4px; width: 5.2px; rx: 1.8px; }
+.golem[data-t=meemaw] .eye:last-of-type { x: 65.4px; }
 
 /* poses */
 .golem .arm { transition: transform .5s var(--ease, ease); }
@@ -80,12 +162,37 @@
 .golem[data-t=cheeky] .arm.left { transform: translate(3px, 12px); }
 .golem[data-t=cheeky] .arm.right { transform: translate(-3px, 12px); }
 .golem[data-t=bard] .arm.right { transform: translate(2px, -13px); }
+.golem[data-t=stack] .arm.left { transform: translate(-1px, -7px); }
+.golem[data-t=stack] .arm.right { transform: translate(-2px, 10px); }
+.golem[data-t=salty] .arm.left { transform: translate(6px, 15px); }
+.golem[data-t=salty] .arm.right { transform: translate(-2px, 4px); }
+.golem[data-t=meemaw] .arm.left { transform: translate(2px, 2px); }
+.golem[data-t=meemaw] .arm.right { transform: translate(0, 2px); }
+.golem[data-t=eldritch] .arm.left { transform: translate(4px, 8px); }
+.golem[data-t=eldritch] .arm.right { transform: translate(-4px, 8px); }
 
 /* costumes */
 .golem .hat-brim { fill: #4f4330; }
+.golem .hat-edge { fill: none; stroke: #8a7652; stroke-width: .8; stroke-linecap: round; opacity: .8; }
+.golem .ears .ear { stroke: var(--s-mid); stroke-width: .9; stroke-linejoin: round; }
 .golem .hat-crown { fill: #6e5d40; }
 .golem .hat-dent { fill: #564830; }
 .golem .hat-band { fill: var(--rune); }
+.golem .hat-cord { fill: none; stroke: #e9d28a; stroke-width: .5; stroke-dasharray: 1.2 .8; }
+.golem .shroom-gills { fill: #7c2f22; }
+.golem .headband .gloss { fill: none; }
+.golem .headband .knot { fill: color-mix(in srgb, var(--rune) 72%, #000); }
+.golem .specs .glass { fill: color-mix(in srgb, var(--rune) 14%, transparent); }
+.golem .specs .glint, .golem .cat-eyes .glint { stroke: #fff; stroke-width: .8; opacity: .75; fill: none; stroke-linecap: round; }
+.golem .tache { fill: #f1ece1; stroke: #bdb5a4; stroke-width: .4; stroke-linejoin: round; }
+.golem .plume-hi { fill: none; stroke: #f08a80; stroke-width: .9; stroke-linecap: round; }
+.golem .ruff .ruff-lo { stroke: #000; stroke-width: 1.6; opacity: .14; fill: none; stroke-linecap: round; }
+.golem .feather .barbs { fill: none; stroke: #b5ad9b; stroke-width: .45; stroke-linecap: round; }
+.golem .horn-ridge { fill: none; stroke: #000; stroke-width: .8; stroke-linecap: round; opacity: .4; }
+.golem .cape-fold { fill: none; stroke: #000; stroke-width: 1.2; stroke-linecap: round; opacity: .35; }
+.golem .clasp > path:first-child { fill: none; stroke: #c9a44a; stroke-width: 1; stroke-linecap: round; stroke-dasharray: 1.4 .9; }
+.golem .clasp .gem { fill: var(--hot); stroke: #3b2c30; stroke-width: .6; stroke-linejoin: round; }
+.golem .clasp .gem-hi { fill: #fff; opacity: .35; }
 .golem .scar { fill: none; stroke: var(--carve); stroke-width: 1.5; stroke-linecap: round; }
 .golem .ear-in { fill: var(--s-lo); opacity: .7; }
 .golem .shroom-stem { fill: #e9dfc6; }
@@ -97,7 +204,7 @@
 .golem .sparkles path { fill: var(--hot); }
 .golem .specs { stroke: #ecd9a0; stroke-width: 1.1; stroke-linecap: round; }
 .golem .crystal { fill: color-mix(in srgb, var(--rune) 62%, #fff); stroke: color-mix(in srgb, var(--rune) 80%, #1d1830); stroke-width: .7; stroke-linejoin: round; }
-.golem .beard { fill: #e6e0d4; }
+.golem .beard { fill: #e6e0d4; stroke: #e6e0d4; stroke-width: 1.2; stroke-linejoin: round; }
 .golem .beard-line { fill: none; stroke: #aaa292; stroke-width: .9; stroke-linecap: round; }
 .golem .plume, .golem .pennant { fill: #d2473f; }
 .golem .pennant { transform-box: fill-box; transform-origin: 0 50%; animation: flutter 2.5s steps(10) infinite; }
@@ -110,10 +217,117 @@
 .golem .ruff path { stroke: #b8b1a2; stroke-width: .7; }
 .golem .notes { fill: var(--rune); stroke: var(--rune); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
 .golem .cape { fill: color-mix(in srgb, var(--rune) 14%, #1d1722); }
-.golem .cape-collar { fill: color-mix(in srgb, var(--rune) 62%, #1a0b10); }
+.golem .cape-collar { fill: color-mix(in srgb, var(--rune) 62%, #1a0b10); stroke: color-mix(in srgb, var(--rune) 62%, #1a0b10); stroke-width: 1.6; stroke-linejoin: round; }
+.golem .cape { stroke: color-mix(in srgb, var(--rune) 14%, #1d1722); stroke-width: 1.6; stroke-linejoin: round; }
 .golem .cape-lining { stroke: color-mix(in srgb, var(--rune) 55%, #1d1722); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
 .golem .horns path { fill: #3b2c30; }
 .golem .horns .horn-tip { fill: var(--rune); }
+
+/* Golemite Plus costumes */
+.golem .tentacles path { fill: none; stroke: color-mix(in srgb, var(--rune) 34%, #1b1230); stroke-linecap: round; stroke-linejoin: round; }
+.golem .tentacles .t-base { stroke-width: 6.4; }
+.golem .tentacles .t-tip { stroke-width: 3.6; }
+.golem .tentacles .t-hi { stroke-width: 1.3; stroke: color-mix(in srgb, var(--rune) 55%, #3a2a5c); opacity: .7; }
+.golem .tentacles circle { fill: color-mix(in srgb, var(--rune) 70%, #fff); opacity: .55; }
+.golem .tentacle { transform-box: fill-box; animation: writhe 5s steps(20) infinite; }
+.golem .tentacle.t1 { transform-origin: 100% 100%; }
+.golem .tentacle.t2 { transform-origin: 100% 20%; animation-delay: -1.25s; animation-duration: 7.5s; animation-timing-function: steps(30); }
+.golem .tentacle.t3 { transform-origin: 0% 100%; animation-delay: -2.5s; animation-direction: reverse; }
+.golem .tentacle.t4 { transform-origin: 0% 20%; animation-delay: -3.75s; animation-duration: 7.5s; animation-timing-function: steps(30); animation-direction: reverse; }
+/* Eldritch's extra eyes are ordinary Golemite eyes (class "eye"), so every rule for an eye covers them too. */
+.mascot.happy .golem .eye.more { transform: scaleY(.45); }
+.mascot.dizzy .golem .eye.more { transform: scale(.8, 1.5); }
+.golem .wings path { fill: color-mix(in srgb, var(--rune) 16%, #150e24); }
+.golem .wings .wing-rib { fill: none; stroke: color-mix(in srgb, var(--rune) 45%, #150e24); stroke-width: 1.1; stroke-linecap: round; }
+.golem .void-crack { fill: none; stroke: var(--rune); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.golem .mantle-vein { fill: none; stroke: var(--carve); stroke-width: .9; stroke-linecap: round; opacity: .7; }
+.golem .feelers path { fill: none; stroke: color-mix(in srgb, var(--rune) 22%, var(--s-mid)); stroke-width: 3.7; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 0; animation: writhe 5s steps(20) infinite; }
+.golem .feelers .f2 { animation-delay: -1.25s; animation-direction: reverse; }
+.golem .feelers .f3 { animation-delay: -2.5s; animation-duration: 7.5s; animation-timing-function: steps(30); }
+.golem[data-t=eldritch] .mouth { display: none; }
+.golem[data-t=eldritch] .crack { stroke: color-mix(in srgb, var(--rune) 40%, var(--carve)); }
+.golem .clock-rim { fill: none; stroke: var(--rune); stroke-width: .7; opacity: .45; }
+.golem .clock-ticks { fill: none; stroke: var(--hot); stroke-width: 1; stroke-linecap: round; opacity: .8; }
+.golem .clock-hand { transform-origin: 60px 76px; animation: unwind 15s steps(30) infinite; }
+.golem .clock-hand path { fill: var(--hot); }
+.golem .goblin-feet path, .golem .goblin-ear path { fill: #7fa650; stroke: #4c6a2c; stroke-width: .8; stroke-linejoin: round; }
+.golem .goblin-feet .toes { fill: none; stroke-linecap: round; }
+.golem .goblin-ear .ear-in { fill: #5c8238; stroke: none; }
+.golem .goblin-ear .ear-ring { fill: none; stroke: #f1cf6b; stroke-width: .9; }
+.golem .goblin-ear { transform-box: fill-box; transform-origin: 100% 50%; animation: ear-twitch 5s steps(40) infinite; }
+.golem .other-half { fill: #6b4a1c; opacity: .2; }
+.golem .seam { fill: none; stroke: var(--carve); stroke-width: 1.1; stroke-linecap: round; }
+.golem .stitches { fill: none; stroke: #efe6cf; stroke-width: 1; stroke-linecap: round; }
+.golem .patch > path:first-child { fill: #8c6f43; stroke: #5d4627; stroke-width: .6; stroke-linejoin: round; }
+.golem .tape { fill: #e8dcb4; opacity: .9; }
+.golem .grip path, .golem .peek-fingers, .golem .stick-hand { fill: #7fa650; stroke: #4c6a2c; stroke-width: .7; stroke-linejoin: round; stroke-linecap: round; }
+.golem .stick { fill: none; stroke: #8a6a42; stroke-width: 2.4; stroke-linecap: round; }
+.golem .eyeholes ellipse { fill: #15110c; }
+.golem .fake-moss > path:first-child { fill: #86b05a; stroke: #5a7d38; stroke-width: .6; stroke-linejoin: round; }
+.golem .fake-moss .pin { fill: none; stroke: #c9ced3; stroke-width: .7; }
+.golem .fake-moss .pin-head { fill: #e5484d; }
+.golem .chin-strap { fill: none; stroke: #efe6cf; stroke-width: .9; stroke-dasharray: 1.6 1.2; stroke-linecap: round; }
+.golem .peek-hole { fill: #100d0a; }
+.golem .peek-eyes ellipse { fill: #ffe27a; }
+.golem .peek-eyes .peek-pupil { fill: #100d0a; }
+.golem .peek-nose { fill: #7fa650; }
+.golem .peek-eyes { animation: peek 7.5s steps(60) infinite; }
+.golem .mitten > path:first-child { fill: #a88a58; stroke: #6f5632; stroke-width: .8; }
+.golem .mitten-cuff { fill: none; stroke: #6f5632; stroke-width: 2.2; stroke-linecap: round; }
+.golem[data-t=stack] .eye-glow { opacity: .25; }
+.golem[data-t=stack] .eye { fill: #ffe27a; stroke: #d9a93c; }
+.mascot.sleep .golem[data-t=stack] .eye { fill: var(--carve); }
+.golem .vest > path { fill: #ff7a1f; }
+.golem .vest .vest-tape { fill: none; stroke: #e9f58a; stroke-width: 2.6; stroke-linecap: butt; }
+.golem .toolbelt .belt { fill: #5b3d21; }
+.golem .toolbelt .pouch { fill: #77512c; stroke: #3f2a16; stroke-width: .7; stroke-linejoin: round; }
+.golem .toolbelt .hammer-grip { fill: none; stroke: #b08a5c; stroke-width: 2.2; stroke-linecap: round; }
+.golem .toolbelt .hammer-head { fill: #a4abb3; stroke: #5c6269; stroke-width: .6; stroke-linejoin: round; }
+.golem .thermos-body { fill: #2f7d5b; }
+.golem .vest-edge { fill: none; stroke: #b8500f; stroke-width: .8; stroke-linecap: round; }
+.golem .belt-stitch { fill: none; stroke: #c9a46a; stroke-width: .45; stroke-dasharray: 1.2 1; }
+.golem .bloom circle { fill: #fff6e6; }
+.golem .bloom .bloom-eye { fill: #f2b13a; }
+.golem .thermos-cup { fill: #cfd4d9; }
+.golem .thermos-band { fill: none; stroke: #cfd4d9; stroke-width: 1.2; }
+.golem .hh-dome { fill: #f7c81e; }
+.golem .hh-brim { fill: #d9a514; }
+.golem .hh-ridge { fill: #ffe06a; }
+.golem .hh-shine { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; opacity: .55; }
+.golem .stubble { fill: var(--carve); opacity: .6; }
+.golem .toothpick { fill: none; stroke: #ecdfc0; stroke-width: 1.1; stroke-linecap: round; }
+.golem .housecoat > path { fill: #a996dc; }
+.golem .housecoat .quilt { fill: none; stroke: #8f7ac8; stroke-width: .6; opacity: .8; }
+.golem .housecoat .trim { fill: none; stroke: #f6d5e6; stroke-width: 1.5; stroke-linecap: round; }
+.golem .housecoat .lapel { fill: #f7effc; stroke: #d9c8ee; stroke-width: .5; stroke-linejoin: round; }
+.golem .flowers { fill: #ffd9ec; }
+.golem .flower-eyes { fill: #f2b13a; }
+.golem .pocket .pocket-face { fill: #9382cf; stroke: #f6d5e6; stroke-width: .8; stroke-linejoin: round; }
+.golem .pocket .smokes { fill: #f4efe6; stroke: #b9b0a0; stroke-width: .4; }
+.golem .pocket .smokes-top { fill: #d6453f; }
+.golem .pearls circle { fill: #f8f3e8; stroke: #bdb4a2; stroke-width: .45; }
+.golem .slippers path { fill: #f29bc4; stroke: #c96a99; stroke-width: .7; stroke-linejoin: round; }
+.golem .slippers .pom { fill: #ffe3f1; stroke: #e9a9c9; stroke-width: .5; }
+.golem .handbag .bag { fill: #7a2f43; stroke: #4f1b2a; stroke-width: .7; stroke-linejoin: round; }
+.golem .handbag .bag-flap { fill: #96405a; stroke: #4f1b2a; stroke-width: .6; stroke-linejoin: round; }
+.golem .handbag .bag-strap { fill: none; stroke: #4f1b2a; stroke-width: 1.5; stroke-linecap: round; }
+.golem .handbag .bag-clasp { fill: #f1cf6b; }
+.golem .hair { fill: #e3dcea; stroke: #b9afc6; stroke-width: .6; stroke-linejoin: round; }
+.golem .curl { fill: none; stroke: #b9afc6; stroke-width: .8; stroke-linecap: round; }
+.golem .curlers rect { fill: var(--rune); stroke: color-mix(in srgb, var(--rune) 55%, #3a1626); stroke-width: .7; }
+.golem .curlers path { fill: none; stroke: #fff; stroke-width: .9; stroke-linecap: round; opacity: .6; }
+.golem .hairnet { fill: none; stroke: #fff; stroke-width: .4; opacity: .3; }
+.golem .cat-eyes .lens { fill: #2b1826; opacity: .3; stroke: none; }
+.golem .cat-eyes .frame { fill: none; stroke: #c2255c; stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; }
+.golem .cat-eyes .gem { fill: #ffe9a8; }
+.golem .cat-eyes .chain { fill: none; stroke: #e9cf7a; stroke-width: .7; stroke-linecap: round; stroke-dasharray: .1 1.5; }
+.golem .wrinkles { fill: none; stroke: var(--carve); stroke-width: .8; stroke-linecap: round; opacity: .55; }
+.golem .mole { fill: var(--carve); }
+.golem .mouth .lips, .golem .mouth .lips.only { fill: #d6336c; stroke: #8f1f47; stroke-width: .5; }
+.mascot.talk .golem .mouth .lips { fill: #ff6b9d; }
+.golem .cig { fill: none; stroke: #f6f1e4; stroke-width: 2.1; stroke-linecap: round; }
+.golem .cig-filter { fill: none; stroke: #d6924a; stroke-width: 2.1; stroke-linecap: round; }
+.golem[data-t=meemaw] .eye-glow { opacity: .5; }
 
 /* life
    The idle loops are slow and small, so they move in steps on one shared beat of 8 a second instead of
@@ -134,17 +348,22 @@
 .golem[data-t=hype] .head { animation-duration: 1.75s; animation-timing-function: steps(7); }
 .golem[data-t=wicked] .head, .golem[data-t=wicked] .body, .golem[data-t=sage] .head, .golem[data-t=sage] .body { animation-duration: 7.5s; animation-timing-function: steps(30); }
 .golem[data-t=gruff] .head { animation-name: none; }
+.golem[data-t=eldritch] .head, .golem[data-t=eldritch] .body { animation-duration: 10s; animation-timing-function: steps(40); }
+.golem[data-t=stack] .head { animation: wobble 2.5s steps(10) infinite; }
+.golem[data-t=meemaw] .head { animation: head-tilt 7.5s steps(30) infinite; }
 
 .mascot.talk .golem .mouth { stroke: var(--hot); animation: speak .22s ease-in-out infinite alternate; }
 .mascot.talk .golem .mouth .fill { fill: var(--hot); }
 .mascot.talk .golem .mouth .teeth { stroke: var(--carve); }
 .mascot.talk .golem .brows { transform: translateY(-.8px); }
+.mascot.talk .golem .feelers path { animation-duration: .625s; animation-timing-function: ease-in-out; }
 .mascot.talk .golem .eye, .mascot.watch .golem .eye { animation: blink 6s infinite; }
 .mascot.talk .golem .core-glow { animation: glow .45s ease-in-out infinite alternate; }
 .mascot.talk .golem .head { animation: talk-bob .9s ease-in-out infinite; }
 .mascot.talk .golem .rim { opacity: .6; }
 .mascot.sleep .golem .brows { transform: translateY(1.2px); }
-.mascot.sleep .golem .eye { transform: scaleY(.18); fill: var(--carve); }
+.mascot.sleep .golem .eye { transform: scaleY(.18); fill: var(--carve); stroke: none; }
+.mascot.sleep .golem .mote, .mascot.sleep .golem .ground-light { opacity: 0; animation: none; }
 .mascot.sleep .golem .eye-glow { opacity: 0; }
 .mascot.sleep .golem .rune-mark { opacity: .4; }
 .mascot.sleep .golem .core-glow { opacity: .14; }
@@ -171,4 +390,101 @@
 @keyframes feather { 50% { transform: rotate(-6deg); } }
 @keyframes flutter { 50% { transform: skewY(-7deg) scaleX(.94); } }
 @keyframes sway { 50% { transform: rotate(7deg); } }
+@keyframes mote { 0%, 100% { transform: translate(0, 0); opacity: .15; } 50% { transform: translate(1.5px, -5px); opacity: .8; } }
+@keyframes writhe { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(5deg); } }
+@keyframes unwind { to { transform: rotate(-360deg); } }
+@keyframes wobble { 0%, 100% { transform: translateX(-1.4px) rotate(-3deg); } 50% { transform: translate(1.6px, -1px) rotate(4deg); } }
+@keyframes peek { 0%, 40%, 100% { transform: translateX(0); } 45%, 60% { transform: translateX(-1.6px); } 65%, 85% { transform: translateX(1.6px); } }
+@keyframes ear-twitch { 0%, 88%, 100% { transform: rotate(0); } 92% { transform: rotate(-12deg); } 96% { transform: rotate(6deg); } }
 @media (prefers-reduced-motion: reduce) { .golem *, .golem { animation: none !important; } }
+.mascot.sleep .golem .sigil .sigil-dot { opacity: .2; }
+
+/* The second Golemite Plus row */
+.golem[data-t=don] .mosses, .golem[data-t=narrator] .mosses, .golem[data-t=crashout] .mosses, .golem[data-t=stoner] .mosses,
+.golem[data-t=don] .tufts, .golem[data-t=narrator] .tufts, .golem[data-t=crashout] .tufts, .golem[data-t=stoner] .tufts { display: none; }
+.golem[data-t=don] .hat-shade { display: inline; }
+.golem[data-t=don] .eye { y: 32px; height: 2.8px; }
+.golem[data-t=crashout] .eye { y: 31.8px; height: 3px; }
+.golem[data-t=stoner] .eye { y: 31.4px; height: 3.6px; }
+.golem[data-t=don] .arm.left { transform: translate(5px, 13px); }
+.golem[data-t=don] .arm.right { transform: translate(-4px, 6px); }
+.golem[data-t=narrator] .arm.left { transform: translate(3px, 4px); }
+.golem[data-t=narrator] .arm.right { transform: translate(-2px, -3px); }
+.golem[data-t=crashout] .arm.left { transform: translate(6px, 14px); }
+.golem[data-t=crashout] .arm.right { transform: translate(-3px, -14px); }
+.golem[data-t=stoner] .arm.left { transform: translate(3px, 8px); }
+.golem[data-t=stoner] .arm.right { transform: translate(-3px, 9px); }
+.golem[data-t=stoner] .head { animation: head-tilt 7.5s steps(30) infinite; }
+.golem[data-t=crashout] .body { animation: bounce 1.75s steps(7) infinite; }
+.golem .smoke { fill: none; stroke: #fff; stroke-width: .9; stroke-linecap: round; opacity: .3; animation: smoke 5s steps(20) infinite; }
+.golem .ember { fill: #ff8a3c; }
+.golem .suit > path:nth-child(-n+2) { fill: #262833; }
+.golem .suit .pin { fill: none; stroke: #9aa0b4; stroke-width: .35; opacity: .7; }
+.golem .suit .lapel { fill: #343748; stroke: #171820; stroke-width: .5; stroke-linejoin: round; }
+.golem .suit .shirt { fill: #f1ede4; stroke: #bdb5a4; stroke-width: .4; stroke-linejoin: round; }
+.golem .suit .tie { fill: #b3262e; stroke: #6e1418; stroke-width: .4; stroke-linejoin: round; }
+.golem .carnation circle:first-child { fill: #d2473f; stroke: #8f1f24; stroke-width: .4; }
+.golem .carnation circle:last-child { fill: #ef7a72; }
+.golem .suit .hanky { fill: #f1ede4; }
+.golem .ring path { fill: none; stroke-width: 1.8; stroke-linecap: round; }
+.golem .ring circle { fill: #d2473f; stroke: #6b4d18; stroke-width: .4; }
+.golem[data-t=don] .tache { fill: var(--carve); stroke: none; }
+.golem .cigar .leaf { fill: none; stroke: #6b4423; stroke-width: 2.5; stroke-linecap: round; }
+.golem .cigar .band { fill: none; stroke: #d9a93c; stroke-width: 2.5; }
+.golem .fed-brim { fill: #1d1f27; }
+.golem .fed-crown { fill: #2e3140; }
+.golem .fed-dent { fill: #20222c; }
+.golem .fed-band { fill: var(--rune); }
+.golem .waistcoat > path:nth-child(-n+2) { fill: #5d4a3a; }
+.golem .waistcoat .tweed { fill: none; stroke: #7d6853; stroke-width: .6; opacity: .8; }
+.golem .waistcoat .button { stroke: #6b4d18; stroke-width: .35; }
+.golem .waistcoat .watch-chain { fill: none; stroke: #d9a93c; stroke-width: .7; stroke-dasharray: 1 .6; }
+.golem .bowtie path { fill: #8c2f39; stroke: #571920; stroke-width: .5; stroke-linejoin: round; }
+.golem .bowtie circle { fill: #a63a46; stroke: #571920; stroke-width: .4; }
+.golem .storybook .book-cover { fill: #7a2f43; stroke: #4f1b2a; stroke-width: .7; stroke-linejoin: round; }
+.golem .storybook .page { fill: #f4efe2; stroke: #a8996f; stroke-width: .5; stroke-linejoin: round; }
+.golem .storybook .print { fill: none; stroke: #9a927c; stroke-width: .5; stroke-linecap: round; }
+.golem .storybook .ribbon { fill: var(--rune); }
+.golem .quill .vane { fill: #f3eee1; stroke: #b5ad9b; stroke-width: .5; stroke-linejoin: round; }
+.golem .quill .shaft { fill: none; stroke: #d9cfb6; stroke-width: 1; stroke-linecap: round; }
+.golem .quill { transform-box: fill-box; transform-origin: 0% 100%; animation: feather 3.75s steps(15) infinite; }
+.golem .hair path { fill: #d9d6cf; stroke: #a9a59b; stroke-width: .4; stroke-linejoin: round; }
+.golem .hair .parting { fill: none; stroke: #a9a59b; stroke-width: .6; stroke-linecap: round; }
+.golem .monocle .glass { fill: color-mix(in srgb, var(--rune) 14%, transparent); }
+.golem .monocle .glint { stroke: #fff; stroke-width: .8; opacity: .75; fill: none; stroke-linecap: round; }
+.golem .monocle .monocle-chain { fill: none; stroke: #e9cf7a; stroke-width: .7; stroke-linecap: round; stroke-dasharray: .1 1.5; }
+.golem .puffer > path:nth-child(-n+2) { fill: #1d2027; }
+.golem .puffer .puff { fill: none; stroke: #3a3e4b; stroke-width: 1; stroke-linecap: round; }
+.golem .puffer .zip { fill: none; stroke: #6b7080; stroke-width: .7; stroke-dasharray: .8 .6; }
+.golem .chain .chain-links { fill: none; stroke: #f1cf6b; stroke-width: 1.9; stroke-dasharray: 1.7 .8; stroke-linecap: round; }
+.golem .chain .chain-lo { fill: none; stroke: #000; stroke-width: 1.6; opacity: .3; }
+.golem .kicks > path:nth-child(-n+2) { fill: #f4f4f6; stroke: #8a8d96; stroke-width: .7; stroke-linejoin: round; }
+.golem .kicks .kick-stripe { fill: none; stroke: var(--rune); stroke-width: 1.2; stroke-linecap: round; }
+.golem .kicks .kick-sole { fill: none; stroke: #c9ccd4; stroke-width: 1; stroke-linecap: round; }
+.golem .mask .knit { fill: #17191e; stroke: #0b0c0f; stroke-width: .8; stroke-linejoin: round; }
+.golem .mask .rib { fill: none; stroke: #2b2e37; stroke-width: .7; stroke-linecap: round; }
+.golem .mask .hole-rim { fill: none; stroke: #343844; stroke-width: 1; }
+.golem[data-t=crashout] .mouth { stroke: #3d414d; }
+.golem[data-t=crashout] .rim.under { display: none; }
+.golem .baja > path:nth-child(-n+2) { fill: #3f7a68; }
+.golem .baja .stripe { fill: none; stroke-width: .9; }
+.golem .baja .stripe.wide { stroke-width: 1.8; }
+.golem .baja .stripe.a { stroke: #f2c94c; }
+.golem .baja .stripe.b { stroke: #e07b45; }
+.golem .baja .stripe.c { stroke: #f4efe6; }
+.golem .baja .drawstring { fill: none; stroke: #f4efe6; stroke-width: .8; stroke-linecap: round; }
+.golem .baja .string-end { fill: #f4efe6; }
+.golem .flops > path:nth-child(-n+2) { fill: #2dd4bf; stroke: #17806f; stroke-width: .6; stroke-linejoin: round; }
+.golem .flops .flop-strap { fill: none; stroke: #f4efe6; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+.golem .chips .bag { fill: #e5484d; stroke: #8f1f24; stroke-width: .7; stroke-linejoin: round; }
+.golem .chips .crimp { fill: #f08a8d; }
+.golem .chips .chip { fill: #f2c94c; stroke: #b8891c; stroke-width: .5; }
+.golem .lids > path:first-child { fill: var(--s-mid); }
+.golem .lids .lid-line { fill: none; stroke: var(--carve); stroke-width: .8; stroke-linecap: round; }
+.golem .lids .eye-bag { fill: none; stroke: #c8747a; stroke-width: .8; stroke-linecap: round; opacity: .65; }
+.golem[data-t=stoner] .eye-glints { display: none; }
+.golem .joint .paper { fill: none; stroke: #f4efe6; stroke-width: 1.7; stroke-linecap: round; }
+.golem .beanie-top { fill: #7fae2e; stroke: #4c6c16; stroke-width: .6; stroke-linejoin: round; }
+.golem .beanie-cuff { fill: #5f8a1e; stroke: #4c6c16; stroke-width: .6; stroke-linejoin: round; }
+.golem .beanie .rib { fill: none; stroke: #5f8a1e; stroke-width: .7; stroke-linecap: round; }
+@keyframes smoke { 0%, 100% { transform: translateY(0); opacity: .12; } 50% { transform: translateY(-2px); opacity: .38; } }

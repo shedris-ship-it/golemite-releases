@@ -31,11 +31,12 @@
     <span class="kicker">Privacy</span>
     <h1>Privacy in Golemite</h1>
     <p class="lead">This page says in plain words what Golemite does with what it sees and hears. The same summary is in the app: Settings, under App, &ldquo;What leaves this PC&rdquo;.</p>
-    <p class="updated">Last changed 14 December 2026, for Golemite 0.19.0.</p>
+    <p class="updated">Last changed 15 December 2026, for Golemite 0.21.0.</p>
 
     <h2>The short version</h2>
     <ul>
-      <li>Golemite has no accounts and no tracking. The people who make Golemite receive nothing from your sessions: no screenshots, no sound, no conversations, no usage numbers.</li>
+      <li>Golemite has no accounts. The people who make Golemite receive nothing from your sessions: no screenshots, no sound, no conversations.</li>
+      <li>The one thing the makers do receive is an anonymous count of how many people use Golemite. It holds a random id and three facts about the app, never anything about you, and you can switch it off. <a href="#counts">The details are below</a>.</li>
       <li>You bring your own key for an AI service. During a session, what Golemite sees and hears goes straight from your PC to that service, on your key, and nowhere else.</li>
       <li>Everything Golemite keeps (your keys, its notes about you, recaps, the list of past sessions, the log) stays on your PC.</li>
     </ul>
@@ -69,8 +70,21 @@
     <h2>Looking things up</h2>
     <p>With &ldquo;Look things up&rdquo; on (it is on by default; the switch is in Settings), a few search words taken from your question go to the game's own wiki, to Wikipedia, to Steam, or to Google on your key. Never a screenshot, the conversation, or anything about you.</p>
 
+    <h2 id="counts">Anonymous usage counts</h2>
+    <p>So that we can see how many people have Golemite and how many use it, the app sends a small count once a day while it is open, and again when a session starts. It holds:</p>
+    <ul>
+      <li>a random id made on your PC the first time Golemite opens,</li>
+      <li>the app's version,</li>
+      <li>your Windows version,</li>
+      <li>which brain is in use (Pebble, Claude or Gemini Live),</li>
+      <li>and whether this is &ldquo;opened today&rdquo; or &ldquo;started a session&rdquo;.</li>
+    </ul>
+    <p>Nothing else. Never your name, your keys, which games or apps you use, your screen or your voice. The counting code does not read or store your IP address. The counts are kept in a database hosted by Supabase.</p>
+    <p>To switch it off, open Settings, App, and turn off <b>Share anonymous usage counts</b>. That also asks the server to delete what was sent under your id, and if you switch it on again later you get a new id.</p>
+
     <h2>What the app contacts by itself</h2>
     <ul>
+      <li><b>The counting server</b>, with the anonymous count described above, unless you switched it off.</li>
       <li><b>GitHub</b>, to check for a new version of Golemite and download it.</li>
       <li><b>The Golemite Plus store (Polar)</b>, only if you entered a Plus key: the key and the store's public id are sent to check that the subscription is active.</li>
       <li><b>A pack source</b>, only if you set one in Settings.</li>
@@ -88,6 +102,7 @@
       <li>The list of past sessions: when, which game, how long, what it cost. With it, a count of your sessions together and a month's total of what paid sessions cost.</li>
       <li>A log of warnings, with anything shaped like a key removed. It never holds screenshots or conversations.</li>
       <li>Voice samples you played, so hearing one again sends nothing.</li>
+      <li>The random id used for the anonymous count.</li>
     </ul>
     <p>Screenshots are held in memory only and are never written to disk.</p>
     <p>To delete all of it at once, open Settings, App, &ldquo;What leaves this PC&rdquo; and press <b>Erase everything kept on this PC</b>. It asks once more, deletes everything in the list above, takes a Plus key off the PC (the subscription itself is not cancelled) and starts Golemite again as new. Uninstalling Golemite leaves the folder in place, so that a reinstall remembers you: erase first, or delete the folder by hand, if you want nothing left.</p>
@@ -98,10 +113,12 @@
 
     <h2>Children</h2>
     <p>Golemite is a tool for people old enough to make their own account with the AI service they use. Those services set their own minimum ages.</p>
+    <p>Four of the Golemite Plus characters (Salty, Meemaw, Crashout and Stoner) are for adults: they swear constantly and tell dirty jokes. They stay hidden until 18+ personalities is switched on in the app by someone who says they are 18 or older.</p>
 
     <h2>This website</h2>
     <ul>
-      <li>This site sets no cookies and has no analytics, no ads and no trackers. Its fonts and pictures are served from the site itself.</li>
+      <li>This site sets no cookies and has no analytics, no ads and no trackers. Its fonts, pictures and voice recordings are served from the site itself.</li>
+      <li>If you ask to see the 18+ characters&rsquo; lines, your browser remembers that until you close the tab. It is not sent anywhere.</li>
       <li>It is hosted on GitHub Pages. GitHub logs the IP address of visitors to sites it hosts, for security purposes, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
       <li>To show the newest version next to the download button, the page asks GitHub once for the latest Golemite release. The download itself comes from GitHub too.</li>
     </ul>

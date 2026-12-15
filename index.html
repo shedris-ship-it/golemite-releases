@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Golemite: a little stone friend who watches your game with you</title>
-<meta name="description" content="Golemite is a free Windows app. A small stone companion watches the game, video or app window you pick, talks with you out loud and speaks up when something matters.">
+<meta name="description" content="Golemite is a free Windows app. A small stone companion watches the game, video or app window you pick, talks with you out loud and speaks up when something matters. Sixteen characters, eight of them free.">
 <meta name="theme-color" content="#0b0c0f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Golemite: a little stone friend who watches your game with you">
@@ -14,6 +14,7 @@
 <link rel="icon" type="image/png" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/golem.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -36,12 +37,20 @@
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l2.5 2.5M14 9l2 2"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M9 20h6M12 16.5V20"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M3 12h7M3 7h4M3 17h4"/><path d="M13 6l7 6-7 6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M19.5 4.5c-3 1-8 5.500-10 9l2 2c3.500-2 8-7 9-10z"/><path d="M8.500 14.500c-2.500 0-3.500 1.500-3.500 3 0 1-.5 1.500-1.500 2 2.500 1 6 .5 6.500-3"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 17.500V13a5 5 0 0 1 4.500-5M13.500 17.500V13A5 5 0 0 1 18 8"/><path d="M5 13h4v4.500H5zM13.500 13h4v4.500h-4z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></symbol>
 </svg>
 
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="img/icon-64.png" alt="" width="30" height="30">Golemite</a>
     <nav aria-label="On this page">
+      <a href="#demo">Try it</a>
       <a href="#does">What it does</a>
       <a href="#characters">Characters</a>
       <a href="#price">Price</a>
@@ -53,46 +62,149 @@
 </header>
 
 <main id="main">
-<div class="lit">
-<div class="ambient"></div>
+<p class="sr" id="sr" aria-live="polite"></p>
 
+<!-- ============ The opening: one golem up close, and the whole cast on the ledge ============ -->
 <section class="hero">
-  <div class="wrap">
+  <div class="torch" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
     <div class="copy">
-      <span class="eyebrow">Free for Windows</span>
-      <h1>A little stone friend who watches your game with you.</h1>
+      <span class="eyebrow"><span class="dot"></span>Free for Windows</span>
+      <h1>A little stone friend who watches your game <em>with</em> you.</h1>
       <p class="lead">Golemite looks at the window you pick and talks with you about it, out loud. Ask it anything, interrupt it any time, and it speaks up on its own when something on screen matters.</p>
       <div class="cta">
         <a class="btn primary" data-download href="https://github.com/shedris-ship-it/golemite-releases/releases/latest"><svg class="icon"><use href="#i-down"/></svg>Download for Windows</a>
-        <a class="btn ghost" href="#does">See what it does</a>
+        <a class="btn ghost" href="#demo">Try it right here</a>
       </div>
       <p class="cta-note"><span data-version>Free to use.</span> Windows 10 or 11, and a microphone.</p>
     </div>
+
     <div class="show">
-      <div class="stage"><div class="mascot" id="heroGolem" data-golem><img src="img/icon-192.png" alt="The Golemite mascot: a small stone golem with a glowing rune in its chest" width="192" height="192"></div></div>
-      <div class="bubble" aria-live="polite">
-        <span class="who"><span id="heroWho">Gremlin</span> <small id="heroBlurb">Crude little gremlin who laughs at you</small></span>
-        <p id="heroLine">Hee hee! Master fight bone puppies with one arm. How other arm doing, master? Run. Wrap arm. Bite later.</p>
+      <div class="bubble">
+        <div class="who-row">
+          <span class="who-name" id="heroWho">Gremlin</span>
+          <span class="tier" id="heroTier">Free</span>
+        </div>
+        <p class="who-blurb" id="heroBlurb">Crude little gremlin who laughs at you</p>
+        <p class="said" id="heroLine">Master back! Hee hee. Angry meat curtain still there, the Wall of Flesh. Go poke it today?</p>
+        <div class="bubble-foot">
+          <button type="button" class="hear" id="heroHear" hidden><svg class="icon"><use href="#i-sound"/></svg><span>Hear it</span></button>
+          <button type="button" class="reveal" data-adult-on hidden>Show the 18+ lines</button>
+        </div>
       </div>
-      <div class="rune-row" id="runeRow" role="radiogroup" aria-label="Pick a character"></div>
-      <p class="rune-hint">Eight characters. Carve a rune to meet one.</p>
+      <div class="stage">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="mascot" id="heroGolem" data-golem><img src="img/icon-192.png" alt="The Golemite mascot: a small stone golem with a glowing rune in its chest" width="192" height="192"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ledge-wrap">
+    <div class="wrap">
+      <div class="cast" id="cast" role="radiogroup" aria-label="Pick a character"></div>
+      <p class="cast-note">Sixteen characters. Eight are free. Press one to meet it.</p>
     </div>
   </div>
 </section>
 
-<div class="hero-shot">
+<!-- ============ What changed lately ============ -->
+<section class="news" aria-labelledby="newsTitle">
   <div class="wrap">
-    <figure>
-      <div class="shot"><picture>
-        <source media="(max-width: 700px)" srcset="img/session-phone.webp" width="1086" height="916">
-        <img src="img/session-1180.webp" srcset="img/session-1180.webp 1180w, img/session.webp 2360w" sizes="(max-width: 1160px) 100vw, 1120px" width="1180" height="930" alt="The Golemite window during a session: the Gremlin character on the left, watching Kenshi, and a spoken conversation written out on the right">
-      </picture></div>
-      <figcaption>Golemite in a session, watching Kenshi as the Gremlin. The conversation shown is an example.</figcaption>
-    </figure>
+    <h2 class="news-title" id="newsTitle">New lately</h2>
+    <ul class="news-row">
+      <li>
+        <span class="ver">Version 0.21</span>
+        <svg class="icon"><use href="#i-brush"/></svg>
+        <b>Every character redrawn</b>
+        <p>Rounder stone, brighter eyes, a glowing rune and a new prop or two each.</p>
+      </li>
+      <li>
+        <span class="ver">Version 0.21</span>
+        <svg class="icon"><use href="#i-sparkle"/></svg>
+        <b>Eight more characters</b>
+        <p>Two new rows for Golemite Plus: four for everyone, and four for adults only.</p>
+      </li>
+      <li>
+        <span class="ver">Version 0.20</span>
+        <svg class="icon"><use href="#i-move"/></svg>
+        <b>It sees movement</b>
+        <p>It looks at the last few seconds of your screen, not one still picture, so it can tell which way things are going.</p>
+      </li>
+      <li>
+        <span class="ver">Version 0.20</span>
+        <svg class="icon"><use href="#i-bolt"/></svg>
+        <b>Shorter and sooner</b>
+        <p>A Short answer is one sentence. Claude mode answers a little sooner, and Pebble lets a remark go when the moment has passed.</p>
+      </li>
+    </ul>
   </div>
-</div>
-</div>
+</section>
 
+<!-- ============ Try it: a session in miniature ============ -->
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Try it</span>
+      <h2>Same moment, sixteen ways.</h2>
+      <p class="sub">Pick a moment, then pick who is watching. This is the kind of thing your Golemite says over your game, out loud.</p>
+    </div>
+
+    <div class="demo-grid">
+      <div class="demo-main">
+      <div class="screen" id="screen" data-moment="death">
+        <div class="screen-bar"><span class="dots"><i></i><i></i><i></i></span><span class="screen-title">Your game</span><span class="screen-live"><i></i>Golemite is watching</span></div>
+        <div class="scene" aria-hidden="true">
+          <div class="sky"></div>
+          <div class="moon"></div>
+          <svg class="land" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
+            <path fill="#2b2f58" d="M0 300V168l58-44 46 30 62-72 54 58 40-26 70 64 52-40 66 52 60-78 58 60 44-28 62 50 68-36 60 44v136z"/>
+            <path fill="#1e2342" d="M0 300V214c70-34 150-40 226-14 60 20 104 18 160-6 84-36 170-34 248 2 58 26 112 28 166 8v96z"/>
+            <g fill="#161a30"><path d="M452 196h46v-58h-8v10h-8v-10h-8v10h-8v-10h-8v10h-6z"/><path d="M468 196v-22a7 7 0 0 1 14 0v22z" fill="#f0b760"/></g>
+            <g fill="#12162a"><path d="M40 236l13 -62l13 62z"/><path d="M72 240l10 -46l10 46z"/><path d="M96 238l15 -74l15 74z"/><path d="M604 232l14 -66l14 66z"/><path d="M640 236l11 -50l11 50z"/><path d="M668 234l16 -80l16 80z"/><path d="M702 238l10 -44l10 44z"/><path d="M318 246l9 -38l9 38z"/><path d="M338 248l12 -52l12 52z"/></g>
+            <path fill="#0c0f1c" d="M0 300v-52c90-16 170-18 262-6 96 12 180 12 276-2 92-14 176-12 262 6v54z"/>
+            <g><circle cx="238" cy="244" r="26" fill="#f0a24a" opacity=".16"/><circle cx="238" cy="246" r="4" fill="#ffd08a"/><path d="M216 252c0-9 3-15 8-15s8 6 8 15z" fill="#05070d"/><circle cx="224" cy="232" r="5" fill="#05070d"/></g>
+          </svg>
+          <div class="hud hud-health"><span class="hud-label">Health</span><span class="bar"><i></i></span></div>
+          <div class="hud hud-map"></div>
+          <div class="hud hud-slots"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="event on" id="demoEvent">You died</div>
+          <div class="veil"></div>
+        </div>
+        <div class="mini"><div class="mascot" id="demoGolem" data-golem></div></div>
+        <div class="caption">
+          <div class="cap-you" id="demoYou"></div>
+          <div class="cap-line"><span class="cap-who" id="demoWho">Gremlin</span><span id="demoLine">Hee hee! How ground taste, master? Golemite taste it once, taste like Golemite. Next time drink when red bar half gone, then swing.</span></div>
+          <div class="cap-foot">
+            <button type="button" class="hear" id="demoHear" hidden><svg class="icon"><use href="#i-sound"/></svg><span>Hear it</span></button>
+            <button type="button" class="reveal" data-adult-on hidden>Show the 18+ lines</button>
+          </div>
+        </div>
+      </div>
+      <div class="watchers">
+        <h3>Who is watching?</h3>
+        <div class="rune-grid" id="runeGrid" role="radiogroup" aria-label="Pick a character"></div>
+        <p class="panel-who"><span id="panelWho">Gremlin</span><small id="panelBlurb">Crude little gremlin who laughs at you</small></p>
+      </div>
+      </div>
+
+      <div class="panel">
+        <h3>What just happened?</h3>
+        <div class="moments" id="moments" role="radiogroup" aria-label="Pick a moment">
+          <button type="button" role="radio" data-moment="hello"><b>You start a session</b><span>It says hello</span></button>
+          <button type="button" role="radio" data-moment="next"><b>You ask what to do next</b><span>It answers from your screen</span></button>
+          <button type="button" role="radio" data-moment="warn"><b>Your health drops</b><span>It speaks up by itself</span></button>
+          <button type="button" role="radio" data-moment="death"><b>You die</b><span>It tells you why</span></button>
+          <button type="button" role="radio" data-moment="win"><b>You beat the boss</b><span>It noticed how</span></button>
+          <button type="button" role="radio" data-moment="unsure"><b>You ask something it does not know</b><span>It says so, and looks it up</span></button>
+          <button type="button" role="radio" data-moment="wrong"><b>You catch it in a mistake</b><span>It owns it</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="after-note">This is a sketch of a session, not a real game. The lines are the app's own examples for each character. In a real session your Golemite makes up its own, about what is on your screen.</p>
+  </div>
+</section>
+
+<!-- ============ What it does ============ -->
 <section id="does">
   <div class="wrap">
     <div class="sec-head">
@@ -101,25 +213,34 @@
       <p class="sub">It only ever looks at the window or screen you pick. You talk, it answers in a voice, and what it says is also written out in the window.</p>
     </div>
     <div class="grid3">
-      <div class="card">
+      <div class="card way">
         <div class="ic"><svg class="icon"><use href="#i-gamepad"/></svg></div>
         <h3>Play</h3>
         <p>It coaches the game you are in. A game it knows shows up on its own when you launch it. Ask what to do next, why you keep dying, or what you missed, and it answers from what is on your screen.</p>
       </div>
-      <div class="card">
+      <div class="card way">
         <div class="ic"><svg class="icon"><use href="#i-film"/></svg></div>
         <h3>Watch</h3>
         <p>Put a film or a video on and it watches along like a friend on the couch. It chimes in now and then, and you decide how much it is allowed to spoil.</p>
       </div>
-      <div class="card">
+      <div class="card way">
         <div class="ic"><svg class="icon"><use href="#i-hammer"/></svg></div>
         <h3>Workshop</h3>
         <p>It helps in desktop apps too: a beat in FL Studio, a formula in Excel, a model in Blender. It teaches and keeps you company. It does not do the work for you.</p>
       </div>
     </div>
+
+    <figure class="real">
+      <div class="shot"><picture>
+        <source media="(max-width: 700px)" srcset="img/session-phone.webp" width="1086" height="916">
+        <img loading="lazy" src="img/session-1180.webp" srcset="img/session-1180.webp 1180w, img/session.webp 2360w" sizes="(max-width: 1160px) 100vw, 1120px" width="1180" height="940" alt="The Golemite window during a session: the Gremlin character on the left, watching Kenshi, and a spoken conversation written out on the right">
+      </picture></div>
+      <figcaption>The real window, in a session, watching Kenshi as the Gremlin. The conversation shown is an example.</figcaption>
+    </figure>
   </div>
 </section>
 
+<!-- ============ How you use it ============ -->
 <section id="talk">
   <div class="wrap">
     <div class="sec-head">
@@ -160,20 +281,30 @@
   </div>
 </section>
 
+<!-- ============ The cast, up close ============ -->
 <section id="characters">
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Yours</span>
-      <h2>Eight characters, one little golem.</h2>
-      <p class="sub">Give it a name, carve a rune, pick a voice. Each rune is a full character with its own way of talking, its own costume and voices picked to suit it. All eight are free.</p>
+      <h2>Sixteen characters, one little golem.</h2>
+      <p class="sub">Give it a name, carve a rune, pick a voice. Each rune is a full character with its own way of talking, its own costume and a voice picked to suit it.</p>
     </div>
-    <div class="runes" id="runeCards" role="radiogroup" aria-label="Characters"></div>
-    <div class="quote" aria-live="polite"><span class="who" id="quoteWho">Gremlin</span><p id="quoteLine">&ldquo;Hee hee! Master fight bone puppies with one arm. How other arm doing, master? Run. Wrap arm. Bite later.&rdquo;</p></div>
+
+    <div class="tier-head"><h3>The first eight</h3><span class="tier">Free</span><p>In every copy of Golemite.</p></div>
+    <div class="gallery" data-tier="free" role="radiogroup" aria-label="Free characters"></div>
+
+    <div class="tier-head"><h3>Four more</h3><span class="tier plus">Golemite Plus</span><p>Without Plus you can still press one in the app to see how it looks and talks.</p></div>
+    <div class="gallery" data-tier="plus" role="radiogroup" aria-label="Golemite Plus characters"></div>
+
+    <div class="tier-head"><h3>Four for adults</h3><span class="tier adult">Golemite Plus, 18+</span><p>They swear constantly and tell dirty jokes. In the app they stay hidden until you switch them on and say you are 18 or older.</p><button type="button" class="reveal" data-adult-toggle aria-pressed="false">Show their lines</button></div>
+    <div class="gallery" data-tier="adult" role="radiogroup" aria-label="Golemite Plus 18+ characters"></div>
+
     <p class="after-note">You also choose what it calls you, how long its answers run, how much it explains and how much it may spoil. You can add notes of your own on how it should be.</p>
-    <noscript><figure style="margin-top:24px"><div class="shot"><img src="img/characters-1180.webp" width="1180" height="845" alt="The eight characters in the app: Steady, Gruff, Gremlin, Hype, Sage, Righteous, Bard and Wicked"></div></figure></noscript>
+    <noscript><p class="after-note">The sixteen characters: Steady, Gruff, Gremlin, Hype, Sage, Righteous, Bard and Wicked are free. Eldritch, Stack, The Don and Narrator come with Golemite Plus, and so do four for adults: Salty, Meemaw, Crashout and Stoner.</p></noscript>
   </div>
 </section>
 
+<!-- ============ What it knows ============ -->
 <section id="knows">
   <div class="wrap">
     <div class="sec-head">
@@ -183,13 +314,13 @@
     </div>
     <div class="knows">
       <div class="card">
-        <span class="count">27 games</span>
+        <span class="count"><b>27</b> games</span>
         <ul class="chips">
           <li>ARC Raiders</li><li>Balatro</li><li>Baldur's Gate 3</li><li>Cyberpunk 2077</li><li>Deep Rock Galactic</li><li>Elden Ring</li><li>Factorio</li><li>Hades</li><li>Hades II</li><li>Helldivers 2</li><li>Hollow Knight</li><li>Hollow Knight: Silksong</li><li>Kenshi</li><li>Lethal Company</li><li>Minecraft</li><li>OpenFront</li><li>Oxygen Not Included</li><li>Project Zomboid</li><li>RimWorld</li><li>Rocket League</li><li>Satisfactory</li><li>Skyrim</li><li>Slay the Spire</li><li>Stardew Valley</li><li>Terraria</li><li>The Witcher 3</li><li>Valheim</li>
         </ul>
       </div>
       <div class="card">
-        <span class="count">18 apps, in Workshop</span>
+        <span class="count"><b>18</b> apps, in Workshop</span>
         <ul class="chips">
           <li>Audacity</li><li>BandLab</li><li>Blender</li><li>CapCut</li><li>Excel</li><li>Figma</li><li>FL Studio</li><li>GIMP</li><li>Godot</li><li>Google Docs</li><li>Google Sheets</li><li>Krita</li><li>OBS Studio</li><li>Photoshop</li><li>PowerPoint</li><li>Premiere Pro</li><li>VS Code</li><li>Word</li>
         </ul>
@@ -198,12 +329,13 @@
   </div>
 </section>
 
+<!-- ============ How it thinks ============ -->
 <section id="brains">
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">How it thinks</span>
       <h2>Pick a brain. The free one is a good one.</h2>
-      <p class="sub">Golemite runs on an AI service of your choice, with your own key for it. There is no Golemite account and no Golemite server in between.</p>
+      <p class="sub">Golemite runs on an AI service of your choice, with your own key for it. There is no Golemite account, and nothing from your sessions passes through a Golemite server.</p>
     </div>
     <div class="grid3">
       <div class="card brain">
@@ -228,6 +360,7 @@
   </div>
 </section>
 
+<!-- ============ Privacy ============ -->
 <section id="privacy">
   <div class="wrap">
     <div class="sec-head">
@@ -235,16 +368,18 @@
       <h2>It watches your screen. So here is exactly what it does with it.</h2>
     </div>
     <ul class="ticks priv">
-      <li><svg class="icon"><use href="#i-check"/></svg><div><b>No accounts, no tracking</b><span>The people who make Golemite receive nothing from your sessions: no screenshots, no sound, no conversations, no usage numbers.</span></div></li>
+      <li><svg class="icon"><use href="#i-check"/></svg><div><b>Nothing from your sessions comes to us</b><span>No account. The people who make Golemite never receive your screen, your voice or your conversations.</span></div></li>
       <li><svg class="icon"><use href="#i-check"/></svg><div><b>Only the window you pick</b><span>Never any other window. In Workshop it looks away from password managers, banking pages and chat apps.</span></div></li>
       <li><svg class="icon"><use href="#i-check"/></svg><div><b>Straight to the service you chose</b><span>During a session, what it sees and hears goes from your PC to that AI service, on your key, and nowhere else.</span></div></li>
       <li><svg class="icon"><use href="#i-check"/></svg><div><b>Everything it keeps stays on your PC</b><span>Your keys, its notes, the list of past sessions. Screenshots are never written to disk. One button erases all of it.</span></div></li>
     </ul>
+    <p class="callout"><b>One anonymous count, which you can switch off:</b> so we can see how many people use Golemite, the app sends a random id made on your PC, the app version, the Windows version and which brain is in use, once a day and when a session starts. Never your name, keys, games, screen or voice. The switch is in Settings, under App, and turning it off deletes what was sent.</p>
     <p class="callout"><b>On a free Google key:</b> Google's terms let it use what is sent on the free tier to improve its products, so keep anything private off the window you share. This does not apply once billing is on for the key, or in the European Economic Area, the United Kingdom and Switzerland.</p>
     <p class="after-note"><a href="privacy.html">Read the whole privacy page</a>. It lists what is sent, when, and to whom.</p>
   </div>
 </section>
 
+<!-- ============ Price ============ -->
 <section id="price">
   <div class="wrap">
     <div class="sec-head">
@@ -256,33 +391,35 @@
       <div class="card plan">
         <span class="name">Golemite</span>
         <div class="amount">$0</div>
-        <p class="what">Everything on this page above this line.</p>
+        <p class="what">The whole app.</p>
         <ul>
           <li><svg class="icon"><use href="#i-check"/></svg><span><b>Play, Watch and Workshop</b>, with no limit on games or apps</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span><b>All 27 game packs and 18 app packs</b>, and wiki lookups for everything else</span></li>
-          <li><svg class="icon"><use href="#i-check"/></svg><span><b>All eight characters</b>, their costumes and their voices</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>The eight core characters</b>, their costumes and their voices</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span><b>Every brain</b>: Pebble, Claude and Gemini Live, on your own keys</span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span><b>Voice commands, reminders and timers</b>, mini mode and captions</span></li>
-          <li><svg class="icon"><use href="#i-check"/></svg><span><b>No account and no tracking</b></span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>No account</b></span></li>
           <li><svg class="icon"><use href="#i-check"/></svg><span><b>Updates</b>, which install themselves</span></li>
         </ul>
+        <div class="stones eight" id="freeEight" aria-hidden="true"></div>
         <div class="foot">
           <a class="btn ghost" data-download href="https://github.com/shedris-ship-it/golemite-releases/releases/latest"><svg class="icon"><use href="#i-down"/></svg>Download for Windows</a>
         </div>
       </div>
       <div class="card plan plus">
-        <span class="name"><svg class="icon"><use href="#i-sparkle"/></svg>Golemite Plus</span>
+        <span class="name">Golemite Plus</span>
         <div class="amount">$5<small>a month</small></div>
         <p class="what">Everything in Golemite, and:</p>
         <ul>
-          <li><svg class="icon"><use href="#i-chat"/></svg><span><b>Memory.</b> It remembers you between sessions: how you play, what you are working on, and the running jokes and old enemies you two share.</span></li>
+          <li><svg class="icon"><use href="#i-brain"/></svg><span><b>Memory.</b> It remembers you between sessions: how you play, what you are working on, and the running jokes and old enemies you two share.</span></li>
           <li><svg class="icon"><use href="#i-scroll"/></svg><span><b>Session recaps.</b> After a session it tells the whole thing back in its own voice: the best moments, what you did well and what to work on. Next session it checks on those.</span></li>
-          <li><svg class="icon"><use href="#i-brain"/></svg><span><b>Longer sessions in mind.</b> Choose how far back in a session it keeps track of what was said, up to the whole thing, if you are fine spending more on your own key.</span></li>
+          <li><svg class="icon"><use href="#i-chat"/></svg><span><b>Longer sessions in mind.</b> Choose how far back in a session it keeps track of what was said, up to the whole thing, if you are fine spending more on your own key.</span></li>
+          <li><svg class="icon"><use href="#i-quote"/></svg><span><b>More characters.</b> Eldritch, who remembers the future. Stack, one very normal golem. The Don, a mob boss who talks business. Narrator, who wishes you would follow the script. Four foul-mouthed 18+ ones, Salty, Meemaw, Crashout and Stoner, are yours to switch on.</span></li>
           <li><svg class="icon"><use href="#i-sparkle"/></svg><span><b>Stone looks.</b> Carve your Golemite from obsidian, crystal, ember, moss, gold or frost.</span></li>
         </ul>
         <div class="stones" id="stones" aria-hidden="true"></div>
         <div class="foot">
-          <a class="btn primary" id="plusBuy" href="https://buy.polar.sh/polar_cl_U5sa1Dy0od6RqOsXqwrZZ9aZ8WXuvyfGnhkEX1KTAGn"><svg class="icon"><use href="#i-sparkle"/></svg>Get Golemite Plus</a>
+          <a class="btn primary" id="plusBuy" href="https://buy.polar.sh/polar_cl_U5sa1Dy0od6RqOsXqwrZZ9aZ8WXuvyfGnhkEX1KTAGn">Get Golemite Plus</a>
           <p class="fine" id="plusFine">Billed monthly. Cancel any time. Plus does not include AI usage: sessions still run on your own key.</p>
         </div>
       </div>
@@ -304,6 +441,7 @@
   </div>
 </section>
 
+<!-- ============ Get started ============ -->
 <section id="install">
   <div class="wrap">
     <div class="sec-head">
@@ -315,13 +453,17 @@
       <li class="card"><h3>Tell Windows it is fine</h3><p>Windows may say &ldquo;Windows protected your PC&rdquo;, because the installer is not code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</p></li>
       <li class="card"><h3>Follow the one-minute setup</h3><p>A free key from Google is all it needs. There is a demo that needs no key, if you want to hear it first. Then start your game in windowed or borderless mode and press Start.</p></li>
     </ol>
-    <div class="center">
-      <div class="cta"><a class="btn primary" data-download href="https://github.com/shedris-ship-it/golemite-releases/releases/latest"><svg class="icon"><use href="#i-down"/></svg>Download for Windows</a></div>
-      <p class="cta-note"><span data-version></span> Once it is installed, Golemite updates itself.</p>
+    <div class="closer">
+      <div class="mascot" id="closerGolem" data-golem aria-hidden="true"></div>
+      <div>
+        <div class="cta"><a class="btn primary" data-download href="https://github.com/shedris-ship-it/golemite-releases/releases/latest"><svg class="icon"><use href="#i-down"/></svg>Download for Windows</a></div>
+        <p class="cta-note"><span data-version></span> Once it is installed, Golemite updates itself.</p>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- ============ Questions ============ -->
 <section id="faq">
   <div class="wrap">
     <div class="sec-head">
@@ -331,7 +473,7 @@
     <div class="faq">
       <details>
         <summary>Is it really free?</summary>
-        <div><p>Yes. Every mode, every game and app, and every character is in the free version. Golemite runs on your own key for an AI service, and the Pebble brain uses a key Google gives out for free, with daily limits that Google sets.</p><p>If you choose the Claude brain or a paid Google key, those services bill you directly for what you use. Golemite shows the running cost while you talk.</p></div>
+        <div><p>Yes. Every mode, every game and app, and the eight core characters are in the free version. Golemite runs on your own key for an AI service, and the Pebble brain uses a key Google gives out for free, with daily limits that Google sets.</p><p>If you choose the Claude brain or a paid Google key, those services bill you directly for what you use. Golemite shows the running cost while you talk.</p></div>
       </details>
       <details>
         <summary>Does it work with my game?</summary>
@@ -351,7 +493,11 @@
       </details>
       <details>
         <summary>What does Golemite Plus cost, and what do I get?</summary>
-        <div><p>$5 a month. Plus adds memory between sessions, session recaps, a longer memory inside a session and six stone looks. It does not include AI usage: sessions still run on your own key, and the free Pebble key works with Plus too.</p></div>
+        <div><p>$5 a month. Plus adds memory between sessions, session recaps, a longer memory inside a session, eight more characters and six stone looks. It does not include AI usage: sessions still run on your own key, and the free Pebble key works with Plus too.</p></div>
+      </details>
+      <details>
+        <summary>Are the 18+ characters on by default?</summary>
+        <div><p>No. Salty, Meemaw, Crashout and Stoner come with Golemite Plus and stay hidden until you turn on 18+ personalities and say you are 18 or older. Leave that off if kids use the PC or can hear it.</p></div>
       </details>
       <details>
         <summary>How do I cancel Plus?</summary>
@@ -359,12 +505,13 @@
       </details>
       <details>
         <summary>What leaves my PC?</summary>
-        <div><p>Only while a session runs: pictures of the window you picked, your microphone's sound and the conversation, sent to the AI service you chose, on your key. The makers of Golemite receive none of it. <a href="privacy.html">The privacy page</a> has the whole list.</p></div>
+        <div><p>While a session runs: pictures of the window you picked, your microphone's sound and the conversation, sent to the AI service you chose, on your key. The makers of Golemite receive none of it.</p><p>Apart from sessions, the app sends an anonymous count (a random id, the app version, the Windows version and which brain is in use) that you can switch off in Settings, under App. <a href="privacy.html">The privacy page</a> has the whole list.</p></div>
       </details>
     </div>
   </div>
 </section>
 
+<!-- ============ Help ============ -->
 <section id="help">
   <div class="wrap">
     <div class="sec-head">
@@ -373,7 +520,7 @@
     </div>
     <div class="help">
       <div class="card">
-        <div class="ic"><svg class="icon"><use href="#i-pc"/></svg></div>
+        <div class="ic"><svg class="icon"><use href="#i-key"/></svg></div>
         <h3>Press F1 in Golemite</h3>
         <p>It opens the common troubles and what fixes each: a black picture, it cannot hear you, you cannot hear it. Most have a button that takes you to the right setting.</p>
       </div>
@@ -401,6 +548,7 @@
 </footer>
 
 <script src="js/config.js"></script>
+<script src="js/data.js"></script>
 <script src="js/golem.js"></script>
 <script src="js/site.js"></script>
 </body>
