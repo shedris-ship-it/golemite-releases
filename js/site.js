@@ -761,38 +761,53 @@
         // the room each side gets: text on one, the route on the other
         var cw = Math.min(700, Math.round(ww * 0.6)), laneHalf = (ww - cw) / 2, kk = Math.min(1, laneHalf / 240);
         doc.style.setProperty("--jw", cw + "px");
-        var pts = [], edge = 1, ended = false;
+        // The route is one line, x as a smooth function of y: a few anchors per section, joined so that the
+        // line never kinks or doubles back. It drifts across between sections over a long stretch, not in a swerve.
+        var pts = [], marks = [], edge = 1, ended = false;
         secs.forEach(function (sec, k) {
           var r = sec.getBoundingClientRect();
-          var top = r.top - mr.top + 60, bot = r.bottom - mr.top - 60;
-          if (bot - top < 80 || ended) return;
+          var top = r.top - mr.top, bot = r.bottom - mr.top;
+          if (bot - top < 200 || ended) return;
           if (sec.id === "end") {
             var fr = sec.querySelector(".campfire").getBoundingClientRect();
-            pts.push({ x: fr.left - mr.left - 50, y: fr.bottom - mr.top - 6, sec: sec });
+            pts.push({ x: fr.left - mr.left - 50, y: fr.bottom - mr.top - 6 });
+            marks.push({ sec: sec, y: fr.bottom - mr.top - 8 });
             ended = true;
             return;
           }
-          if (!pts.length) pts.push({ x: W / 2, y: top - 150 });
+          if (!pts.length) pts.push({ x: W / 2, y: top - 90 });
+          marks.push({ sec: sec, y: top + 70 });
+          var ease = Math.min(360, (bot - top) * 0.24); // how far into the section the drift across still runs
           if (sec.classList.contains("j-wide")) {
             var m = Math.max(46, wl / 2);
             var x = edge ? wl + ww + wl - m : m;
-            pts.push({ x: x, y: top, sec: sec });
-            pts.push({ x: x, y: bot });
+            pts.push({ x: x, y: top + ease });
+            pts.push({ x: x, y: bot - ease });
           } else {
             var left = sec.classList.contains("j-l");
             var lane = left ? wl + ww - laneHalf * 0.9 : wl + laneHalf * 0.9;
             edge = left ? 1 : 0;
-            var n = Math.max(1, Math.round((bot - top) / 380));
+            var y0 = top + ease, y1 = bot - ease;
+            var n = Math.max(1, Math.round((y1 - y0) / 620));
             for (var j = 0; j <= n; j += 1) {
-              var sway = (55 + ((k * 37 + j * 53) % 70)) * kk; // an uneven wander, the same on every visit
-              pts.push({ x: lane + (j % 2 ? -1 : 1) * (left ? 1 : -1) * sway, y: top + (bot - top) * j / n, sec: j === 0 ? sec : null });
+              var sway = (26 + ((k * 37 + j * 53) % 34)) * kk; // a slow, uneven wander, the same on every visit
+              pts.push({ x: lane + (j % 2 ? -1 : 1) * (left ? 1 : -1) * sway, y: y0 + (y1 - y0) * j / n });
             }
           }
         });
-        var d = "M" + pts[0].x + " " + pts[0].y;
-        for (var i = 1; i < pts.length; i += 1) {
-          var ym = (pts[i - 1].y + pts[i].y) / 2;
-          d += " C" + pts[i - 1].x + " " + ym + " " + pts[i].x + " " + ym + " " + pts[i].x + " " + pts[i].y;
+        // slopes that keep the curve smooth and free of overshoot (monotone cubic)
+        var np = pts.length, dy = [], sl = [], tan = [];
+        for (var a = 0; a < np - 1; a += 1) { dy.push(pts[a + 1].y - pts[a].y); sl.push((pts[a + 1].x - pts[a].x) / dy[a]); }
+        tan.push(sl[0]);
+        for (var b = 1; b < np - 1; b += 1) {
+          if (sl[b - 1] * sl[b] <= 0) tan.push(0);
+          else { var w1 = 2 * dy[b] + dy[b - 1], w2 = dy[b] + 2 * dy[b - 1]; tan.push((w1 + w2) / (w1 / sl[b - 1] + w2 / sl[b])); }
+        }
+        tan.push(sl[np - 2]);
+        var d = "M" + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
+        for (var i = 0; i < np - 1; i += 1) {
+          var h3 = dy[i] / 3;
+          d += " C" + (pts[i].x + tan[i] * h3).toFixed(1) + " " + (pts[i].y + h3).toFixed(1) + " " + (pts[i + 1].x - tan[i + 1] * h3).toFixed(1) + " " + (pts[i + 1].y - h3).toFixed(1) + " " + pts[i + 1].x.toFixed(1) + " " + pts[i + 1].y.toFixed(1);
         }
         lit.setAttribute("d", d);
         tlen = lit.getTotalLength();
@@ -812,8 +827,9 @@
         tnodes.textContent = "";
         scenery.textContent = "";
         stops = [];
-        pts.forEach(function (p) {
-          if (!p.sec) return;
+        marks.forEach(function (mk0) {
+          var mp0 = lit.getPointAtLength(lenAtY(mk0.y));
+          var p = { x: mp0.x, y: mp0.y, sec: mk0.sec };
           var g = mk("g", "trail-stop");
           g.setAttribute("transform", "translate(" + p.x + " " + p.y + ")");
           var ring = mk("circle", "stop-ring"); ring.setAttribute("r", 22);
