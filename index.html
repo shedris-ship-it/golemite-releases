@@ -43,6 +43,8 @@
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></symbol>
   <symbol id="i-brush" viewBox="0 0 24 24"><path d="M19.5 4.5c-3 1-8 5.500-10 9l2 2c3.500-2 8-7 9-10z"/><path d="M8.500 14.500c-2.500 0-3.500 1.500-3.500 3 0 1-.5 1.500-1.500 2 2.500 1 6 .5 6.500-3"/></symbol>
   <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 17.500V13a5 5 0 0 1 4.500-5M13.500 17.500V13A5 5 0 0 1 18 8"/><path d="M5 13h4v4.500H5zM13.500 13h4v4.500h-4z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></symbol>
 </svg>
 
@@ -89,12 +91,11 @@
         <p class="said" id="heroLine">Master back! Hee hee. Angry meat curtain still there, the Wall of Flesh. Go poke it today?</p>
         <div class="bubble-foot">
           <button type="button" class="hear" id="heroHear" hidden><svg class="icon"><use href="#i-sound"/></svg><span>Hear it</span></button>
-          <button type="button" class="reveal" data-adult-on hidden>Show the 18+ lines</button>
         </div>
       </div>
       <div class="stage">
         <div class="ring" aria-hidden="true"></div>
-        <div class="mascot" id="heroGolem" data-golem><img src="img/icon-192.png" alt="The Golemite mascot: a small stone golem with a glowing rune in its chest" width="192" height="192"></div>
+        <div class="mascot" id="heroGolem" data-golem role="button" tabindex="0" aria-label="Press for another line"><img src="img/icon-192.png" alt="The Golemite mascot: a small stone golem with a glowing rune in its chest" width="192" height="192"></div>
       </div>
     </div>
   </div>
@@ -102,7 +103,7 @@
   <div class="ledge-wrap">
     <div class="wrap">
       <div class="cast" id="cast" role="radiogroup" aria-label="Pick a character"></div>
-      <p class="cast-note">Sixteen characters. Eight are free. Press one to meet it.</p>
+      <p class="cast-note">Sixteen characters. Eight are free. Press one to meet it, then press the big one to hear more from it.</p>
     </div>
   </div>
 </section>
@@ -159,11 +160,31 @@
           <svg class="land" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
             <path fill="#2b2f58" d="M0 300V168l58-44 46 30 62-72 54 58 40-26 70 64 52-40 66 52 60-78 58 60 44-28 62 50 68-36 60 44v136z"/>
             <path fill="#1e2342" d="M0 300V214c70-34 150-40 226-14 60 20 104 18 160-6 84-36 170-34 248 2 58 26 112 28 166 8v96z"/>
-            <g fill="#161a30"><path d="M452 196h46v-58h-8v10h-8v-10h-8v10h-8v-10h-8v10h-6z"/><path d="M468 196v-22a7 7 0 0 1 14 0v22z" fill="#f0b760"/></g>
-            <g fill="#12162a"><path d="M40 236l13 -62l13 62z"/><path d="M72 240l10 -46l10 46z"/><path d="M96 238l15 -74l15 74z"/><path d="M604 232l14 -66l14 66z"/><path d="M640 236l11 -50l11 50z"/><path d="M668 234l16 -80l16 80z"/><path d="M702 238l10 -44l10 44z"/><path d="M318 246l9 -38l9 38z"/><path d="M338 248l12 -52l12 52z"/></g>
+            <g fill="#161a30" transform="translate(-296 14)"><path d="M452 196h46v-58h-8v10h-8v-10h-8v10h-8v-10h-8v10h-6z"/><path d="M468 196v-22a7 7 0 0 1 14 0v22z" fill="#f0b760"/></g>
+            <g class="actors" transform="translate(400 205) scale(1.35) translate(-400 -205)">
+              <ellipse class="a-shadow" cx="345" cy="205" rx="20" ry="3.500" fill="#05070d" opacity=".5"/>
+              <g transform="translate(300 205)"><g class="actor a-fire"><circle r="20" cy="-6" fill="#f0a24a" opacity=".16"/><path d="M-8 0h16l-3-3h-10z" fill="#05070d"/><path class="flame" d="M0-18c5 6 7 9 7 12a7 7 0 0 1-14 0c0-3 3-5 4-8 1 2 2 2 3 2 0-2 0-4 0-6z" fill="#ffb35a"/><path class="flame" d="M0-10c2 3 3 4 3 6a3 3 0 0 1-6 0c0-2 2-3 3-6z" fill="#ffe7b0"/></g></g>
+              <g transform="translate(345 205)"><g class="actor a-hero">
+                <path d="M9-22l14-17" stroke="#dfe6f7" stroke-width="2.600" stroke-linecap="round"/><path d="M7-20l6 5" stroke="#e7b467" stroke-width="2.600" stroke-linecap="round"/>
+                <path d="M-11 0l2-23q9-9 18 0l2 23z" fill="#0a0c16"/><path d="M-9-23q9-9 18 0l-1 5q-8-5-16 0z" fill="#c9503f"/>
+                <circle cy="-33" r="7.500" fill="#0a0c16"/><path d="M-7.500-34a7.500 7.500 0 0 1 15 0l-3-1.500q-4.500-3-9 0z" fill="#8b93b0"/>
+                <path d="M-13-24h-6v16q0 6 6 9z" fill="#3a4268" stroke="#8b93b0" stroke-width="1.200"/>
+              </g></g>
+              <g transform="translate(350 160)"><g class="actor a-ask"><circle r="11" fill="#0a0c16" stroke="#ffd98a" stroke-width="1.500"/><path d="M-3.500-3a3.500 3.500 0 1 1 5 3.200c-1 .6-1.500 1.200-1.500 2.300M0 6.200v.3" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/></g></g>
+              <g transform="translate(410 205)"><g class="actor a-rocks"><path d="M-22 0l5-13 10-4 7 6 9-3 8 8 3 6z" fill="#0d1020"/><path d="M-12-13l5 4M9-9l3 4" stroke="#4a5280" stroke-width="1.400" stroke-linecap="round"/><path d="M-36 2l12-26M-28-26q6-4 12 2" fill="none" stroke="#8b93b0" stroke-width="2.200" stroke-linecap="round"/></g></g>
+              <g transform="translate(420 201)"><g class="actor a-loot"><circle r="15" fill="#8fe3ff" opacity=".16"/><path d="M0-12l8 9-8 10-8-10z" fill="#8fe3ff"/><path d="M0-12l3 9h-6zM-8-3h16" fill="#d9f6ff" stroke="#d9f6ff" stroke-width=".6"/></g></g>
+              <g transform="translate(455 205)"><g class="actor a-boss">
+                <path d="M-40 0q-10-46 16-62l-12-26 22 18q14-5 28 0l22-18-12 26q26 16 16 62z" fill="#07080f"/>
+                <path d="M-40 0q-12-18-20-8M40 0q12-18 20-8" fill="none" stroke="#07080f" stroke-width="7" stroke-linecap="round"/>
+                <g class="a-eyes"><path d="M-17-46l11 4-11 3zM17-46l-11 4 11 3z" fill="#ff5a4d"/><circle cx="-13" cy="-43" r="9" fill="#ff5a4d" opacity=".2"/><circle cx="13" cy="-43" r="9" fill="#ff5a4d" opacity=".2"/></g>
+                <path d="M-12-28l4 6 4-6 4 6 4-6 4 6 4-6" fill="none" stroke="#c9cbe0" stroke-width="1.600" stroke-linejoin="round" opacity=".8"/>
+              </g></g>
+              <g class="actor a-stars" fill="#ffe1a0"><path d="M300 120l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M398 96l1.500 4.500 4.500 1.500-4.500 1.500-1.500 4.500-1.500-4.500-4.500-1.500 4.500-1.500z"/><path d="M470 132l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M352 84l1.500 4.500 4.500 1.500-4.500 1.500-1.500 4.500-1.500-4.500-4.500-1.500 4.500-1.500z"/></g>
+            </g>
+            <g fill="#12162a"><path d="M40 236l13 -62l13 62z"/><path d="M72 240l10 -46l10 46z"/><path d="M96 238l15 -74l15 74z"/><path d="M604 232l14 -66l14 66z"/><path d="M640 236l11 -50l11 50z"/><path d="M668 234l16 -80l16 80z"/><path d="M702 238l10 -44l10 44z"/></g>
             <path fill="#0c0f1c" d="M0 300v-52c90-16 170-18 262-6 96 12 180 12 276-2 92-14 176-12 262 6v54z"/>
-            <g><circle cx="238" cy="244" r="26" fill="#f0a24a" opacity=".16"/><circle cx="238" cy="246" r="4" fill="#ffd08a"/><path d="M216 252c0-9 3-15 8-15s8 6 8 15z" fill="#05070d"/><circle cx="224" cy="232" r="5" fill="#05070d"/></g>
           </svg>
+          <div class="soil"></div>
           <div class="hud hud-health"><span class="hud-label">Health</span><span class="bar"><i></i></span></div>
           <div class="hud hud-map"></div>
           <div class="hud hud-slots"><i></i><i></i><i></i><i></i><i></i></div>
@@ -176,7 +197,6 @@
           <div class="cap-line"><span class="cap-who" id="demoWho">Gremlin</span><span id="demoLine">Hee hee! How ground taste, master? Golemite taste it once, taste like Golemite. Next time drink when red bar half gone, then swing.</span></div>
           <div class="cap-foot">
             <button type="button" class="hear" id="demoHear" hidden><svg class="icon"><use href="#i-sound"/></svg><span>Hear it</span></button>
-            <button type="button" class="reveal" data-adult-on hidden>Show the 18+ lines</button>
           </div>
         </div>
       </div>
@@ -188,7 +208,7 @@
       </div>
 
       <div class="panel">
-        <h3>What just happened?</h3>
+        <div class="panel-head"><h3>What just happened?</h3><button type="button" class="hear" id="demoPlay"><svg class="icon"><use href="#i-play"/></svg><span>Play a whole session</span></button></div>
         <div class="moments" id="moments" role="radiogroup" aria-label="Pick a moment">
           <button type="button" role="radio" data-moment="hello"><b>You start a session</b><span>It says hello</span></button>
           <button type="button" role="radio" data-moment="next"><b>You ask what to do next</b><span>It answers from your screen</span></button>
@@ -296,11 +316,20 @@
     <div class="tier-head"><h3>Four more</h3><span class="tier plus">Golemite Plus</span><p>Without Plus you can still press one in the app to see how it looks and talks.</p></div>
     <div class="gallery" data-tier="plus" role="radiogroup" aria-label="Golemite Plus characters"></div>
 
-    <div class="tier-head"><h3>Four for adults</h3><span class="tier adult">Golemite Plus, 18+</span><p>They swear constantly and tell dirty jokes. In the app they stay hidden until you switch them on and say you are 18 or older.</p><button type="button" class="reveal" data-adult-toggle aria-pressed="false">Show their lines</button></div>
-    <div class="gallery" data-tier="adult" role="radiogroup" aria-label="Golemite Plus 18+ characters"></div>
+    <div class="tier-head"><h3>Four for adults</h3><span class="tier adult">Golemite Plus, 18+</span><p>Hidden here, and hidden in the app, until an adult asks for them.</p><button type="button" class="reveal" data-adult-hide hidden>Hide them again</button></div>
+    <div class="gate-card" data-adult-gate>
+      <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+      <div>
+      <h4>These four are for adults only.</h4>
+      <p>They swear in nearly every line and tell crude, dirty jokes, out loud and in the captions. It is meant as comedy, and some people will find it vulgar or offensive.</p>
+      <p>They are written to stay clear of slurs and of real people. If this is not your kind of humour, leave them hidden. Nothing else on this page changes.</p>
+      <div class="gate-btns"><button type="button" class="btn ghost sm" data-adult-yes>I am 18 or older. Show them</button></div>
+      </div>
+    </div>
+    <div class="gallery" data-tier="adult" role="radiogroup" aria-label="Golemite Plus 18+ characters" hidden></div>
 
     <p class="after-note">You also choose what it calls you, how long its answers run, how much it explains and how much it may spoil. You can add notes of your own on how it should be.</p>
-    <noscript><p class="after-note">The sixteen characters: Steady, Gruff, Gremlin, Hype, Sage, Righteous, Bard and Wicked are free. Eldritch, Stack, The Don and Narrator come with Golemite Plus, and so do four for adults: Salty, Meemaw, Crashout and Stoner.</p></noscript>
+    <noscript><p class="after-note">The sixteen characters: Steady, Gruff, Gremlin, Hype, Sage, Righteous, Bard and Wicked are free. Eldritch, Stack, The Don and Narrator come with Golemite Plus, and so do four more that are for adults only.</p></noscript>
   </div>
 </section>
 
@@ -311,6 +340,11 @@
       <span class="kicker">What it knows</span>
       <h2>It works with any game. It knows these well.</h2>
       <p class="sub">A pack is what Golemite knows about one game or app. Packs hold checked facts only: each one is checked against the game's wiki or the official documentation, and records the pages it was checked against. For anything else, it looks things up on the game's own wiki when you ask.</p>
+    </div>
+    <div class="finder">
+      <label for="find">Is yours on the list?</label>
+      <div class="find-box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="find" type="search" placeholder="Type a game or an app" autocomplete="off" spellcheck="false"></div>
+      <p id="findSay" aria-live="polite"></p>
     </div>
     <div class="knows">
       <div class="card">
@@ -367,6 +401,11 @@
       <span class="kicker">Privacy</span>
       <h2>It watches your screen. So here is exactly what it does with it.</h2>
     </div>
+    <div class="flow" role="img" aria-label="During a session, what Golemite sees and hears goes from your PC straight to the AI service you chose, on your own key. There is no Golemite server in between.">
+      <div class="flow-node"><svg class="icon"><use href="#i-eye"/></svg><b>Your PC</b><span>Golemite, your keys, its notes and your past sessions</span></div>
+      <div class="flow-wire"><span class="flow-what">What it sees and hears, only during a session</span><i></i><span class="flow-none">No Golemite server in between</span></div>
+      <div class="flow-node ai"><svg class="icon"><use href="#i-sparkle"/></svg><b>The AI service you chose</b><span>On your own key, under that service's terms</span></div>
+    </div>
     <ul class="ticks priv">
       <li><svg class="icon"><use href="#i-check"/></svg><div><b>Nothing from your sessions comes to us</b><span>No account. The people who make Golemite never receive your screen, your voice or your conversations.</span></div></li>
       <li><svg class="icon"><use href="#i-check"/></svg><div><b>Only the window you pick</b><span>Never any other window. In Workshop it looks away from password managers, banking pages and chat apps.</span></div></li>
@@ -414,7 +453,7 @@
           <li><svg class="icon"><use href="#i-brain"/></svg><span><b>Memory.</b> It remembers you between sessions: how you play, what you are working on, and the running jokes and old enemies you two share.</span></li>
           <li><svg class="icon"><use href="#i-scroll"/></svg><span><b>Session recaps.</b> After a session it tells the whole thing back in its own voice: the best moments, what you did well and what to work on. Next session it checks on those.</span></li>
           <li><svg class="icon"><use href="#i-chat"/></svg><span><b>Longer sessions in mind.</b> Choose how far back in a session it keeps track of what was said, up to the whole thing, if you are fine spending more on your own key.</span></li>
-          <li><svg class="icon"><use href="#i-quote"/></svg><span><b>More characters.</b> Eldritch, who remembers the future. Stack, one very normal golem. The Don, a mob boss who talks business. Narrator, who wishes you would follow the script. Four foul-mouthed 18+ ones, Salty, Meemaw, Crashout and Stoner, are yours to switch on.</span></li>
+          <li><svg class="icon"><use href="#i-quote"/></svg><span><b>More characters.</b> Eldritch, who remembers the future. Stack, one very normal golem. The Don, a mob boss who talks business. Narrator, who wishes you would follow the script. Four foul-mouthed 18+ ones stay hidden until you switch them on.</span></li>
           <li><svg class="icon"><use href="#i-sparkle"/></svg><span><b>Stone looks.</b> Carve your Golemite from obsidian, crystal, ember, moss, gold or frost.</span></li>
         </ul>
         <div class="stones" id="stones" aria-hidden="true"></div>
@@ -470,6 +509,7 @@
       <span class="kicker">Questions</span>
       <h2>Fair things to ask.</h2>
     </div>
+    <div class="faq-grid">
     <div class="faq">
       <details>
         <summary>Is it really free?</summary>
@@ -497,7 +537,7 @@
       </details>
       <details>
         <summary>Are the 18+ characters on by default?</summary>
-        <div><p>No. Salty, Meemaw, Crashout and Stoner come with Golemite Plus and stay hidden until you turn on 18+ personalities and say you are 18 or older. Leave that off if kids use the PC or can hear it.</p></div>
+        <div><p>No. Four Golemite Plus characters are for adults: they swear constantly and tell dirty jokes. They stay hidden until you turn on 18+ personalities and say you are 18 or older. Leave that off if kids use the PC or can hear it. This website hides them the same way.</p></div>
       </details>
       <details>
         <summary>How do I cancel Plus?</summary>
@@ -507,6 +547,14 @@
         <summary>What leaves my PC?</summary>
         <div><p>While a session runs: pictures of the window you picked, your microphone's sound and the conversation, sent to the AI service you chose, on your key. The makers of Golemite receive none of it.</p><p>Apart from sessions, the app sends an anonymous count (a random id, the app version, the Windows version and which brain is in use) that you can switch off in Settings, under App. <a href="privacy.html">The privacy page</a> has the whole list.</p></div>
       </details>
+    </div>
+    <aside class="faq-side">
+      <div class="mascot" id="faqGolem" data-golem></div>
+      <h3>Still wondering?</h3>
+      <p>The quickest answer is to try it. Golemite is free, and so is the brain it starts with.</p>
+      <a class="btn primary sm" data-download href="https://github.com/shedris-ship-it/golemite-releases/releases/latest"><svg class="icon"><use href="#i-down"/></svg>Download for Windows</a>
+      <p class="faq-mail">Or write to <span data-support><a href="mailto:GolemiteSupport@gmail.com">GolemiteSupport@gmail.com</a></span>.</p>
+    </aside>
     </div>
   </div>
 </section>
@@ -546,6 +594,18 @@
     <p>Game and app names belong to their owners. Golemite is not affiliated with them or endorsed by them, or by Anthropic, Google or Deepgram. Golemite Plus is sold through Polar.</p>
   </div>
 </footer>
+
+<dialog class="gate" id="adultGate" aria-labelledby="gateTitle">
+  <span class="tier adult">Golemite Plus, 18+</span>
+  <h2 id="gateTitle">These four are for adults only.</h2>
+  <p>They swear in nearly every line and tell crude, dirty jokes, out loud and in the captions. It is meant as comedy, and some people will find it vulgar or offensive.</p>
+  <p>They are written to stay clear of slurs and of real people. If this is not your kind of humour, leave them hidden. Nothing else on this page changes.</p>
+  <div class="gate-btns">
+    <button type="button" class="btn primary sm" data-adult-yes>I am 18 or older. Show them</button>
+    <button type="button" class="btn ghost sm" data-adult-no autofocus>Keep them hidden</button>
+  </div>
+  <p class="gate-note">In the app they are off until you switch on 18+ personalities and confirm your age.</p>
+</dialog>
 
 <script src="js/config.js"></script>
 <script src="js/data.js"></script>

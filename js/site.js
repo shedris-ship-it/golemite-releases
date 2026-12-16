@@ -23,7 +23,10 @@
 
   var current = rune(doc.dataset.temperament || "cheeky").id;
   var moment = "death";
-  // The 18+ characters' lines stay covered until the visitor asks for them, for this visit only.
+  var heroKey = "hello"; // which of its lines the big one is saying; pressing it moves on
+  var HERO_KEYS = ["hello", "next", "win", "warn", "unsure", "wrong", "death"];
+  // The four 18+ characters are not on the page at all until the visitor reads the warning and says they are
+  // an adult. That holds for this tab only.
   var adult = false;
   try { adult = window.sessionStorage.getItem("golemite-18") === "1"; } catch (e) { /* no storage: stays off */ }
 
@@ -98,14 +101,21 @@
     } catch (e) { quiet(); }
   }
   var heard = function (r, key) { return r.heard && r.heard.indexOf(key) >= 0; };
-  var covered = function (r) { return r.adult && !adult; };
-  var coverText = function (r) { return r.name + " is an 18+ character and swears constantly. Its lines are covered until you ask to see them."; };
+  var shown = function (r) { return adult || !r.adult; };
+  var visible = function () { return RUNES.filter(shown); };
 
   // ---- a portrait: the app's drawing in one costume, without the parts of the other fifteen ----
   function portrait(id) {
     var t = document.createElement("template");
     t.innerHTML = G.golemSvg(id);
     all(".only:not(." + id + ")", t.content).forEach(function (n) { n.parentNode.removeChild(n); });
+    return t.innerHTML;
+  }
+  // The same golem with no costume at all: what stands on the 18+ shelf while it is hidden.
+  function blank() {
+    var t = document.createElement("template");
+    t.innerHTML = G.golemSvg("steady");
+    all(".only", t.content).forEach(function (n) { n.parentNode.removeChild(n); });
     return t.innerHTML;
   }
   // A portrait holds still until the pointer is on it, as in the app's own picker.
@@ -116,22 +126,26 @@
     node.addEventListener("pointerleave", function () { m.classList.add("still"); });
   }
 
-  function build() {
-    var hero = byId("heroGolem");
-    if (hero) hero.innerHTML = G.golemSvg();
-    var mini = byId("demoGolem");
-    if (mini) mini.innerHTML = G.golemSvg();
-    var closer = byId("closerGolem");
-    if (closer) closer.innerHTML = G.golemSvg();
-
+  // Everything that lists the characters. It is made again when the 18+ four are shown or hidden, so while they
+  // are hidden nothing of them is in the page.
+  function buildCast() {
     // The cast on its three shelves.
     var cast = byId("cast");
     if (cast) {
+      cast.textContent = "";
       ["free", "plus", "adult"].forEach(function (tier) {
         var group = el("div", { class: "cast-group", "data-tier": tier });
         var figs = el("div", { class: "figs" });
         var names = el("div", { class: "names", "aria-hidden": "true" });
-        RUNES.filter(function (r) { return tierOf(r) === tier; }).forEach(function (r) {
+        if (tier === "adult" && !adult) {
+          var one = '<span class="mascot still">' + blank() + "</span>";
+          figs.appendChild(el("button", { type: "button", class: "cast-lock", "data-adult-ask": "", "aria-label": "Four 18+ characters, hidden. Press to read the warning." },
+            one + one + one + one + '<span class="lock-badge"><svg class="icon"><use href="#i-lock"/></svg>Adults only</span>'));
+          var hid = el("span", {});
+          hid.textContent = "Hidden until you ask";
+          names.appendChild(hid);
+        }
+        visible().filter(function (r) { return tierOf(r) === tier; }).forEach(function (r) {
           var b = el("button", { type: "button", class: "cast-btn", role: "radio", "data-rune": r.id, "aria-label": r.name + ": " + r.blurb + " (" + TIER_NAME[tier] + ")", title: r.name, style: "--c:" + r.color }, '<span class="mascot still">' + portrait(r.id) + "</span>");
           wakeOnHover(b);
           figs.appendChild(b);
@@ -152,21 +166,19 @@
     // The rune buttons beside the little game.
     var grid = byId("runeGrid");
     if (grid) {
-      RUNES.forEach(function (r) {
+      grid.textContent = "";
+      visible().forEach(function (r) {
         grid.appendChild(el("button", { type: "button", class: "rune-btn", role: "radio", "data-rune": r.id, "aria-label": r.name + ": " + r.blurb, title: r.name, style: "--c:" + r.color }, G.runeSvg(r.id)));
       });
+      if (!adult) grid.appendChild(el("button", { type: "button", class: "rune-btn rune-lock", "data-adult-ask": "", "aria-label": "Four 18+ characters, hidden. Press to read the warning.", title: "18+ characters" }, "18+"));
     }
-
-    // A small speaker on the moments that have recordings.
-    all("#moments [data-moment]").forEach(function (b) {
-      var key = b.getAttribute("data-moment");
-      if (RUNES.some(function (r) { return heard(r, key); })) b.insertAdjacentHTML("beforeend", '<svg class="icon snd" aria-label="with sound"><use href="#i-sound"/></svg>');
-    });
 
     // The cast up close.
     all(".gallery").forEach(function (g) {
       var tier = g.getAttribute("data-tier");
-      RUNES.filter(function (r) { return tierOf(r) === tier; }).forEach(function (r) {
+      g.textContent = "";
+      g.hidden = tier === "adult" && !adult;
+      visible().filter(function (r) { return tierOf(r) === tier; }).forEach(function (r) {
         var card = el("article", { class: "char", "data-char": r.id, style: "--c:" + r.color });
         var pickBtn = el("button", { type: "button", class: "char-pick", role: "radio", "data-rune": r.id, "aria-label": r.name + ": " + r.blurb },
           '<span class="mascot still">' + portrait(r.id) + "</span>" +
@@ -190,12 +202,35 @@
         g.appendChild(card);
       });
     });
+  }
+
+  function build() {
+    var hero = byId("heroGolem");
+    if (hero) hero.innerHTML = G.golemSvg();
+    var mini = byId("demoGolem");
+    if (mini) mini.innerHTML = G.golemSvg();
+    var closer = byId("closerGolem");
+    if (closer) closer.innerHTML = G.golemSvg();
+    var side = byId("faqGolem");
+    if (side) side.innerHTML = G.golemSvg();
+
+    buildCast();
+
+    // A small speaker on the moments that have recordings.
+    all("#moments [data-moment]").forEach(function (b) {
+      var key = b.getAttribute("data-moment");
+      if (RUNES.some(function (r) { return heard(r, key); })) b.insertAdjacentHTML("beforeend", '<svg class="icon snd" aria-label="with sound"><use href="#i-sound"/></svg>');
+    });
 
     // The free eight, in the free plan.
     var eight = byId("freeEight");
     if (eight) {
       RUNES.filter(function (r) { return tierOf(r) === "free"; }).forEach(function (r) {
-        eight.appendChild(el("figure", { style: "--c:" + r.color }, '<span class="mascot still">' + portrait(r.id) + "</span>"));
+        var f8 = el("figure", { style: "--c:" + r.color }, '<span class="mascot still">' + portrait(r.id) + "</span>");
+        var c8 = el("figcaption");
+        c8.textContent = r.name;
+        f8.appendChild(c8);
+        eight.appendChild(f8);
       });
     }
 
@@ -212,20 +247,14 @@
     }
   }
 
-  function cardLine(r) { return covered(r) ? "This line is covered. " + r.name + " swears constantly." : "\u201C" + r.sample + "\u201D"; }
+  function cardLine(r) { return "\u201C" + r.sample + "\u201D"; }
 
   function paintCards() {
     all(".char").forEach(function (card) {
       var r = rune(card.getAttribute("data-char"));
       var line = card.querySelector(".char-line");
       line.textContent = cardLine(r);
-      var h = card.querySelector(".hear");
-      if (h) h.hidden = covered(r);
       card.classList.toggle("on", r.id === current);
-    });
-    all("[data-adult-toggle]").forEach(function (b) {
-      b.setAttribute("aria-pressed", adult ? "true" : "false");
-      b.textContent = adult ? "Cover their lines" : "Show their lines";
     });
   }
 
@@ -237,11 +266,11 @@
     set("heroBlurb", r.blurb);
     var tag = byId("heroTier");
     if (tag) { tag.textContent = TIER_NAME[tier]; tag.className = "tier" + (tier === "free" ? "" : " " + tier); }
-    var text = covered(r) ? coverText(r) : r.lines.hello;
-    write(byId("heroLine"), text, spoken && !covered(r));
-    if (spoken && !covered(r)) mouth(byId("heroGolem"), text);
+    var text = r.lines[heroKey];
+    write(byId("heroLine"), text, spoken);
+    if (spoken) mouth(byId("heroGolem"), text);
     var h = byId("heroHear");
-    if (h) h.hidden = covered(r) || !heard(r, "hello");
+    if (h) h.hidden = !heard(r, heroKey);
   }
 
   function paintDemo(spoken) {
@@ -262,26 +291,27 @@
     set("demoWho", r.name);
     set("panelWho", r.name);
     set("panelBlurb", r.blurb);
-    var text = covered(r) ? coverText(r) : r.lines[moment];
-    write(byId("demoLine"), text, spoken && !covered(r));
+    var text = r.lines[moment];
+    write(byId("demoLine"), text, spoken);
     var mini = byId("demoGolem");
     if (mini) {
       mini.classList.toggle("happy", moment === "win" || moment === "hello");
-      if (spoken && !covered(r)) mouth(mini, text);
+      if (spoken) mouth(mini, text);
     }
     var h = byId("demoHear");
-    if (h) h.hidden = covered(r) || !heard(r, moment);
+    if (h) h.hidden = !heard(r, moment);
   }
 
   function paintGates() {
-    var r = rune(current);
-    all("[data-adult-on]").forEach(function (b) { b.hidden = !covered(r); });
+    all("[data-adult-gate]").forEach(function (n) { n.hidden = adult; });
+    all("[data-adult-hide]").forEach(function (n) { n.hidden = !adult; });
   }
 
   /** Puts the whole page in one character: its light, its costume on the big mascots, its lines. */
   function pick(id, spoken) {
     var r = rune(id);
     current = r.id;
+    heroKey = "hello";
     quiet();
     doc.dataset.temperament = r.id;
     doc.style.setProperty("--rune", r.color);
@@ -304,10 +334,76 @@
     adult = on;
     try { window.sessionStorage.setItem("golemite-18", on ? "1" : "0"); } catch (e) { /* this visit only anyway */ }
     quiet();
-    paintHero(false);
-    paintDemo(false);
-    paintCards();
-    paintGates();
+    buildCast();
+    pick(shown(rune(current)) ? current : "cheeky", false);
+    var sr = byId("sr");
+    if (sr) sr.textContent = on ? "The four 18+ characters are shown." : "The four 18+ characters are hidden.";
+  }
+
+  // Pressing the big one: it says the next of its lines and is pleased to be asked.
+  var pokeTimer = 0;
+  function poke() {
+    var hm = byId("heroGolem");
+    if (!hm) return;
+    quiet();
+    heroKey = HERO_KEYS[(HERO_KEYS.indexOf(heroKey) + 1) % HERO_KEYS.length];
+    paintHero(true);
+    hm.classList.add("happy");
+    clearTimeout(pokeTimer);
+    pokeTimer = setTimeout(function () { hm.classList.remove("happy"); }, 1200);
+  }
+
+  // The little game played through by itself: one session from hello to the boss going down.
+  var TOUR = ["hello", "next", "warn", "death", "win"];
+  var tour = null;
+  function stopTour() {
+    if (!tour) return;
+    clearTimeout(tour.timer);
+    tour = null;
+    var b = byId("demoPlay");
+    if (b) { b.classList.remove("playing"); b.querySelector("span").textContent = "Play a whole session"; b.querySelector("use").setAttribute("href", "#i-play"); }
+    var ms = byId("moments");
+    if (ms) ms.classList.remove("touring");
+  }
+  function startTour() {
+    quiet();
+    tour = { i: 0, timer: 0 };
+    var b = byId("demoPlay");
+    if (b) { b.classList.add("playing"); b.querySelector("span").textContent = "Stop"; b.querySelector("use").setAttribute("href", "#i-stop"); }
+    var ms = byId("moments");
+    (function step() {
+      moment = TOUR[tour.i];
+      var len = rune(current).lines[moment].length;
+      var ms_ = reduce ? 3500 : Math.min(2400, 400 + len * 20) + 1700 + len * 26;
+      if (ms) { ms.classList.remove("touring"); ms.style.setProperty("--dur", ms_ + "ms"); void ms.offsetWidth; ms.classList.add("touring"); }
+      paintDemo(true);
+      tour.timer = setTimeout(function () {
+        if (!tour) return;
+        tour.i += 1;
+        if (tour.i >= TOUR.length) { stopTour(); return; }
+        step();
+      }, ms_);
+    })();
+  }
+
+  // The warning, asked from the shelf or the rune row. The characters' section carries the same words in the page.
+  var gate = byId("adultGate");
+  var gateFrom = null;
+  function ask(from) {
+    gateFrom = from;
+    if (gate && gate.showModal) gate.showModal();
+    else { var g = document.querySelector("[data-adult-gate]"); if (g) g.scrollIntoView({ block: "center" }); }
+  }
+  function answer(yes) {
+    var scope = gateFrom && gateFrom.closest ? gateFrom.closest("#cast, #runeGrid") : null;
+    if (gate && gate.open) gate.close();
+    if (!yes) { if (gateFrom && gateFrom.focus) gateFrom.focus(); gateFrom = null; return; }
+    setAdult(true);
+    var first = visible().filter(function (r) { return r.adult; })[0];
+    var to = first && (scope || document.querySelector('.gallery[data-tier="adult"]'));
+    var b = to && to.querySelector('[data-rune="' + first.id + '"]');
+    if (b) b.focus({ preventScroll: !!scope });
+    gateFrom = null;
   }
 
   if (G && RUNES.length) {
@@ -336,7 +432,7 @@
       }
       if (t.closest("#heroHear")) {
         var hm = byId("heroGolem");
-        hear(current, "hello", byId("heroHear"), function () { hm.classList.add("talk"); }, function () { hm.classList.remove("talk"); });
+        hear(current, heroKey, byId("heroHear"), function () { hm.classList.add("talk"); }, function () { hm.classList.remove("talk"); });
         return;
       }
       if (t.closest("#demoHear")) {
@@ -344,21 +440,30 @@
         hear(current, moment, byId("demoHear"), function () { dm.classList.add("talk"); }, function () { dm.classList.remove("talk"); });
         return;
       }
-      if (t.closest("[data-adult-on]")) { setAdult(true); return; }
-      if (t.closest("[data-adult-toggle]")) { setAdult(!adult); return; }
+      var asks = t.closest("[data-adult-ask]");
+      if (asks) { ask(asks); return; }
+      var yes = t.closest("[data-adult-yes]");
+      if (yes) { if (!gateFrom) gateFrom = yes; answer(true); return; }
+      if (t.closest("[data-adult-no]")) { answer(false); return; }
+      if (t.closest("[data-adult-hide]")) { setAdult(false); var hg = document.querySelector("[data-adult-gate] [data-adult-yes]"); if (hg) hg.focus({ preventScroll: true }); return; }
+      if (gate && t === gate) { answer(false); return; }
+      if (t.closest("#demoPlay")) { if (tour) stopTour(); else startTour(); return; }
+      if (t.closest("#heroGolem")) { poke(); return; }
       var mo = t.closest("#moments [data-moment]");
-      if (mo) { quiet(); moment = mo.getAttribute("data-moment"); paintDemo(true); return; }
+      if (mo) { stopTour(); quiet(); moment = mo.getAttribute("data-moment"); paintDemo(true); return; }
       var ru = t.closest("[data-rune]");
       if (ru) pick(ru.getAttribute("data-rune"), true);
     });
 
     // Arrow keys move through a group of choices, as radio buttons do.
     document.addEventListener("keydown", function (e) {
+      if ((e.key === "Enter" || e.key === " ") && e.target.id === "heroGolem") { e.preventDefault(); poke(); return; }
       var step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
       if (!step || !e.target.closest) return;
       var mo = e.target.closest("#moments [data-moment]");
       if (mo) {
         e.preventDefault();
+        stopTour();
         var keys = Object.keys(MOMENTS);
         moment = keys[(keys.indexOf(moment) + step + keys.length) % keys.length];
         quiet();
@@ -371,14 +476,64 @@
       if (!ru) return;
       e.preventDefault();
       var scope = ru.closest("#cast, #runeGrid, #characters") || document;
-      var i = RUNES.findIndex(function (r) { return r.id === current; });
-      var next = RUNES[(i + step + RUNES.length) % RUNES.length].id;
+      var list = visible();
+      var i = list.findIndex(function (r) { return r.id === current; });
+      var next = list[(i + step + list.length) % list.length].id;
       pick(next, true);
       var b = scope.querySelector('[data-rune="' + next + '"]');
       if (b) b.focus();
     });
 
+    if (!shown(rune(current))) current = "cheeky";
     pick(current, false);
+  }
+
+  // ---- is my game on the list? ----
+  var find = byId("find");
+  var findSay = byId("findSay");
+  if (find && findSay) {
+    var chips = all("#knows .chips li");
+    find.addEventListener("input", function () {
+      var q = find.value.trim().toLowerCase();
+      var hits = [];
+      chips.forEach(function (c) {
+        var hit = q.length > 0 && c.textContent.toLowerCase().indexOf(q) >= 0;
+        c.classList.toggle("hit", hit);
+        c.classList.toggle("miss", q.length > 0 && !hit);
+        if (hit) hits.push(c.textContent);
+      });
+      if (!q) findSay.textContent = "";
+      else if (hits.length === 1) findSay.textContent = "Yes. Golemite has a pack for " + hits[0] + ".";
+      else if (hits.length > 1 && hits.length <= 3) findSay.textContent = "Yes. Golemite has packs for " + hits.slice(0, -1).join(", ") + " and " + hits[hits.length - 1] + ".";
+      else if (hits.length > 3) findSay.textContent = hits.length + " packs match so far.";
+      else if (q.length < 2) findSay.textContent = "";
+      else findSay.textContent = "No pack for \u201C" + find.value.trim() + "\u201D yet. Golemite still watches it and talks with you about it, and it looks things up on the game\u2019s own wiki when you ask.";
+    });
+  }
+
+  // ---- sections arrive as you reach them, and the menu shows where you are ----
+  if (window.IntersectionObserver) {
+    if (!reduce) {
+      var rv = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); rv.unobserve(en.target); } });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+      all("section:not(.hero) > .wrap > *").forEach(function (n) {
+        if (n.getBoundingClientRect().top < window.innerHeight) return; // already in view: leave it be
+        n.classList.add("rv");
+        rv.observe(n);
+      });
+    }
+    var navLinks = all('.top nav a[href^="#"]');
+    var seen = {};
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting; });
+      var on = "";
+      navLinks.forEach(function (a) { var id = a.getAttribute("href").slice(1); if (!on && seen[id]) on = id; });
+      navLinks.forEach(function (a) {
+        if (a.getAttribute("href").slice(1) === on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    navLinks.forEach(function (a) { var sec = byId(a.getAttribute("href").slice(1)); if (sec) spy.observe(sec); });
   }
 
   // ---- the newest installer, asked of GitHub once per visit ----
