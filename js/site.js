@@ -690,8 +690,12 @@
       var mk = function (tag, cls) { var n = document.createElementNS(NS, tag); if (cls) n.setAttribute("class", cls); return n; };
       var tsvg = mk("svg", "trail");
       tsvg.setAttribute("aria-hidden", "true");
-      var layers = ["trail-shadow", "trail-base", "trail-cobble", "trail-glow", "trail-lit"].map(function (c) { var p = mk("path", c); tsvg.appendChild(p); return p; });
-      var glow = layers[3], lit = layers[4];
+      // No road is drawn. The route is only where he walks, and what shows is the footprints he leaves.
+      var lit = mk("path", "trail-route");
+      tsvg.appendChild(lit);
+      var tprints = mk("g", "trail-prints");
+      tsvg.appendChild(tprints);
+      var prints = [], printsOn = 0, STEP = 30;
       var tnodes = mk("g", "trail-nodes");
       tsvg.appendChild(tnodes);
       mainEl.insertBefore(tsvg, mainEl.firstChild);
@@ -749,7 +753,8 @@
             edge = left ? 1 : 0;
             var n = Math.max(1, Math.round((bot - top) / 380));
             for (var j = 0; j <= n; j += 1) {
-              pts.push({ x: lane + (j % 2 ? -1 : 1) * (left ? 1 : -1) * 105, y: top + (bot - top) * j / n, sec: j === 0 ? sec : null });
+              var sway = 55 + ((k * 37 + j * 53) % 70); // an uneven wander, the same on every visit
+              pts.push({ x: lane + (j % 2 ? -1 : 1) * (left ? 1 : -1) * sway, y: top + (bot - top) * j / n, sec: j === 0 ? sec : null });
             }
           }
         });
@@ -758,10 +763,21 @@
           var ym = (pts[i - 1].y + pts[i].y) / 2;
           d += " C" + pts[i - 1].x + " " + ym + " " + pts[i].x + " " + ym + " " + pts[i].x + " " + pts[i].y;
         }
-        layers.forEach(function (p) { p.setAttribute("d", d); });
+        lit.setAttribute("d", d);
         tlen = lit.getTotalLength();
-        lit.style.strokeDasharray = tlen;
-        glow.style.strokeDasharray = tlen;
+        tprints.textContent = "";
+        prints = [];
+        printsOn = 0;
+        for (var L = 40, f = 0; L < tlen - 10; L += STEP, f += 1) {
+          var a0 = lit.getPointAtLength(L), a1 = lit.getPointAtLength(L + 6);
+          var ang = Math.atan2(a1.y - a0.y, a1.x - a0.x);
+          var off = (f % 2 ? 1 : -1) * 11;
+          var fp = mk("path", "print");
+          fp.setAttribute("d", "M-5.500 4.500v-6a5.500 5.500 0 0 1 11 0v6a5.500 4.500 0 0 1-11 0zM-5-11.500a2 2 0 1 1 .01 0zM0-13a2 2 0 1 1 .01 0zM5-11.500a2 2 0 1 1 .01 0z");
+          fp.setAttribute("transform", "translate(" + (a0.x - Math.sin(ang) * off).toFixed(1) + " " + (a0.y + Math.cos(ang) * off).toFixed(1) + ") rotate(" + (ang * 180 / Math.PI + 90 + (f % 2 ? 8 : -8)).toFixed(1) + ")");
+          tprints.appendChild(fp);
+          prints.push(fp);
+        }
         tnodes.textContent = "";
         stops = [];
         pts.forEach(function (p) {
@@ -784,7 +800,9 @@
       var aim = function () { if (journey && tlen) tgoal = lenAtY(window.scrollY + window.innerHeight * 0.56 - mainTop); };
       var happyTimer = 0;
       var paintTrail = function (quietly) {
-        lit.style.strokeDashoffset = glow.style.strokeDashoffset = (tlen - tcur).toFixed(1);
+        var want = Math.max(0, Math.min(prints.length, Math.floor((tcur - 40 - 34) / STEP) + 1)); // a little behind him
+        while (printsOn < want) { prints[printsOn].classList.add("on"); printsOn += 1; }
+        while (printsOn > want) { printsOn -= 1; prints[printsOn].classList.remove("on"); }
         var pt = lit.getPointAtLength(tcur), ahead = lit.getPointAtLength(Math.min(tlen, tcur + 30));
         var lean = Math.max(-9, Math.min(9, (ahead.x - pt.x) * 0.45));
         walker.style.transform = "translate(" + pt.x.toFixed(1) + "px," + pt.y.toFixed(1) + "px)";

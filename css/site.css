@@ -849,12 +849,12 @@ figure.real img, .real { border-radius: 30px 38px 28px 40px / 36px 28px 38px 30p
 /* ================= the trail ================= */
 .vein { display: none; }
 .trail { position: absolute; left: 0; top: 0; width: 100%; z-index: -1; pointer-events: none; overflow: visible; }
-.trail path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.trail-shadow { stroke: rgba(0, 0, 0, .5); stroke-width: 46; }
-.trail-base { stroke: #17191e; stroke-width: 36; }
-.trail-cobble { stroke: #262930; stroke-width: 24; stroke-dasharray: 16 15; }
-.trail-lit { stroke: var(--rune); stroke-width: 4; opacity: .95; transition: stroke .5s; }
-.trail-glow { stroke: var(--rune); stroke-width: 18; opacity: .16; transition: stroke .5s; }
+.trail-route { fill: none; stroke: none; }
+.print { fill: color-mix(in srgb, var(--rune) 30%, #3a3d46); opacity: 0; transition: opacity .6s, fill .5s; }
+.print.on { opacity: .5; animation: print-in 2.6s ease-out both; }
+@keyframes print-in { 0% { opacity: 0; fill: var(--hot); } 12% { opacity: 1; fill: var(--hot); } 100% { opacity: .5; } }
+.trail-stop { opacity: 0; transition: opacity .5s; }
+.trail-stop.on { opacity: 1; }
 .trail-stop .stop-dot { fill: #111318; stroke: #3a3e48; stroke-width: 2; transition: stroke .4s, fill .4s; }
 .trail-stop .stop-ring { fill: none; stroke: var(--rune); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
 .trail-stop text { font: 700 12px var(--sans); fill: #6f7480; letter-spacing: .04em; transition: fill .4s; }
