@@ -883,8 +883,8 @@ html.journey #main > section:not(.reached) .kicker { color: var(--muted); }
 html.journey #main > section:not(.reached) .kicker::before { background: var(--muted); box-shadow: none; }
 html.journey #main > section.reached .kicker { letter-spacing: .2em; }
 html.journey #main > section .sec-head h2 { transition: opacity .7s, transform .8s var(--ease); }
-html.journey #main > section.j-l:not(.reached) .sec-head h2 { opacity: .35; transform: translateX(-26px); }
-html.journey #main > section.j-r:not(.reached) .sec-head h2 { opacity: .35; transform: translateX(26px); }
+html.journey #main > section.j-l:not(.reached) .sec-head h2 { opacity: .35; transform: translateX(-12px); }
+html.journey #main > section.j-r:not(.reached) .sec-head h2 { opacity: .35; transform: translateX(12px); }
 html.journey #main > section.j-wide:not(.reached) .sec-head h2 { opacity: .35; }
 
 /* the companion walks the trail */
@@ -898,7 +898,7 @@ html.journey #main > section.j-wide:not(.reached) .sec-head h2 { opacity: .35; }
 /* wide sections leave the trail its edge on smaller screens */
 @media (min-width: 1100px) and (max-width: 1560px) { html.journey section.j-wide > .wrap { padding-inline: 84px; } }
 
-#main { overflow-x: clip; }
+#main { overflow: clip; }
 html, body { overflow-x: clip; }
 html.asleep { overflow: hidden; }
 
@@ -932,8 +932,6 @@ html.journey #end:not(.reached) .fire-glow { opacity: 0; }
 .camp .cta { margin-top: 26px; justify-content: center; }
 .camp .finale-row { margin-top: 64px; }
 .camp .slab { width: min(100%, 940px); }
-html.journey #end .camp > :not(.campfire) { transition: opacity .9s .25s, transform 1s var(--ease) .25s; }
-html.journey #end:not(.reached) .camp > :not(.campfire) { opacity: 0; transform: translateY(22px); }
 html.journey :is(.j-l, .j-r) .talk-grid, html.journey :is(.j-l, .j-r) .news-row { grid-template-columns: 1fr; }
 
 /* ---- the whole page as one place: a map-like ground under everything, light that changes down the trail ---- */
@@ -956,15 +954,19 @@ html.journey :is(.j-l, .j-r) .talk-grid, html.journey :is(.j-l, .j-r) .news-row 
 .chapter.on { -webkit-text-stroke-color: color-mix(in srgb, var(--rune) 38%, transparent); translate: -50% -124%; }
 @media print { #main::before, #main::after { display: none; } }
 
-/* the map lights up: round the walker, round the pointer, and for good round every stone that has been reached */
-.map-lit, .glade::after { background: var(--hot);
+/* the map lights up: round the walker, round the pointer, and for good round every stone that has been reached.
+   The moving patches are a round window (a fade mask that never changes) over a sheet of lit lines that is drawn once
+   and only ever moved, so nothing is redrawn while they follow along. */
+.map-lit { position: absolute; left: 0; top: 0; width: 620px; height: 620px; z-index: -1; pointer-events: none; opacity: .55; overflow: hidden; border-radius: 50%; will-change: transform;
+  -webkit-mask-image: radial-gradient(closest-side, #000 10%, transparent); mask-image: radial-gradient(closest-side, #000 10%, transparent); }
+.map-lit.pointer { width: 420px; height: 420px; opacity: .4; }
+.map-lit b { position: absolute; left: 0; top: 0; width: 1820px; height: 1820px; background: var(--hot); will-change: transform;
+  -webkit-mask: url("../img/contours.svg") 0 0 / 1200px 1200px; mask: url("../img/contours.svg") 0 0 / 1200px 1200px; }
+.glade::after { content: ""; position: absolute; inset: 0; opacity: .5; background: var(--hot);
   -webkit-mask-image: url("../img/contours.svg"), radial-gradient(closest-side, #000 10%, transparent);
   mask-image: url("../img/contours.svg"), radial-gradient(closest-side, #000 10%, transparent);
   -webkit-mask-size: 1200px 1200px, 100% 100%; mask-size: 1200px 1200px, 100% 100%;
   -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat;
-  -webkit-mask-composite: source-in; mask-composite: intersect; }
-.map-lit { position: absolute; left: 0; top: 0; width: 620px; height: 620px; z-index: -1; pointer-events: none; opacity: .55; will-change: transform; }
-.map-lit.pointer { width: 420px; height: 420px; opacity: .4; }
-.glade::after { content: ""; position: absolute; inset: 0; opacity: .5;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
   -webkit-mask-position: var(--gx) var(--gy), 50% 50%; mask-position: var(--gx) var(--gy), 50% 50%; }
 @media print { .map-lit { display: none !important; } }

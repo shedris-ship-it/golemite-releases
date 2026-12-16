@@ -16,11 +16,11 @@
   // Move a lit patch of the map to x, y (in #main's own coordinates) and keep its lines on the ground's lines.
   var litMap = function (node, x, y) {
     var h = node.offsetWidth / 2 || 280;
-    var pos = (h - x).toFixed(1) + "px " + (h - y).toFixed(1) + "px, 50% 50%";
+    var lx = Math.round(x - h), ly = Math.round(y - h);
+    if (!node.firstChild) node.appendChild(document.createElement("b"));
     node.style.display = "";
-    node.style.transform = "translate(" + (x - h).toFixed(1) + "px," + (y - h).toFixed(1) + "px)";
-    node.style.webkitMaskPosition = pos;
-    node.style.maskPosition = pos;
+    node.style.transform = "translate(" + lx + "px," + ly + "px)";
+    node.firstChild.style.transform = "translate(" + -(((lx % 1200) + 1200) % 1200) + "px," + -(((ly % 1200) + 1200) % 1200) + "px)";
   };
 
   function el(tag, attrs, html) {
@@ -735,6 +735,11 @@
           else { sec.classList.add(side ? "j-r" : "j-l"); side = 1 - side; }
         });
         if (!journey) {
+          // without the trail the chapters still carry their numbers
+          secs.forEach(function (sec, i) {
+            var k = sec.querySelector(".sec-head .kicker");
+            if (k) k.setAttribute("data-no", (i < 9 ? "0" : "") + (i + 1));
+          });
           tsvg.style.display = "none";
           if (walker.parentNode !== document.body) document.body.appendChild(walker);
           walker.classList.remove("walker", "moving");
@@ -836,7 +841,7 @@
           var glade = el("div", { class: "glade", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;--gx:" + (380 - sx).toFixed(0) + "px;--gy:" + (380 - sy).toFixed(0) + "px" });
           var numeral = el("div", { class: "chapter", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;scale:" + Math.max(0.6, kk).toFixed(2) }, no);
           scenery.appendChild(glade);
-          scenery.appendChild(numeral);
+          if (window.innerWidth >= 1360) scenery.appendChild(numeral); // on a narrow lane the big number would crowd the trail
           scenery.appendChild(stone);
           st.stone = stone;
           st.extra = [glade, numeral];
@@ -881,12 +886,15 @@
           }
         });
       };
-      var walk = function () {
+      var walkAt = 0;
+      var walk = function (now) {
         requestAnimationFrame(walk);
+        var dt = Math.min(100, now - walkAt || 16.7);
+        walkAt = now;
         if (!journey || !tlen) return;
         var diff = tgoal - tcur;
         if (Math.abs(diff) < 0.6) { if (walker.classList.contains("moving")) walker.classList.remove("moving"); return; }
-        tcur += reduce ? diff : diff * 0.11;
+        tcur += reduce ? diff : diff * (1 - Math.pow(0.89, dt / 16.7)); // the same pace whatever the screen's frame rate
         walker.classList.add("moving");
         paintTrail(false);
       };
