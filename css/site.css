@@ -970,3 +970,6 @@ html.journey :is(.j-l, .j-r) .talk-grid, html.journey :is(.j-l, .j-r) .news-row 
   -webkit-mask-composite: source-in; mask-composite: intersect;
   -webkit-mask-position: var(--gx) var(--gy), 50% 50%; mask-position: var(--gx) var(--gy), 50% 50%; }
 @media print { .map-lit { display: none !important; } }
+
+/* room between sections for the trail to sweep across */
+html.journey #main > section:is(.j-l, .j-r) { padding-block: 150px; }

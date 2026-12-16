@@ -764,64 +764,52 @@
         // the room each side gets: text on one, the route on the other
         var cw = Math.min(700, Math.round(ww * 0.6)), laneHalf = (ww - cw) / 2, kk = Math.min(1, laneHalf / 240);
         doc.style.setProperty("--jw", cw + "px");
-        // The route is one line, x as a smooth function of y: a few anchors per section, joined so that the
-        // line never kinks or doubles back. It drifts across between sections over a long stretch, not in a swerve.
+        // The route is one broad, sweeping S after another (his sketch): it bulges out beside a section, swings
+        // across through the gap to the next one, and bulges out the other way. Each anchor is the far point of
+        // a bulge; between two anchors the line eases over like half a wave, so it is never straight and never kinks.
         var pts = [], marks = [], edge = 1, ended = false;
-        secs.forEach(function (sec, k) {
+        secs.forEach(function (sec) {
           var r = sec.getBoundingClientRect();
           var top = r.top - mr.top, bot = r.bottom - mr.top;
           if (bot - top < 200 || ended) return;
           if (sec.id === "end") {
             var fr = sec.querySelector(".campfire").getBoundingClientRect();
-            pts.push({ x: fr.left - mr.left - 50, y: fr.bottom - mr.top - 6, amp: 0 });
+            pts.push({ x: fr.left - mr.left - 50, y: fr.bottom - mr.top - 6 });
             marks.push({ sec: sec, y: fr.bottom - mr.top - 8 });
             ended = true;
             return;
           }
-          if (!pts.length) pts.push({ x: W / 2, y: top - 90, amp: 0 });
+          if (!pts.length) pts.push({ x: W / 2, y: top - 90 });
           marks.push({ sec: sec, y: top + 70 });
-          var ease = Math.min(360, (bot - top) * 0.24); // how far into the section the drift across still runs
           if (sec.classList.contains("j-wide")) {
             var room = wl + (W <= 1560 ? 84 : 0); // from the window's edge to the section's content
             var m = Math.max(46, room / 2);
             var x = edge ? wl + ww + wl - m : m;
-            var eamp = Math.max(0, Math.min(90, room / 2 - 60));
-            pts.push({ x: x, y: top + 60, amp: eamp });
-            pts.push({ x: x, y: bot - 60, amp: eamp });
+            var bulge = Math.max(0, Math.min(80, room / 2 - 60)) * (edge ? -1 : 1);
+            var span = bot - top, nb = Math.max(1, Math.round(span / 700));
+            // along an edge there is little room, so it rocks gently in and out
+            for (var q = 0; q <= nb; q += 1) pts.push({ x: x + (q % 2 ? bulge : -bulge * 0.5), y: top + 120 + (span - 240) * q / nb });
           } else {
             var left = sec.classList.contains("j-l");
-            var lane = left ? wl + ww - laneHalf * 0.9 : wl + laneHalf * 0.9;
+            var lane = left ? wl + ww - laneHalf * 0.78 : wl + laneHalf * 0.78;
             edge = left ? 1 : 0;
-            var y0 = top + ease, y1 = bot - ease;
-            var n = Math.max(1, Math.round((y1 - y0) / 620));
-            for (var j = 0; j <= n; j += 1) {
-              var sway = (26 + ((k * 37 + j * 53) % 34)) * kk; // a slow, uneven wander, the same on every visit
-              pts.push({ x: lane + (j % 2 ? -1 : 1) * (left ? 1 : -1) * sway, y: y0 + (y1 - y0) * j / n, amp: 82 * kk });
-            }
+            // It holds its side from a little inside the section's top to a little inside its bottom, rocking
+            // out and back as it goes, so most of the swing across happens in the gap between two sections.
+            var y0 = top + 350, y1 = bot - 350;
+            if (y1 - y0 < 200) { y0 = y1 = (top + bot) / 2; }
+            var n = y1 > y0 ? Math.max(2, Math.round((y1 - y0) / 520)) : 0;
+            var out = (left ? 1 : -1) * kk;
+            for (var j = 0; j <= n; j += 1) pts.push({ x: lane + out * (j % 2 ? 95 : -45), y: n ? y0 + (y1 - y0) * j / n : y0 });
           }
         });
-        // slopes that keep the curve smooth and free of overshoot (monotone cubic)
-        var np = pts.length, dy = [], sl = [], tan = [];
-        for (var a = 0; a < np - 1; a += 1) { dy.push(pts[a + 1].y - pts[a].y); sl.push((pts[a + 1].x - pts[a].x) / dy[a]); }
-        tan.push(sl[0]);
-        for (var b = 1; b < np - 1; b += 1) {
-          if (sl[b - 1] * sl[b] <= 0) tan.push(0);
-          else { var w1 = 2 * dy[b] + dy[b - 1], w2 = dy[b] + 2 * dy[b - 1]; tan.push((w1 + w2) / (w1 / sl[b - 1] + w2 / sl[b])); }
-        }
-        tan.push(sl[np - 2]);
-        // On top of that line, a meander: two slow waves of different lengths, so it never runs straight and
-        // never repeats. How wide it swings depends on the room there is (wide in a lane, narrow along an edge).
-        var d = "", seg = 0;
-        for (var yy = pts[0].y; ; yy += 14) {
+        var d = "", np = pts.length, seg = 0;
+        for (var yy = pts[0].y; ; yy += 12) {
           var last = yy >= pts[np - 1].y;
           if (last) yy = pts[np - 1].y;
           while (seg < np - 2 && yy > pts[seg + 1].y) seg += 1;
-          var t = (yy - pts[seg].y) / dy[seg], t2 = t * t, t3 = t2 * t;
-          var bx = (2 * t3 - 3 * t2 + 1) * pts[seg].x + (t3 - 2 * t2 + t) * dy[seg] * tan[seg] + (-2 * t3 + 3 * t2) * pts[seg + 1].x + (t3 - t2) * dy[seg] * tan[seg + 1];
-          var st = t2 * (3 - 2 * t);
-          var amp = pts[seg].amp + (pts[seg + 1].amp - pts[seg].amp) * st;
-          var wave = 0.62 * Math.sin(yy / 560 * 6.2832 + 1.3) + 0.38 * Math.sin(yy / 910 * 6.2832 + 4.1);
-          d += (d ? " L" : "M") + (bx + amp * wave).toFixed(1) + " " + yy.toFixed(1);
+          var t = (yy - pts[seg].y) / (pts[seg + 1].y - pts[seg].y);
+          var e = (1 - Math.cos(Math.PI * t)) / 2;
+          d += (d ? " L" : "M") + (pts[seg].x + (pts[seg + 1].x - pts[seg].x) * e).toFixed(1) + " " + yy.toFixed(1);
           if (last) break;
         }
         lit.setAttribute("d", d);
@@ -862,9 +850,13 @@
           var r = p.sec.getBoundingClientRect();
           var sy = r.top - mr.top + Math.min(r.height * 0.42, 420);
           var left = p.sec.classList.contains("j-l");
-          var lane = left ? wl + ww - laneHalf * 0.9 : wl + laneHalf * 0.9;
           var rp = lit.getPointAtLength(lenAtY(sy));
-          var sx = rp.x > lane ? lane - 120 * kk : lane + 120 * kk;
+          // beside the route, on whichever side of it the lane has more room
+          var laneMin = left ? wl + ww - laneHalf * 2 : wl, laneMax = laneMin + laneHalf * 2;
+          var sx = rp.x - laneMin > laneMax - rp.x ? rp.x - 150 * Math.max(0.7, kk) : rp.x + 150 * Math.max(0.7, kk);
+          // never up against the section's content, nor off the lane's outer side
+          var keepIn = 150 * Math.max(0.6, kk), keepOut = 60;
+          sx = left ? Math.max(laneMin + keepIn, Math.min(laneMax - keepOut, sx)) : Math.max(laneMin + keepOut, Math.min(laneMax - keepIn, sx));
           var stone = el("div", { class: "waystone", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;--tilt:" + ((stops.length * 7) % 9 - 4) + "deg;scale:" + Math.max(0.6, kk).toFixed(2) },
             '<svg class="icon"><use href="#' + (MARK[p.sec.id] || "i-sparkle") + '"/></svg>');
           // behind it: a pool of light and the chapter's number, both waking with the stone
