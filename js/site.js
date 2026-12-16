@@ -703,7 +703,7 @@
       var tnodes = mk("g", "trail-nodes");
       tsvg.appendChild(tnodes);
       mainEl.insertBefore(tsvg, mainEl.firstChild);
-      var WIDE = { demo: 1, characters: 1, price: 1 };
+      var WIDE = { demo: 1, characters: 1, price: 1, end: 1 };
       var secs = all("#main > section").slice(1);
       var tlen = 0, tcur = 0, tgoal = 0, stops = [], journey = false, mainTop = 0;
       var walker = byId("buddy");
@@ -713,7 +713,7 @@
         return lo;
       };
       var layTrail = function () {
-        journey = window.innerWidth >= 1280;
+        journey = window.innerWidth >= 1100;
         doc.classList.toggle("journey", journey);
         var side = 0;
         secs.forEach(function (sec) {
@@ -740,11 +740,20 @@
         var wl = wr.left - mr.left, ww = wr.width;
         tsvg.setAttribute("viewBox", "0 0 " + W + " " + H);
         tsvg.style.height = H + "px";
-        var pts = [], edge = 1;
+        // the room each side gets: text on one, the route on the other
+        var cw = Math.min(700, Math.round(ww * 0.6)), laneHalf = (ww - cw) / 2, kk = Math.min(1, laneHalf / 240);
+        doc.style.setProperty("--jw", cw + "px");
+        var pts = [], edge = 1, ended = false;
         secs.forEach(function (sec, k) {
           var r = sec.getBoundingClientRect();
           var top = r.top - mr.top + 60, bot = r.bottom - mr.top - 60;
-          if (bot - top < 80) return;
+          if (bot - top < 80 || ended) return;
+          if (sec.id === "end") {
+            var fr = sec.querySelector(".campfire").getBoundingClientRect();
+            pts.push({ x: fr.left - mr.left - 50, y: fr.bottom - mr.top - 6, sec: sec });
+            ended = true;
+            return;
+          }
           if (!pts.length) pts.push({ x: W / 2, y: top - 150 });
           if (sec.classList.contains("j-wide")) {
             var m = Math.max(46, wl / 2);
@@ -753,11 +762,11 @@
             pts.push({ x: x, y: bot });
           } else {
             var left = sec.classList.contains("j-l");
-            var lane = left ? wl + ww - 215 : wl + 215;
+            var lane = left ? wl + ww - laneHalf * 0.9 : wl + laneHalf * 0.9;
             edge = left ? 1 : 0;
             var n = Math.max(1, Math.round((bot - top) / 380));
             for (var j = 0; j <= n; j += 1) {
-              var sway = 55 + ((k * 37 + j * 53) % 70); // an uneven wander, the same on every visit
+              var sway = (55 + ((k * 37 + j * 53) % 70)) * kk; // an uneven wander, the same on every visit
               pts.push({ x: lane + (j % 2 ? -1 : 1) * (left ? 1 : -1) * sway, y: top + (bot - top) * j / n, sec: j === 0 ? sec : null });
             }
           }
@@ -802,10 +811,10 @@
           var r = p.sec.getBoundingClientRect();
           var sy = r.top - mr.top + Math.min(r.height * 0.42, 420);
           var left = p.sec.classList.contains("j-l");
-          var lane = left ? wl + ww - 215 : wl + 215;
+          var lane = left ? wl + ww - laneHalf * 0.9 : wl + laneHalf * 0.9;
           var rp = lit.getPointAtLength(lenAtY(sy));
-          var sx = rp.x > lane ? lane - 120 : lane + 120;
-          var stone = el("div", { class: "waystone", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;--tilt:" + ((stops.length * 7) % 9 - 4) + "deg" },
+          var sx = rp.x > lane ? lane - 120 * kk : lane + 120 * kk;
+          var stone = el("div", { class: "waystone", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;--tilt:" + ((stops.length * 7) % 9 - 4) + "deg;scale:" + Math.max(0.6, kk).toFixed(2) },
             '<svg class="icon"><use href="#' + (MARK[p.sec.id] || "i-sparkle") + '"/></svg>');
           scenery.appendChild(stone);
           st.stone = stone;
