@@ -733,21 +733,28 @@
           if (sec.classList.contains("j-wide")) return;
           var left = sec.classList.contains("j-l");
           var sx = left ? wl + ww - laneHalf : wl + laneHalf;
-          var sy = top + Math.min(r.height * 0.42, 440);
           var size = Math.max(0.6, kk).toFixed(2);
           var kick = sec.querySelector(".sec-head .kicker");
-          var glade = el("div", { class: "glade", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;--gx:" + (380 - sx).toFixed(0) + "px;--gy:" + (380 - sy).toFixed(0) + "px" });
-          var numeral = el("div", { class: "chapter", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;scale:" + size }, kick ? kick.getAttribute("data-no") : "");
-          var stone = el("div", { class: "waystone", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;--tilt:" + ((q * 7) % 9 - 4) + "deg;scale:" + size },
+          // The three stand in the lane and keep level with the middle of the window for as long as the
+          // section lasts (the lane is as tall as the section, the pin inside it is sticky), so the room beside
+          // a long section is never left empty.
+          var lane = el("div", { class: "lane", style: "left:" + sx.toFixed(0) + "px;top:" + (top + 190).toFixed(0) + "px;height:" + Math.max(0, r.height - 380).toFixed(0) + "px" });
+          var pin = el("div", { class: "lane-pin" });
+          var glade = el("div", { class: "glade" });
+          var numeral = el("div", { class: "chapter", style: "scale:" + size }, kick ? kick.getAttribute("data-no") : "");
+          var stone = el("div", { class: "waystone", style: "--tilt:" + ((q * 7) % 9 - 4) + "deg;scale:" + size },
             '<svg class="icon"><use href="#' + (MARK[sec.id] || "i-sparkle") + '"/></svg>');
-          scenery.appendChild(glade);
-          if (kick && window.innerWidth >= 1360) scenery.appendChild(numeral); // a narrow lane has no room for the big number
-          scenery.appendChild(stone);
+          pin.appendChild(glade);
+          if (kick && window.innerWidth >= 1360) pin.appendChild(numeral); // a narrow lane has no room for the big number
+          pin.appendChild(stone);
+          lane.appendChild(pin);
+          scenery.appendChild(lane);
           st.parts = [glade, numeral, stone];
+          var sy = top + r.height * 0.5;
           // a few lights adrift round the stone, the same on every visit
           if (!reduce) {
             for (var m = 0; m < 5; m += 1) {
-              var mx = sx + (((q * 5 + m) * 97) % 300 - 150) * kk, my = sy + (((q * 3 + m) * 131) % 520 - 200);
+              var mx = sx + (((q * 5 + m) * 97) % 300 - 150) * kk, my = sy + ((((q * 3 + m) * 131) % 100) / 100 - 0.5) * Math.max(300, r.height - 400);
               scenery.appendChild(el("i", { class: "mote", style: "left:" + mx.toFixed(0) + "px;top:" + my.toFixed(0) + "px;--d:" + (5 + (m * 7 + q) % 6) + "s;--w:" + (-((m + q) * 1.3) % 7).toFixed(1) + "s;--s:" + (3 + (m * 5 + q) % 4) + "px" }));
             }
           }
