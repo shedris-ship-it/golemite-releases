@@ -806,6 +806,8 @@
           tnodes.appendChild(g);
           var st = { g: g, sec: p.sec, at: lenAtY(p.y), on: false, stone: null };
           stops.push(st);
+          var kick = p.sec.querySelector(".sec-head .kicker");
+          if (kick) kick.setAttribute("data-no", (stops.length < 10 ? "0" : "") + stops.length);
           if (p.sec.classList.contains("j-wide")) return;
           // the waystone: in the lane, on whichever side of the route has more room
           var r = p.sec.getBoundingClientRect();
@@ -816,8 +818,15 @@
           var sx = rp.x > lane ? lane - 120 * kk : lane + 120 * kk;
           var stone = el("div", { class: "waystone", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;--tilt:" + ((stops.length * 7) % 9 - 4) + "deg;scale:" + Math.max(0.6, kk).toFixed(2) },
             '<svg class="icon"><use href="#' + (MARK[p.sec.id] || "i-sparkle") + '"/></svg>');
+          // behind it: a pool of light and the chapter's number, both waking with the stone
+          var no = (stops.length < 10 ? "0" : "") + stops.length;
+          var glade = el("div", { class: "glade", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px" });
+          var numeral = el("div", { class: "chapter", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;scale:" + Math.max(0.6, kk).toFixed(2) }, no);
+          scenery.appendChild(glade);
+          scenery.appendChild(numeral);
           scenery.appendChild(stone);
           st.stone = stone;
+          st.extra = [glade, numeral];
         });
         // motes: a few lights adrift near the route, the same on every visit
         if (!reduce) {
@@ -849,6 +858,7 @@
           st.g.classList.toggle("on", on);
           st.sec.classList.toggle("reached", on);
           if (st.stone) st.stone.classList.toggle("on", on);
+          if (st.extra) st.extra.forEach(function (x) { x.classList.toggle("on", on); });
           if (on && !quietly) {
             var bg = byId("buddyGolem");
             bg.classList.add("happy");
