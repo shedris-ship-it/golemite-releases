@@ -883,7 +883,8 @@ html.asleep { overflow: hidden; }
   box-shadow: 0 2px 0 rgba(255, 255, 255, .08) inset, 0 -18px 30px -14px #000 inset, 0 34px 40px -26px #000;
   transition: box-shadow .8s, translate .8s var(--ease); }
 .waystone::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: -12px; height: 16px; border-radius: 50%; background: rgba(0, 0, 0, .5); filter: blur(7px); z-index: -1; }
-.waystone::after { content: ""; position: absolute; left: 8%; top: 6%; width: 26%; height: 14%; border-radius: 50%; background: #5f7a3c; opacity: .5; rotate: -18deg; filter: blur(.5px); }
+.waystone::after { content: ""; position: absolute; left: 8%; top: 6%; width: 26%; height: 14%; border-radius: 50%; background: var(--rune); opacity: .3; rotate: -18deg; filter: blur(.5px); transition: opacity .8s; }
+.waystone.on::after { opacity: .55; }
 .waystone .icon { width: 62px; height: 62px; stroke-width: 1.6; color: #3b3f49; transition: color .8s, filter .8s; }
 .waystone.on { translate: 0 -6px; box-shadow: 0 2px 0 rgba(255, 255, 255, .1) inset, 0 -18px 30px -14px #000 inset, 0 34px 40px -26px #000, 0 0 70px -18px var(--rune); }
 .waystone.on .icon { color: var(--hot); filter: drop-shadow(0 0 10px var(--rune)); }
