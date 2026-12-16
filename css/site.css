@@ -901,3 +901,19 @@ html.journey #main > section.j-wide:not(.reached) .sec-head h2 { opacity: .35; }
 #main { overflow-x: clip; }
 html, body { overflow-x: clip; }
 html.asleep { overflow: hidden; }
+
+/* ---- beside the trail: waystones and motes ---- */
+.scenery { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.waystone { position: absolute; width: 150px; height: 168px; margin: -84px 0 0 -75px; display: grid; place-items: center; rotate: var(--tilt, 0deg);
+  border-radius: 46% 54% 42% 58% / 38% 44% 56% 62%;
+  background: radial-gradient(90% 70% at 30% 18%, rgba(255, 255, 255, .09), transparent 60%), linear-gradient(165deg, #2a2d34, #15171b 75%);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, .08) inset, 0 -18px 30px -14px #000 inset, 0 34px 40px -26px #000;
+  transition: box-shadow .8s, translate .8s var(--ease); }
+.waystone::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: -12px; height: 16px; border-radius: 50%; background: rgba(0, 0, 0, .5); filter: blur(7px); z-index: -1; }
+.waystone::after { content: ""; position: absolute; left: 8%; top: 6%; width: 26%; height: 14%; border-radius: 50%; background: #5f7a3c; opacity: .5; rotate: -18deg; filter: blur(.5px); }
+.waystone .icon { width: 62px; height: 62px; stroke-width: 1.6; color: #3b3f49; transition: color .8s, filter .8s; }
+.waystone.on { translate: 0 -6px; box-shadow: 0 2px 0 rgba(255, 255, 255, .1) inset, 0 -18px 30px -14px #000 inset, 0 34px 40px -26px #000, 0 0 70px -18px var(--rune); }
+.waystone.on .icon { color: var(--hot); filter: drop-shadow(0 0 10px var(--rune)); }
+.mote { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: var(--hot); box-shadow: 0 0 10px 2px var(--rune); opacity: 0; animation: mote var(--d) ease-in-out var(--w) infinite; }
+@keyframes mote { 0%, 100% { opacity: 0; transform: translate(0, 0); } 40% { opacity: .55; } 60% { opacity: .4; transform: translate(14px, -26px); } }
+.buddy.walker .buddy-btn { left: -60px; top: -108px; width: 120px; }

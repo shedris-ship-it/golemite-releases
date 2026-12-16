@@ -696,6 +696,10 @@
       var tprints = mk("g", "trail-prints");
       tsvg.appendChild(tprints);
       var prints = [], printsOn = 0, STEP = 30;
+      // A waystone stands beside each section, carved with what the section is about, and motes drift round the route.
+      var MARK = { does: "i-gamepad", talk: "i-mic", knows: "i-scroll", brains: "i-brain", privacy: "i-lock", install: "i-down", faq: "i-chat", help: "i-key" };
+      var scenery = el("div", { class: "scenery", "aria-hidden": "true" });
+      mainEl.insertBefore(scenery, mainEl.firstChild);
       var tnodes = mk("g", "trail-nodes");
       tsvg.appendChild(tnodes);
       mainEl.insertBefore(tsvg, mainEl.firstChild);
@@ -779,6 +783,7 @@
           prints.push(fp);
         }
         tnodes.textContent = "";
+        scenery.textContent = "";
         stops = [];
         pts.forEach(function (p) {
           if (!p.sec) return;
@@ -790,8 +795,29 @@
           t.textContent = (stops.length + 1 < 10 ? "0" : "") + (stops.length + 1);
           g.appendChild(ring); g.appendChild(dot); g.appendChild(t);
           tnodes.appendChild(g);
-          stops.push({ g: g, sec: p.sec, at: lenAtY(p.y), on: false });
+          var st = { g: g, sec: p.sec, at: lenAtY(p.y), on: false, stone: null };
+          stops.push(st);
+          if (p.sec.classList.contains("j-wide")) return;
+          // the waystone: in the lane, on whichever side of the route has more room
+          var r = p.sec.getBoundingClientRect();
+          var sy = r.top - mr.top + Math.min(r.height * 0.42, 420);
+          var left = p.sec.classList.contains("j-l");
+          var lane = left ? wl + ww - 215 : wl + 215;
+          var rp = lit.getPointAtLength(lenAtY(sy));
+          var sx = rp.x > lane ? lane - 120 : lane + 120;
+          var stone = el("div", { class: "waystone", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;--tilt:" + ((stops.length * 7) % 9 - 4) + "deg" },
+            '<svg class="icon"><use href="#' + (MARK[p.sec.id] || "i-sparkle") + '"/></svg>');
+          scenery.appendChild(stone);
+          st.stone = stone;
         });
+        // motes: a few lights adrift near the route, the same on every visit
+        if (!reduce) {
+          for (var q = 0; q < 46; q += 1) {
+            var mp = lit.getPointAtLength(tlen * (q + 0.5) / 46);
+            var mx = mp.x + (((q * 97) % 260) - 130), my = mp.y + (((q * 53) % 160) - 80);
+            scenery.appendChild(el("i", { class: "mote", style: "left:" + mx.toFixed(0) + "px;top:" + my.toFixed(0) + "px;--d:" + (5 + (q * 7) % 6) + "s;--w:" + (-(q * 1.3) % 7).toFixed(1) + "s;--s:" + (3 + (q * 5) % 4) + "px" }));
+          }
+        }
         placeOrbit();
         aim();
         tcur = tgoal;
@@ -813,6 +839,7 @@
           st.on = on;
           st.g.classList.toggle("on", on);
           st.sec.classList.toggle("reached", on);
+          if (st.stone) st.stone.classList.toggle("on", on);
           if (on && !quietly) {
             var bg = byId("buddyGolem");
             bg.classList.add("happy");
