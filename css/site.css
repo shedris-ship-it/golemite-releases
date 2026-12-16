@@ -630,3 +630,58 @@ footer p { max-width: 70em; }
   .finale-row .mascot { flex: 0 0 16.6%; }
 }
 @media (prefers-reduced-motion: reduce) { .finale-row .mascot { animation: none; } }
+
+/* ---- the polish pass ---- */
+/* the closing line-up stands on its slab */
+.finale-row .mascot { margin-bottom: -5px; }
+.finale h3 { margin-top: 40px; }
+
+/* the header: a hairline that fills as you read, and a menu on small screens */
+.top { transition: background .3s, box-shadow .3s; }
+.top.scrolled { box-shadow: 0 14px 40px -24px #000; }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+.progress i { display: block; height: 100%; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, color-mix(in srgb, var(--rune) 40%, transparent), var(--hot)); }
+.menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; place-items: center; align-content: center; gap: 5px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .04); }
+.menu-btn i { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: transform .3s var(--ease), opacity .2s; }
+.top.open .menu-btn i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.top.open .menu-btn i:nth-child(2) { opacity: 0; }
+.top.open .menu-btn i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 1040px) {
+  .menu-btn { display: grid; }
+  .top .btn { margin-left: auto; }
+  .top nav { display: grid; position: absolute; left: 0; right: 0; top: 100%; margin: 0; gap: 2px; padding: 10px 16px 16px; background: var(--bg); border-bottom: 1px solid var(--line-2); box-shadow: 0 30px 60px -30px #000; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .3s var(--ease), visibility .25s; }
+  .top.open nav { opacity: 1; visibility: visible; transform: none; }
+  .top nav a { padding: 13px 12px; font-size: 17px; }
+}
+
+/* cards answer the pointer */
+.card, .char, .faq details, .moments button, .rune-btn, .chips li { transition-timing-function: var(--ease); }
+.card { transition: transform .35s var(--ease), border-color .3s, box-shadow .35s; }
+@media (hover: hover) {
+  .card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: var(--shadow), 0 30px 60px -36px color-mix(in srgb, var(--rune) 60%, #000); }
+  .faq details:hover { border-color: var(--line-2); }
+}
+:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; border-radius: 8px; }
+::selection { background: color-mix(in srgb, var(--rune) 45%, transparent); color: #fff; }
+
+/* the opening arrives in order */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .copy > *, .hero .bubble, .hero .stage, .hero .cast-group, .hero .cast-note, .hero .stats { animation: arrive .9s var(--ease) both; }
+  .hero .copy > :nth-child(1) { animation-delay: .05s; }
+  .hero .copy > :nth-child(2) { animation-delay: .12s; }
+  .hero .copy > :nth-child(3) { animation-delay: .2s; }
+  .hero .copy > :nth-child(4) { animation-delay: .28s; }
+  .hero .copy > :nth-child(5) { animation-delay: .34s; }
+  .hero .stage { animation-name: arrive-big; animation-delay: .15s; animation-duration: 1.1s; }
+  .hero .bubble { animation-delay: .55s; }
+  .hero .cast-group:nth-child(1) { animation-delay: .5s; }
+  .hero .cast-group:nth-child(2) { animation-delay: .62s; }
+  .hero .cast-group:nth-child(3) { animation-delay: .74s; }
+  .hero .cast-note { animation-delay: .9s; }
+  .hero .stats { animation-delay: 1s; }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(18px); } }
+@keyframes arrive-big { from { opacity: 0; transform: translateY(30px) scale(.94); } }
+
+.stats { margin-top: 30px; }
+.news { margin-top: 0; }

@@ -51,7 +51,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="img/icon-64.png" alt="" width="30" height="30">Golemite</a>
-    <nav aria-label="On this page">
+    <nav id="nav" aria-label="On this page">
       <a href="#demo">Try it</a>
       <a href="#does">What it does</a>
       <a href="#characters">Characters</a>
@@ -60,7 +60,9 @@
       <a href="#faq">Questions</a>
     </nav>
     <a class="btn primary sm" data-download href="https://github.com/shedris-ship-it/golemite-releases/releases/latest">Download</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>
   </div>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 </header>
 
 <main id="main">
@@ -113,39 +115,6 @@
         <li><b>$0</b><span>for the whole app</span></li>
       </ul>
     </div>
-  </div>
-</section>
-
-<!-- ============ What changed lately ============ -->
-<section class="news" aria-labelledby="newsTitle">
-  <div class="wrap">
-    <h2 class="news-title" id="newsTitle">New lately</h2>
-    <ul class="news-row">
-      <li>
-        <span class="ver">Version 0.21</span>
-        <svg class="icon"><use href="#i-brush"/></svg>
-        <b>Every character redrawn</b>
-        <p>Rounder stone, brighter eyes, a glowing rune and a new prop or two each.</p>
-      </li>
-      <li>
-        <span class="ver">Version 0.21</span>
-        <svg class="icon"><use href="#i-sparkle"/></svg>
-        <b>Eight more characters</b>
-        <p>Two new rows for Golemite Plus: four for everyone, and four for adults only.</p>
-      </li>
-      <li>
-        <span class="ver">Version 0.20</span>
-        <svg class="icon"><use href="#i-move"/></svg>
-        <b>It sees movement</b>
-        <p>It looks at the last few seconds of your screen, not one still picture, so it can tell which way things are going.</p>
-      </li>
-      <li>
-        <span class="ver">Version 0.20</span>
-        <svg class="icon"><use href="#i-bolt"/></svg>
-        <b>Shorter and sooner</b>
-        <p>A Short answer is one sentence. Claude mode answers a little sooner, and Pebble lets a remark go when the moment has passed.</p>
-      </li>
-    </ul>
   </div>
 </section>
 
@@ -486,6 +455,39 @@
         <p>When Plus ends, your stone, the notes and the recaps stay on your PC, ready if you come back. Golemite itself keeps working, free, as before.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ What changed lately ============ -->
+<section class="news" aria-labelledby="newsTitle">
+  <div class="wrap">
+    <h2 class="news-title" id="newsTitle">New lately</h2>
+    <ul class="news-row">
+      <li>
+        <span class="ver">Version 0.21</span>
+        <svg class="icon"><use href="#i-brush"/></svg>
+        <b>Every character redrawn</b>
+        <p>Rounder stone, brighter eyes, a glowing rune and a new prop or two each.</p>
+      </li>
+      <li>
+        <span class="ver">Version 0.21</span>
+        <svg class="icon"><use href="#i-sparkle"/></svg>
+        <b>Eight more characters</b>
+        <p>Two new rows for Golemite Plus: four for everyone, and four for adults only.</p>
+      </li>
+      <li>
+        <span class="ver">Version 0.20</span>
+        <svg class="icon"><use href="#i-move"/></svg>
+        <b>It sees movement</b>
+        <p>It looks at the last few seconds of your screen, not one still picture, so it can tell which way things are going.</p>
+      </li>
+      <li>
+        <span class="ver">Version 0.20</span>
+        <svg class="icon"><use href="#i-bolt"/></svg>
+        <b>Shorter and sooner</b>
+        <p>A Short answer is one sentence. Claude mode answers a little sooner, and Pebble lets a remark go when the moment has passed.</p>
+      </li>
+    </ul>
   </div>
 </section>
 

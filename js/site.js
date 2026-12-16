@@ -582,6 +582,28 @@
     all("[data-count]").forEach(function (n) { counted.observe(n); });
   }
 
+  // ---- the phone menu, and how far down the page you are ----
+  var top = document.querySelector(".top");
+  var menuBtn = byId("menuBtn");
+  if (top && menuBtn) {
+    var setMenu = function (open) { top.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); };
+    menuBtn.addEventListener("click", function () { setMenu(!top.classList.contains("open")); });
+    top.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("nav a")) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  }
+  var bar = byId("progress");
+  if (bar) {
+    var barWait = false;
+    var paintBar = function () {
+      barWait = false;
+      var max = doc.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0).toFixed(4) + ")";
+      if (top) top.classList.toggle("scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", function () { if (!barWait) { barWait = true; requestAnimationFrame(paintBar); } }, { passive: true });
+    paintBar();
+  }
+
   // ---- is my game on the list? ----
   var find = byId("find");
   var findSay = byId("findSay");
