@@ -209,8 +209,20 @@
     if (hero) hero.innerHTML = G.golemSvg();
     var mini = byId("demoGolem");
     if (mini) mini.innerHTML = G.golemSvg();
-    var closer = byId("closerGolem");
-    if (closer) closer.innerHTML = G.golemSvg();
+    // The twelve that anyone may see, lined up above the last download button.
+    var fin = byId("finaleRow");
+    if (fin) {
+      RUNES.filter(function (r) { return !r.adult; }).forEach(function (r, i) {
+        fin.appendChild(el("span", { class: "mascot still", style: "--c:" + r.color + ";--i:" + i }, portrait(r.id)));
+      });
+    }
+    // Runes adrift behind the headline.
+    var drift = byId("drift");
+    if (drift && !reduce) {
+      RUNES.filter(function (r) { return !r.adult; }).forEach(function (r, i) {
+        drift.appendChild(el("i", { style: "--c:" + r.color + ";--x:" + ((i * 37 + 11) % 96) + "%;--d:" + (22 + (i * 7) % 16) + "s;--w:" + (-(i * 5.3) % 30) + "s;--s:" + (18 + (i * 11) % 22) + "px" }, G.runeSvg(r.id)));
+      });
+    }
     var side = byId("faqGolem");
     if (side) side.innerHTML = G.golemSvg();
 
@@ -386,6 +398,49 @@
     })();
   }
 
+  // Every visible character says hello in turn.
+  var roll = null;
+  function stopRoll() {
+    if (!roll) return;
+    roll = null;
+    quiet();
+    all(".char.speaking").forEach(function (c) { c.classList.remove("speaking"); });
+    var b = byId("hearAll");
+    if (b) { b.classList.remove("playing"); b.querySelector("span").textContent = "Hear them one after another"; b.querySelector("use").setAttribute("href", "#i-sound"); }
+  }
+  function startRoll() {
+    stopTour();
+    quiet();
+    var list = visible().filter(function (r) { return heard(r, "hello"); });
+    roll = { i: 0 };
+    var mine = roll;
+    var b = byId("hearAll");
+    if (b) { b.classList.add("playing"); b.querySelector("span").textContent = "Stop"; b.querySelector("use").setAttribute("href", "#i-stop"); }
+    (function next() {
+      if (roll !== mine) return;
+      all(".char.speaking").forEach(function (c) { c.classList.remove("speaking"); });
+      var r = list[mine.i];
+      if (!r) { stopRoll(); return; }
+      var card = document.querySelector('.char[data-char="' + r.id + '"]');
+      var btn = card && card.querySelector(".hear");
+      if (!card || !btn) { mine.i += 1; next(); return; }
+      var line = card.querySelector(".char-line");
+      var m = card.querySelector(".mascot");
+      card.classList.add("speaking");
+      if (card.scrollIntoView) card.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      hear(r.id, "hello", btn, function () {
+        line.textContent = "\u201C" + r.lines.hello + "\u201D";
+        m.classList.remove("still"); m.classList.add("talk");
+      }, function () {
+        line.textContent = cardLine(r);
+        m.classList.remove("talk"); m.classList.add("still");
+        if (roll !== mine) return;
+        mine.i += 1;
+        setTimeout(next, 350);
+      });
+    })();
+  }
+
   // The warning, asked from the shelf or the rune row. The characters' section carries the same words in the page.
   var gate = byId("adultGate");
   var gateFrom = null;
@@ -412,6 +467,8 @@
     document.addEventListener("click", function (e) {
       var t = e.target.closest ? e.target : null;
       if (!t) return;
+      if (t.closest("#hearAll")) { if (roll) stopRoll(); else startRoll(); return; }
+      if (roll) stopRoll();
       var cardHear = t.closest("[data-card-hear]");
       if (cardHear) {
         var card = cardHear.closest(".char");
@@ -486,6 +543,43 @@
 
     if (!shown(rune(current))) current = "cheeky";
     pick(current, false);
+  }
+
+  // ---- the big one keeps an eye on the pointer ----
+  var heroG = byId("heroGolem");
+  if (heroG && !reduce && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+    var eyeWait = false;
+    window.addEventListener("pointermove", function (e) {
+      if (eyeWait) return;
+      eyeWait = true;
+      requestAnimationFrame(function () {
+        eyeWait = false;
+        var b = heroG.getBoundingClientRect();
+        if (b.bottom < 0 || b.top > window.innerHeight) return;
+        var dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height * 0.38);
+        var d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var k = Math.min(1, d / 260);
+        heroG.style.setProperty("--ex", (dx / d * k * 1.5).toFixed(2) + "px");
+        heroG.style.setProperty("--ey", (dy / d * k * 1.0).toFixed(2) + "px");
+      });
+    }, { passive: true });
+  }
+
+  // ---- the numbers count up once ----
+  if (window.IntersectionObserver && !reduce) {
+    var counted = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        counted.unobserve(en.target);
+        var to = +en.target.getAttribute("data-count"), t0 = performance.now();
+        (function tick(now) {
+          var p = Math.min(1, (now - t0) / 900);
+          en.target.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    all("[data-count]").forEach(function (n) { counted.observe(n); });
   }
 
   // ---- is my game on the list? ----

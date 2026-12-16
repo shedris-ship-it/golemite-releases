@@ -69,6 +69,7 @@
 <!-- ============ The opening: one golem up close, and the whole cast on the ledge ============ -->
 <section class="hero">
   <div class="torch" aria-hidden="true"></div>
+  <div class="drift" id="drift" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="copy">
       <span class="eyebrow"><span class="dot"></span>Free for Windows</span>
@@ -104,6 +105,13 @@
     <div class="wrap">
       <div class="cast" id="cast" role="radiogroup" aria-label="Pick a character"></div>
       <p class="cast-note">Sixteen characters. Eight are free. Press one to meet it, then press the big one to hear more from it.</p>
+      <ul class="stats">
+        <li><b data-count="16">16</b><span>characters</span></li>
+        <li><b data-count="27">27</b><span>game packs</span></li>
+        <li><b data-count="18">18</b><span>app packs</span></li>
+        <li><b data-count="3">3</b><span>brains to pick from</span></li>
+        <li><b>$0</b><span>for the whole app</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -308,6 +316,7 @@
       <span class="kicker">Yours</span>
       <h2>Sixteen characters, one little golem.</h2>
       <p class="sub">Give it a name, carve a rune, pick a voice. Each rune is a full character with its own way of talking, its own costume and a voice picked to suit it.</p>
+      <button type="button" class="hear" id="hearAll"><svg class="icon"><use href="#i-sound"/></svg><span>Hear them one after another</span></button>
     </div>
 
     <div class="tier-head"><h3>The first eight</h3><span class="tier">Free</span><p>In every copy of Golemite.</p></div>
@@ -492,12 +501,12 @@
       <li class="card"><h3>Tell Windows it is fine</h3><p>Windows may say &ldquo;Windows protected your PC&rdquo;, because the installer is not code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</p></li>
       <li class="card"><h3>Follow the one-minute setup</h3><p>A free key from Google is all it needs. There is a demo that needs no key, if you want to hear it first. Then start your game in windowed or borderless mode and press Start.</p></li>
     </ol>
-    <div class="closer">
-      <div class="mascot" id="closerGolem" data-golem aria-hidden="true"></div>
-      <div>
-        <div class="cta"><a class="btn primary" data-download href="https://github.com/shedris-ship-it/golemite-releases/releases/latest"><svg class="icon"><use href="#i-down"/></svg>Download for Windows</a></div>
-        <p class="cta-note"><span data-version></span> Once it is installed, Golemite updates itself.</p>
-      </div>
+    <div class="finale">
+      <div class="finale-row" id="finaleRow" aria-hidden="true"></div>
+      <div class="slab"></div>
+      <h3>Pick one. It is free.</h3>
+      <div class="cta"><a class="btn primary" data-download href="https://github.com/shedris-ship-it/golemite-releases/releases/latest"><svg class="icon"><use href="#i-down"/></svg>Download for Windows</a></div>
+      <p class="cta-note"><span data-version></span> Once it is installed, Golemite updates itself.</p>
     </div>
   </div>
 </section>
