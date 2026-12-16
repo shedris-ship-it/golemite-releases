@@ -738,7 +738,7 @@
           // The three stand in the lane and keep level with the middle of the window for as long as the
           // section lasts (the lane is as tall as the section, the pin inside it is sticky), so the room beside
           // a long section is never left empty.
-          var lane = el("div", { class: "lane", style: "left:" + sx.toFixed(0) + "px;top:" + (top + 190).toFixed(0) + "px;height:" + Math.max(0, r.height - 380).toFixed(0) + "px" });
+          var lane = el("div", { class: sec.classList.contains("offscreen") ? "lane offscreen" : "lane", style: "left:" + sx.toFixed(0) + "px;top:" + (top + 190).toFixed(0) + "px;height:" + Math.max(0, r.height - 380).toFixed(0) + "px" });
           var pin = el("div", { class: "lane-pin" });
           var glade = el("div", { class: "glade" });
           var numeral = el("div", { class: "chapter", style: "scale:" + size }, kick ? kick.getAttribute("data-no") : "");
@@ -749,13 +749,14 @@
           pin.appendChild(stone);
           lane.appendChild(pin);
           scenery.appendChild(lane);
+          sec.laneEl = lane;
           st.parts = [glade, numeral, stone];
           var sy = top + r.height * 0.5;
           // a few lights adrift round the stone, the same on every visit
           if (!reduce) {
             for (var m = 0; m < 5; m += 1) {
               var mx = sx + (((q * 5 + m) * 97) % 300 - 150) * kk, my = sy + ((((q * 3 + m) * 131) % 100) / 100 - 0.5) * Math.max(300, r.height - 400);
-              scenery.appendChild(el("i", { class: "mote", style: "left:" + mx.toFixed(0) + "px;top:" + my.toFixed(0) + "px;--d:" + (5 + (m * 7 + q) % 6) + "s;--w:" + (-((m + q) * 1.3) % 7).toFixed(1) + "s;--s:" + (3 + (m * 5 + q) % 4) + "px" }));
+              lane.appendChild(el("i", { class: "mote", style: "left:" + (mx - sx).toFixed(0) + "px;top:" + (my - top - 190).toFixed(0) + "px;--d:" + (5 + (m * 7 + q) % 6) + "s;--w:" + (-((m + q) * 1.3) % 7).toFixed(1) + "s;--s:" + (3 + (m * 5 + q) % 4) + "px" }));
             }
           }
         });
@@ -876,8 +877,7 @@
       eyeWait = true;
       requestAnimationFrame(function () {
         eyeWait = false;
-        lamp.style.setProperty("--px", e.clientX + "px");
-        lamp.style.setProperty("--py", e.clientY + "px");
+        lamp.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
         lastPX = e.clientX; lastPY = e.clientY;
         pointMap();
         watchers.forEach(function (g) {
@@ -958,6 +958,14 @@
 
   // ---- sections arrive as you reach them, and the menu shows where you are ----
   if (window.IntersectionObserver) {
+    // nothing animates where nobody is looking: a section off the screen (and its lane) is paused in the stylesheet
+    var offWatch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        en.target.classList.toggle("offscreen", !en.isIntersecting);
+        if (en.target.laneEl) en.target.laneEl.classList.toggle("offscreen", !en.isIntersecting);
+      });
+    }, { rootMargin: "120px 0px" });
+    all("#main > section").forEach(function (n) { offWatch.observe(n); });
     if (!reduce) {
       var rv = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); rv.unobserve(en.target); } });
@@ -979,6 +987,21 @@
       });
     }, { rootMargin: "-45% 0px -45% 0px" });
     navLinks.forEach(function (a) { var sec = byId(a.getAttribute("href").slice(1)); if (sec) spy.observe(sec); });
+  }
+
+  // ---- sections off the screen are skipped by the browser: not styled, laid out or painted. Each one first
+  // records its own height, so the page keeps its true length and nothing jumps as they come and go ----
+  if (window.CSS && CSS.supports && CSS.supports("content-visibility", "auto") && CSS.supports("contain-intrinsic-block-size", "auto 100px")) {
+    var holdSizes = function () {
+      all("#main > section").forEach(function (sec) {
+        var cs = getComputedStyle(sec);
+        var inner = sec.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        sec.style.containIntrinsicBlockSize = "auto " + Math.max(0, Math.round(inner)) + "px";
+      });
+      doc.classList.add("lean");
+    };
+    if (document.readyState === "complete") setTimeout(holdSizes, 0);
+    else window.addEventListener("load", function () { setTimeout(holdSizes, 0); });
   }
 
   // ---- the newest installer, asked of GitHub once per visit ----
