@@ -174,6 +174,20 @@
       if (!adult) grid.appendChild(el("button", { type: "button", class: "rune-btn rune-lock", "data-adult-ask": "", "aria-label": "Four 18+ characters, hidden. Press to read the warning.", title: "18+ characters" }, "18+"));
     }
 
+    // The characters in orbit round whichever one is picked.
+    var oring = byId("orbitRing");
+    if (oring) {
+      oring.textContent = "";
+      visible().forEach(function (r) {
+        var ob = el("button", { type: "button", class: "orbit-btn", role: "radio", "data-rune": r.id, "aria-label": r.name + ": " + r.blurb + " (" + TIER_NAME[tierOf(r)] + ")", title: r.name, style: "--c:" + r.color },
+          '<span class="mascot still">' + portrait(r.id) + "</span><b></b>");
+        ob.querySelector("b").textContent = r.name;
+        wakeOnHover(ob);
+        oring.appendChild(ob);
+      });
+      placeOrbit();
+    }
+
     // The companion's wheel of runes.
     var wheel = byId("buddyWheel");
     if (wheel) {
@@ -214,6 +228,58 @@
     });
   }
 
+  // ---- the orbit: the cast circles slowly, and whoever is picked comes round to the front ----
+  var orbitT = 0, orbitTo = null, orbitHold = false, orbitSeen = false, orbitLast = 0;
+  function placeOrbit() {
+    var ring = byId("orbitRing");
+    if (!ring) return;
+    var items = all(".orbit-btn", ring);
+    var flat = window.matchMedia && window.matchMedia("(max-width: 900px)").matches;
+    ring.classList.toggle("flat", !!flat);
+    if (flat) { items.forEach(function (b) { b.style.transform = ""; b.style.zIndex = ""; b.style.opacity = ""; }); return; }
+    var w = ring.clientWidth / 2 - 56, h = ring.clientHeight / 2 - 60, n = items.length;
+    items.forEach(function (b, i) {
+      var a = orbitT + i / n * Math.PI * 2;
+      var front = (Math.sin(a) + 1) / 2;
+      b.style.transform = "translate(" + (Math.cos(a) * w).toFixed(1) + "px," + (Math.sin(a) * h).toFixed(1) + "px) scale(" + (0.78 + 0.4 * front).toFixed(3) + ")";
+      b.style.zIndex = Math.sin(a) > 0.05 ? 3 : 1;
+      b.style.opacity = (0.55 + 0.45 * front).toFixed(2);
+    });
+  }
+  function orbitFront(id) {
+    var list = visible();
+    var i = list.findIndex(function (r) { return r.id === id; });
+    if (i < 0) return;
+    orbitTo = Math.PI / 2 - i / list.length * Math.PI * 2;
+  }
+  function orbitLoop(now) {
+    requestAnimationFrame(orbitLoop);
+    var dt = Math.min(0.05, (now - orbitLast) / 1000 || 0);
+    orbitLast = now;
+    if (!orbitSeen) return;
+    if (orbitTo != null) {
+      var diff = Math.atan2(Math.sin(orbitTo - orbitT), Math.cos(orbitTo - orbitT));
+      if (Math.abs(diff) < 0.004) { orbitT = orbitTo; orbitTo = null; }
+      else orbitT += diff * Math.min(1, dt * 4.5);
+    } else if (!orbitHold && !reduce) orbitT += dt * 0.07;
+    else return;
+    placeOrbit();
+  }
+  function paintOrbit() {
+    var r = rune(current);
+    var tier = tierOf(r);
+    var set = function (id, text) { var n = byId(id); if (n) n.textContent = text; };
+    set("orbitWho", r.name);
+    set("orbitBlurb", r.blurb);
+    set("orbitLine", "\u201C" + r.sample + "\u201D");
+    var tag = byId("orbitTier");
+    if (tag) { tag.textContent = TIER_NAME[tier]; tag.className = "tier" + (tier === "free" ? "" : " " + tier); }
+    var h = byId("orbitHear");
+    if (h) h.hidden = !heard(r, "hello");
+    orbitFront(r.id);
+    if (reduce || !orbitSeen) { if (orbitTo != null) { orbitT = orbitTo; orbitTo = null; } placeOrbit(); }
+  }
+
   function build() {
     var hero = byId("heroGolem");
     if (hero) hero.innerHTML = G.golemSvg();
@@ -233,6 +299,8 @@
         drift.appendChild(el("i", { style: "--c:" + r.color + ";--x:" + ((i * 37 + 11) % 96) + "%;--d:" + (22 + (i * 7) % 16) + "s;--w:" + (-(i * 5.3) % 30) + "s;--s:" + (18 + (i * 11) % 22) + "px" }, G.runeSvg(r.id)));
       });
     }
+    var og = byId("orbitGolem");
+    if (og) og.innerHTML = G.golemSvg();
     var side = byId("faqGolem");
     if (side) side.innerHTML = G.golemSvg();
 
@@ -347,6 +415,7 @@
     paintHero(spoken);
     paintDemo(spoken);
     paintCards();
+    paintOrbit();
     paintGates();
     var sr = byId("sr");
     if (sr && spoken) sr.textContent = r.name + ", " + r.blurb + ".";
@@ -428,27 +497,28 @@
     if (b) { b.classList.add("playing"); b.querySelector("span").textContent = "Stop"; b.querySelector("use").setAttribute("href", "#i-stop"); }
     (function next() {
       if (roll !== mine) return;
-      all(".char.speaking").forEach(function (c) { c.classList.remove("speaking"); });
       var r = list[mine.i];
       if (!r) { stopRoll(); return; }
-      var card = document.querySelector('.char[data-char="' + r.id + '"]');
-      var btn = card && card.querySelector(".hear");
-      if (!card || !btn) { mine.i += 1; next(); return; }
-      var line = card.querySelector(".char-line");
-      var m = card.querySelector(".mascot");
-      card.classList.add("speaking");
-      if (card.scrollIntoView) card.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
-      hear(r.id, "hello", btn, function () {
-        line.textContent = "\u201C" + r.lines.hello + "\u201D";
-        m.classList.remove("still"); m.classList.add("talk");
-      }, function () {
-        line.textContent = cardLine(r);
-        m.classList.remove("talk"); m.classList.add("still");
+      pick(r.id, false);
+      if (roll !== mine) return;
+      orbitHello(function () {
         if (roll !== mine) return;
         mine.i += 1;
-        setTimeout(next, 350);
+        setTimeout(next, 450);
       });
     })();
+  }
+  function orbitHello(after) {
+    var r = rune(current);
+    var line = byId("orbitLine"), m = byId("orbitGolem");
+    hear(r.id, "hello", byId("orbitHear"), function () {
+      line.textContent = "\u201C" + r.lines.hello + "\u201D";
+      m.classList.add("talk");
+    }, function () {
+      m.classList.remove("talk");
+      if (rune(current).id === r.id) line.textContent = "\u201C" + r.sample + "\u201D";
+      if (after) after();
+    });
   }
 
   // The warning, asked from the shelf or the rune row. The characters' section carries the same words in the page.
@@ -497,6 +567,7 @@
         });
         return;
       }
+      if (t.closest("#orbitHear")) { orbitHello(); return; }
       if (t.closest("#heroHear")) {
         var hm = byId("heroGolem");
         hear(current, heroKey, byId("heroHear"), function () { hm.classList.add("talk"); }, function () { hm.classList.remove("talk"); });
@@ -542,7 +613,7 @@
       var ru = e.target.closest("[data-rune]");
       if (!ru) return;
       e.preventDefault();
-      var scope = ru.closest("#cast, #runeGrid, #characters") || document;
+      var scope = ru.closest("#cast, #runeGrid, #orbitRing, #buddyWheel") || document;
       var list = visible();
       var i = list.findIndex(function (r) { return r.id === current; });
       var next = list[(i + step + list.length) % list.length].id;
@@ -596,6 +667,77 @@
 
     if (!shown(rune(current))) current = "cheeky";
     pick(current, false);
+
+    // The orbit turns only while it is on screen, and waits while you point at someone.
+    var orb = byId("orbit");
+    if (orb) {
+      if (window.IntersectionObserver) new IntersectionObserver(function (en) { orbitSeen = en[0].isIntersecting; if (orbitSeen) placeOrbit(); }).observe(orb);
+      else orbitSeen = true;
+      var oringEl = byId("orbitRing");
+      oringEl.addEventListener("pointerenter", function () { orbitHold = true; });
+      oringEl.addEventListener("pointerleave", function () { orbitHold = false; });
+      oringEl.addEventListener("focusin", function () { orbitHold = true; });
+      oringEl.addEventListener("focusout", function () { orbitHold = false; });
+      window.addEventListener("resize", placeOrbit);
+      requestAnimationFrame(orbitLoop);
+    }
+
+    // ---- a carved vein runs down the page and fills as you go ----
+    var mainEl = byId("main");
+    if (mainEl && !reduce && window.ResizeObserver) {
+      var NS = "http://www.w3.org/2000/svg";
+      var vsvg = document.createElementNS(NS, "svg");
+      vsvg.setAttribute("class", "vein");
+      vsvg.setAttribute("aria-hidden", "true");
+      var vback = document.createElementNS(NS, "path"), vfill = document.createElementNS(NS, "path"), vdots = document.createElementNS(NS, "g");
+      vback.setAttribute("class", "vein-back"); vfill.setAttribute("class", "vein-fill");
+      vsvg.appendChild(vback); vsvg.appendChild(vfill); vsvg.appendChild(vdots);
+      mainEl.insertBefore(vsvg, mainEl.firstChild);
+      var vlen = 0, vH = 1, vWait = false;
+      var drawVein = function () {
+        var W = mainEl.clientWidth, H = mainEl.offsetHeight;
+        vH = H;
+        if (W < 1100) { vsvg.style.display = "none"; return; }
+        vsvg.style.display = "";
+        vsvg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        vsvg.style.height = H + "px";
+        var inset = Math.max(22, (W - 1180) / 2 - 46);
+        var xs = [inset, W - inset];
+        var secs = all("#main > section").slice(1);
+        var d = "", side = 0, mt = mainEl.getBoundingClientRect().top;
+        vdots.textContent = "";
+        secs.forEach(function (sec, k) {
+          var r = sec.getBoundingClientRect();
+          var top = r.top - mt + 70, bot = r.bottom - mt - 70, x = xs[side];
+          if (bot <= top) return;
+          if (!d) d = "M" + W / 2 + " " + (top - 150) + " C" + W / 2 + " " + (top - 60) + " " + x + " " + (top - 90) + " " + x + " " + top;
+          d += " L" + x + " " + bot;
+          var dot = document.createElementNS(NS, "circle");
+          dot.setAttribute("cx", x); dot.setAttribute("cy", top + 34); dot.setAttribute("r", 4.5);
+          vdots.appendChild(dot);
+          var nx = secs[k + 1];
+          if (nx) {
+            var nt = nx.getBoundingClientRect().top - mt + 70, x2 = xs[1 - side], mid = (bot + nt) / 2;
+            d += " C" + x + " " + (mid + 10) + " " + x2 + " " + (mid - 10) + " " + x2 + " " + nt;
+            side = 1 - side;
+          }
+        });
+        vback.setAttribute("d", d); vfill.setAttribute("d", d);
+        vlen = vfill.getTotalLength();
+        vfill.style.strokeDasharray = vlen;
+        fillVein();
+      };
+      var fillVein = function () {
+        vWait = false;
+        if (!vlen) return;
+        var mt = mainEl.getBoundingClientRect().top;
+        var p = Math.max(0, Math.min(1, (window.innerHeight * 0.62 - mt) / vH));
+        vfill.style.strokeDashoffset = (vlen * (1 - p)).toFixed(1);
+      };
+      var vTimer = 0;
+      new ResizeObserver(function () { clearTimeout(vTimer); vTimer = setTimeout(drawVein, 150); }).observe(mainEl);
+      window.addEventListener("scroll", function () { if (!vWait) { vWait = true; requestAnimationFrame(fillVein); } }, { passive: true });
+    }
 
     // ---- the opening: a sleeping stone, and a ring of runes to carve into it ----
     if (doc.classList.contains("asleep")) {

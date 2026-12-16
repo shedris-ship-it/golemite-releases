@@ -300,13 +300,23 @@
       <button type="button" class="hear" id="hearAll"><svg class="icon"><use href="#i-sound"/></svg><span>Hear them one after another</span></button>
     </div>
 
-    <div class="tier-head"><h3>The first eight</h3><span class="tier">Free</span><p>In every copy of Golemite.</p></div>
-    <div class="gallery" data-tier="free" role="radiogroup" aria-label="Free characters"></div>
-
-    <div class="tier-head"><h3>Four more</h3><span class="tier plus">Golemite Plus</span><p>Without Plus you can still press one in the app to see how it looks and talks.</p></div>
-    <div class="gallery" data-tier="plus" role="radiogroup" aria-label="Golemite Plus characters"></div>
-
-    <div class="tier-head"><h3>Four for adults</h3><span class="tier adult">Golemite Plus, 18+</span><p>Hidden here, and hidden in the app, until an adult asks for them.</p><button type="button" class="reveal" data-adult-hide hidden>Hide them again</button></div>
+    <div class="orbit" id="orbit">
+      <div class="orbit-ring" id="orbitRing" role="radiogroup" aria-label="Pick a character"></div>
+      <div class="orbit-core">
+        <div class="mascot" id="orbitGolem" data-golem aria-hidden="true"></div>
+        <div class="orbit-say">
+          <div class="who-row"><span class="who-name" id="orbitWho"></span><span class="tier" id="orbitTier"></span></div>
+          <p class="who-blurb" id="orbitBlurb"></p>
+          <p class="orbit-line" id="orbitLine"></p>
+          <button type="button" class="hear" id="orbitHear" hidden><svg class="icon"><use href="#i-sound"/></svg><span>Hear it</span></button>
+        </div>
+      </div>
+    </div>
+    <ul class="legend">
+      <li><span class="tier">Free</span><span>The first eight, in every copy of Golemite.</span></li>
+      <li><span class="tier plus">Golemite Plus</span><span>Four more. Without Plus you can still press one in the app to see how it looks and talks.</span></li>
+      <li><span class="tier adult">Golemite Plus, 18+</span><span>Four for adults. Hidden here, and hidden in the app, until an adult asks for them. <button type="button" class="reveal" data-adult-hide hidden>Hide them again</button></span></li>
+    </ul>
     <div class="gate-card" data-adult-gate>
       <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
       <div>
@@ -316,7 +326,6 @@
       <div class="gate-btns"><button type="button" class="btn ghost sm" data-adult-yes>I am 18 or older. Show them</button></div>
       </div>
     </div>
-    <div class="gallery" data-tier="adult" role="radiogroup" aria-label="Golemite Plus 18+ characters" hidden></div>
 
     <p class="after-note">You also choose what it calls you, how long its answers run, how much it explains and how much it may spoil. You can add notes of your own on how it should be.</p>
     <noscript><p class="after-note">The sixteen characters: Steady, Gruff, Gremlin, Hype, Sage, Righteous, Bard and Wicked are free. Eldritch, Stack, The Don and Narrator come with Golemite Plus, and so do four more that are for adults only.</p></noscript>

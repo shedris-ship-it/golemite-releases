@@ -740,3 +740,108 @@ html.asleep .buddy { display: none; }
 }
 @media print { .buddy, .lamp, .wake { display: none; } }
 .wake:focus { outline: none; }
+
+/* ================= organic: no more grid of boxes ================= */
+#main { position: relative; }
+.vein { position: absolute; left: 0; top: 0; width: 100%; z-index: -1; pointer-events: none; overflow: visible; }
+.vein path { fill: none; stroke-linecap: round; }
+.vein-back { stroke: rgba(255, 255, 255, .06); stroke-width: 2; stroke-dasharray: 2 10; }
+.vein-fill { stroke: var(--rune); stroke-width: 2.5; opacity: .55; transition: stroke .5s; }
+.vein circle { fill: var(--bg); stroke: var(--rune); stroke-width: 2; opacity: .7; }
+
+/* the cast in orbit */
+.orbit { position: relative; height: clamp(600px, 56vw, 740px); margin: 10px 0 34px; }
+.orbit::before { content: ""; position: absolute; left: 6%; right: 6%; top: 10%; bottom: 10%; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--rune) 26%, transparent); transition: border-color .5s; }
+.orbit::after { content: ""; position: absolute; left: 22%; right: 22%; top: 20%; bottom: 14%; z-index: 0; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--rune) 20%, transparent), transparent); }
+.orbit-ring { position: absolute; inset: 0; }
+.orbit-btn { --rune: var(--c); position: absolute; left: 50%; top: 50%; width: 104px; margin: -62px 0 0 -52px; display: grid; justify-items: center; gap: 2px; will-change: transform; -webkit-tap-highlight-color: transparent; }
+.orbit-btn .mascot { display: block; width: 100%; aspect-ratio: 1; transition: filter .3s; }
+.orbit-btn .mascot svg { width: 100%; height: 100%; display: block; }
+.orbit-btn b { font-size: 13px; font-weight: 640; color: var(--muted); white-space: nowrap; transition: color .3s; }
+.orbit-btn:hover b, .orbit-btn[aria-checked="true"] b { color: var(--c); }
+.orbit-btn[aria-checked="true"] .mascot { filter: drop-shadow(0 0 18px color-mix(in srgb, var(--c) 70%, transparent)); }
+.orbit-btn:focus-visible { outline: none; }
+.orbit-btn:focus-visible .mascot { filter: drop-shadow(0 0 14px var(--c)); }
+.orbit-core { position: absolute; left: 50%; top: 50%; z-index: 2; width: min(440px, 80%); transform: translate(-50%, -50%); display: grid; justify-items: center; text-align: center; pointer-events: none; }
+.orbit-core > * { pointer-events: auto; }
+.orbit-core .mascot { display: block; width: 250px; aspect-ratio: 1; margin-bottom: -8px; }
+.orbit-core .mascot svg { width: 100%; height: 100%; display: block; }
+.orbit-say { display: grid; justify-items: center; gap: 4px; }
+.orbit-say .who-name { font-size: 30px; }
+.orbit-line { margin-top: 6px; font-size: 16.5px; line-height: 1.5; color: var(--text); min-height: 4.5em; }
+.orbit-say .hear { margin-top: 8px; }
+.orbit-ring.flat { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 2px; }
+.orbit-ring.flat .orbit-btn { position: static; margin: 0; width: 76px; }
+.orbit-ring.flat .orbit-btn b { font-size: 11.5px; }
+@media (max-width: 900px) {
+  .orbit { height: auto; display: grid; gap: 10px; }
+  .orbit::before, .orbit::after { display: none; }
+  .orbit-core { position: static; transform: none; width: 100%; }
+  .orbit-core .mascot { width: 210px; }
+}
+.legend { display: grid; gap: 10px; max-width: 860px; margin: 0 auto 26px; }
+.legend li { display: grid; grid-template-columns: 170px 1fr; gap: 14px; align-items: baseline; color: var(--text-2); font-size: 15.5px; }
+.legend .tier { justify-self: start; }
+.legend .reveal { margin-left: 8px; min-height: 30px; padding: 3px 11px; font-size: 13px; }
+.gate-card { margin-inline: auto; }
+@media (max-width: 620px) { .legend li { grid-template-columns: 1fr; gap: 4px; } }
+
+/* cards become stones: uneven, staggered, a little off level, adrift */
+.card, .news-row li, .faq details, .plan, .flow-node, .callout, .gate-card, .faq-side, .moments button, .find-box {
+  border-radius: 44px 58px 40px 62px / 54px 40px 60px 44px;
+}
+.card:nth-child(2n), .news-row li:nth-child(2n), .faq details:nth-child(2n), .moments button:nth-child(2n), .flow-node.ai, .callout + .callout { border-radius: 60px 42px 64px 46px / 42px 62px 44px 58px; }
+.card:nth-child(3n), .news-row li:nth-child(3n), .faq details:nth-child(3n), .moments button:nth-child(3n) { border-radius: 38px 66px 52px 44px / 60px 46px 52px 40px; }
+.faq details, .moments button, .find-box, .callout { border-radius: 26px 34px 24px 36px / 32px 24px 34px 26px; }
+.faq details:nth-child(2n), .moments button:nth-child(2n) { border-radius: 34px 24px 36px 26px / 24px 34px 26px 32px; }
+.card { border-color: transparent; background: radial-gradient(120% 90% at 20% 0%, rgba(255, 255, 255, .055), transparent 55%), linear-gradient(170deg, #1a1c22, #101216 70%); box-shadow: 0 1px 0 rgba(255, 255, 255, .07) inset, 0 -10px 30px -18px #000 inset, 0 30px 50px -34px #000; padding: 34px 32px 32px; }
+.grid3, .steps, .news-row, .help { align-items: start; }
+@media (min-width: 1041px) {
+  .grid3 > :nth-child(1), .steps > :nth-child(1) { rotate: -1.1deg; }
+  .grid3 > :nth-child(2), .steps > :nth-child(2) { rotate: .8deg; translate: 0 38px; }
+  .grid3 > :nth-child(3), .steps > :nth-child(3) { rotate: -.5deg; translate: 0 12px; }
+  .news-row > :nth-child(odd) { rotate: -.7deg; }
+  .news-row > :nth-child(even) { rotate: .7deg; translate: 0 22px; }
+  .help > :nth-child(1) { rotate: -.6deg; }
+  .help > :nth-child(2) { rotate: .6deg; translate: 0 26px; }
+  .price-grid > :nth-child(1) { rotate: -.4deg; }
+  .price-grid > :nth-child(2) { rotate: .4deg; translate: 0 18px; }
+  .grid3, .steps, .news-row, .help, .price-grid { padding-bottom: 40px; }
+  .grid3 > *, .steps > *, .news-row > *, .help > *, .price-grid > * { transition: rotate .5s var(--ease), translate .5s var(--ease), transform .35s var(--ease), border-color .3s, box-shadow .35s; }
+  .grid3 > :hover, .steps > :hover, .news-row > :hover, .help > :hover { rotate: 0deg; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1041px) {
+  .grid3 > *, .steps > * { animation: adrift 7s ease-in-out infinite; }
+  .grid3 > :nth-child(2), .steps > :nth-child(2) { animation-duration: 8.5s; animation-delay: -3s; }
+  .grid3 > :nth-child(3), .steps > :nth-child(3) { animation-duration: 6.2s; animation-delay: -1.5s; }
+}
+@keyframes adrift { 50% { transform: translateY(-7px); } }
+.news-row li { border-color: transparent; background: linear-gradient(170deg, #17191e, #101216); box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 24px 40px -30px #000; padding: 22px 24px; }
+.news-row .ver { right: 24px; top: 22px; }
+.steps li::before { border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; left: 32px; top: 26px; }
+
+/* the lists of games and apps: a spill of pebbles, not two boxes */
+.knows .card { background: none; box-shadow: none; padding: 0; border: 0; rotate: none; }
+.knows .card:hover { transform: none; box-shadow: none; }
+.chips { gap: 10px 9px; align-items: center; }
+.chips li { border-radius: 46% 54% 48% 52% / 58% 46% 54% 42%; padding: 9px 17px; background: linear-gradient(170deg, #22252c, #15171c); border-color: transparent; box-shadow: 0 1px 0 rgba(255, 255, 255, .08) inset, 0 10px 18px -12px #000; }
+.chips li:nth-child(3n) { border-radius: 54% 46% 56% 44% / 46% 56% 44% 54%; rotate: -2deg; font-size: 16px; padding: 11px 19px; }
+.chips li:nth-child(4n+1) { rotate: 1.6deg; translate: 0 3px; }
+.chips li:nth-child(5n+2) { rotate: -1.2deg; translate: 0 -3px; font-size: 14px; }
+.chips li:nth-child(7n) { font-size: 17px; padding: 12px 21px; }
+
+/* the numbers stand free */
+.stats { border: 0; background: none; }
+.stats li + li { border-left: 0; }
+.stats b { font-size: 44px; }
+
+/* softer everything else */
+.screen { border-radius: 30px 38px 28px 40px / 36px 28px 38px 30px; }
+.bubble { border-radius: 34px 44px 30px 46px / 40px 30px 44px 34px; }
+.mini { border-radius: 42% 58% 46% 54% / 54% 44% 56% 46%; }
+.buddy-btn { border-radius: 44% 56% 48% 52% / 54% 46% 54% 46%; }
+.rune-btn { border-radius: 42% 58% 46% 54% / 54% 44% 56% 46%; }
+.rune-btn:nth-child(2n) { border-radius: 56% 44% 54% 46% / 44% 56% 46% 54%; }
+.ticks .icon, .card .ico { border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; }
+figure.real img, .real { border-radius: 30px 38px 28px 40px / 36px 28px 38px 30px; }
+#main { isolation: isolate; }
