@@ -17,6 +17,18 @@
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/golem.css">
 <link rel="stylesheet" href="css/site.css">
+<script>
+// The opening (carve a rune to wake it) shows once per tab. If the page's script never arrives, the page shows as usual.
+(function () {
+  var seen = false, calm = false;
+  try { seen = sessionStorage.getItem("golemite-awake") === "1"; } catch (e) {}
+  try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  if (seen || calm) return;
+  var d = document.documentElement;
+  d.classList.add("asleep");
+  setTimeout(function () { if (!document.getElementById("wake")) d.classList.remove("asleep"); }, 4000);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>

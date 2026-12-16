@@ -23,6 +23,7 @@
 
   var current = rune(doc.dataset.temperament || "cheeky").id;
   var moment = "death";
+  var watchers = []; // the golems whose eyes follow the pointer
   var heroKey = "hello"; // which of its lines the big one is saying; pressing it moves on
   var HERO_KEYS = ["hello", "next", "win", "warn", "unsure", "wrong", "death"];
   // The four 18+ characters are not on the page at all until the visitor reads the warning and says they are
@@ -171,6 +172,15 @@
         grid.appendChild(el("button", { type: "button", class: "rune-btn", role: "radio", "data-rune": r.id, "aria-label": r.name + ": " + r.blurb, title: r.name, style: "--c:" + r.color }, G.runeSvg(r.id)));
       });
       if (!adult) grid.appendChild(el("button", { type: "button", class: "rune-btn rune-lock", "data-adult-ask": "", "aria-label": "Four 18+ characters, hidden. Press to read the warning.", title: "18+ characters" }, "18+"));
+    }
+
+    // The companion's wheel of runes.
+    var wheel = byId("buddyWheel");
+    if (wheel) {
+      wheel.textContent = "";
+      visible().forEach(function (r) {
+        wheel.appendChild(el("button", { type: "button", class: "rune-btn", role: "radio", "data-rune": r.id, "aria-label": r.name + ": " + r.blurb, title: r.name, style: "--c:" + r.color }, G.runeSvg(r.id)));
+      });
     }
 
     // The cast up close.
@@ -541,29 +551,140 @@
       if (b) b.focus();
     });
 
+    // ---- the companion: your Golemite comes down the page with you ----
+    var buddy = el("div", { class: "buddy", id: "buddy" },
+      '<div class="buddy-wheel" id="buddyWheel" role="radiogroup" aria-label="Change character" hidden></div>' +
+      '<button type="button" class="buddy-btn" id="buddyBtn" aria-expanded="false" aria-label="Your Golemite. Press to change character."><span class="mascot" id="buddyGolem" data-golem></span></button>');
+    document.body.appendChild(buddy);
+    var buddyG = byId("buddyGolem");
+    buddyG.innerHTML = G.golemSvg();
+    watchers.push(buddyG);
+    buildCast();
+    var setWheel = function (open) {
+      byId("buddyWheel").hidden = !open;
+      byId("buddyBtn").setAttribute("aria-expanded", open ? "true" : "false");
+      buddy.classList.toggle("open", open);
+    };
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest) return;
+      if (e.target.closest("#buddyBtn")) { setWheel(byId("buddyWheel").hidden); return; }
+      if (!e.target.closest("#buddyWheel") || e.target.closest("[data-rune]")) setWheel(false);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setWheel(false); });
+    if (window.IntersectionObserver) {
+      var heroSec = document.querySelector(".hero");
+      new IntersectionObserver(function (en) { buddy.classList.toggle("here", !en[0].isIntersecting); if (en[0].isIntersecting) setWheel(false); }, { threshold: 0.25 }).observe(heroSec);
+    }
+    // It dozes off when nothing happens for a while, and is glad when you reach for the download.
+    var doze = 0;
+    var stir = function () {
+      buddyG.classList.remove("sleep");
+      clearTimeout(doze);
+      doze = setTimeout(function () { buddyG.classList.add("sleep"); }, 30000);
+    };
+    ["pointermove", "scroll", "keydown", "touchstart"].forEach(function (ev) {
+      var wait = false;
+      window.addEventListener(ev, function () { if (wait) return; wait = true; setTimeout(function () { wait = false; }, 1000); stir(); }, { passive: true });
+    });
+    stir();
+    document.addEventListener("pointerover", function (e) {
+      if (e.target.closest && e.target.closest("[data-download], #plusBuy")) buddyG.classList.add("happy");
+    });
+    document.addEventListener("pointerout", function (e) {
+      if (e.target.closest && e.target.closest("[data-download], #plusBuy")) buddyG.classList.remove("happy");
+    });
+
     if (!shown(rune(current))) current = "cheeky";
     pick(current, false);
+
+    // ---- the opening: a sleeping stone, and a ring of runes to carve into it ----
+    if (doc.classList.contains("asleep")) {
+      var wake = el("div", { class: "wake", id: "wake", role: "dialog", "aria-modal": "true", "aria-labelledby": "wakeTitle" },
+        '<div class="wake-inner">' +
+        '<p class="wake-brand"><img src="img/icon-64.png" alt="" width="26" height="26">Golemite</p>' +
+        '<h2 class="wake-title" id="wakeTitle">Carve a rune to wake it.</h2>' +
+        '<p class="wake-sub" id="wakeSub">Every rune is a different character. You can change your mind any time.</p>' +
+        '<div class="wake-ring" id="wakeRing"><div class="wake-burst"></div><div class="mascot sleep" id="wakeGolem"></div></div>' +
+        '<button type="button" class="wake-skip" id="wakeSkip">Skip the opening</button>' +
+        "</div>");
+      document.body.appendChild(wake);
+      var wg = byId("wakeGolem");
+      wg.innerHTML = blank();
+      var ring = byId("wakeRing");
+      var wTitle = byId("wakeTitle"), wSub = byId("wakeSub");
+      var twelve = RUNES.filter(function (r) { return !r.adult; });
+      var REST = { title: wTitle.textContent, sub: wSub.textContent };
+      var done = false;
+      var remember = function () { try { window.sessionStorage.setItem("golemite-awake", "1"); } catch (e) { /* this visit only */ } };
+      var close = function (after) {
+        wake.classList.add("gone");
+        doc.classList.remove("asleep");
+        setTimeout(function () { if (wake.parentNode) wake.parentNode.removeChild(wake); }, 1000);
+        if (after) after();
+      };
+      var choose = function (r) {
+        if (done) return;
+        done = true;
+        remember();
+        wake.classList.add("chosen");
+        wake.style.setProperty("--c", r.color);
+        wg.innerHTML = portrait(r.id);
+        wg.classList.remove("sleep");
+        wg.classList.add("happy");
+        pick(r.id, false);
+        wTitle.textContent = r.name;
+        write(wSub, "\u201C" + r.lines.hello + "\u201D", true);
+        var hm = byId("heroGolem");
+        if (heard(r, "hello") && byId("heroHear")) {
+          hear(r.id, "hello", byId("heroHear"), function () { wg.classList.add("talk"); hm.classList.add("talk"); }, function () { wg.classList.remove("talk"); hm.classList.remove("talk"); });
+        }
+        setTimeout(function () { close(); }, 3000);
+      };
+      twelve.forEach(function (r, i) {
+        var b = el("button", { type: "button", class: "wake-rune", "aria-label": r.name + ": " + r.blurb, style: "--c:" + r.color + ";--i:" + i + ";--n:" + twelve.length }, "<span>" + G.runeSvg(r.id) + "</span>");
+        var show = function () { if (done) return; wake.style.setProperty("--c", r.color); wTitle.textContent = r.name; wSub.textContent = r.blurb; };
+        var rest = function () { if (done) return; wake.style.removeProperty("--c"); wTitle.textContent = REST.title; wSub.textContent = REST.sub; };
+        b.addEventListener("pointerenter", show);
+        b.addEventListener("focus", show);
+        b.addEventListener("pointerleave", rest);
+        b.addEventListener("blur", rest);
+        b.addEventListener("click", function () { choose(r); });
+        ring.appendChild(b);
+      });
+      var skip = function () { if (done) return; done = true; remember(); close(); };
+      byId("wakeSkip").addEventListener("click", skip);
+      wake.addEventListener("keydown", function (e) { if (e.key === "Escape") skip(); });
+      wake.tabIndex = -1;
+      wake.focus({ preventScroll: true });
+    }
   }
 
-  // ---- the big one keeps an eye on the pointer ----
-  var heroG = byId("heroGolem");
-  if (heroG && !reduce && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+  // ---- they keep an eye on the pointer, and a torch follows it ----
+  var fine = !reduce && window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+  if (fine) {
+    var lamp = el("div", { class: "lamp", "aria-hidden": "true" });
+    document.body.appendChild(lamp);
     var eyeWait = false;
     window.addEventListener("pointermove", function (e) {
       if (eyeWait) return;
       eyeWait = true;
       requestAnimationFrame(function () {
         eyeWait = false;
-        var b = heroG.getBoundingClientRect();
-        if (b.bottom < 0 || b.top > window.innerHeight) return;
-        var dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height * 0.38);
-        var d = Math.sqrt(dx * dx + dy * dy) || 1;
-        var k = Math.min(1, d / 260);
-        heroG.style.setProperty("--ex", (dx / d * k * 1.5).toFixed(2) + "px");
-        heroG.style.setProperty("--ey", (dy / d * k * 1.0).toFixed(2) + "px");
+        lamp.style.setProperty("--px", e.clientX + "px");
+        lamp.style.setProperty("--py", e.clientY + "px");
+        watchers.forEach(function (g) {
+          var b = g.getBoundingClientRect();
+          if (!b.width || b.bottom < 0 || b.top > window.innerHeight) return;
+          var dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height * 0.38);
+          var d = Math.sqrt(dx * dx + dy * dy) || 1;
+          var k = Math.min(1, d / 260);
+          g.style.setProperty("--ex", (dx / d * k * 1.5).toFixed(2) + "px");
+          g.style.setProperty("--ey", (dy / d * k * 1.0).toFixed(2) + "px");
+        });
       });
     }, { passive: true });
   }
+  if (byId("heroGolem")) watchers.push(byId("heroGolem"));
 
   // ---- the numbers count up once ----
   if (window.IntersectionObserver && !reduce) {
