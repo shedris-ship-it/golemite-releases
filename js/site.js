@@ -691,241 +691,98 @@
       requestAnimationFrame(orbitLoop);
     }
 
-    // ---- the trail: a stone path winds down the page, sections stand to either side of it, and your
-    // Golemite walks it as you scroll ----
+    // ---- sections stand to one side of the page, then the other. In the room beside each one a carved
+    // waystone, a pool of light on the map and the chapter's number wake as you scroll to it ----
     var mainEl = byId("main");
     if (mainEl && window.ResizeObserver) {
-      var NS = "http://www.w3.org/2000/svg";
-      var mk = function (tag, cls) { var n = document.createElementNS(NS, tag); if (cls) n.setAttribute("class", cls); return n; };
-      var tsvg = mk("svg", "trail");
-      tsvg.setAttribute("aria-hidden", "true");
-      // No road is drawn. The route is only where he walks, and what shows is the footprints he leaves.
-      var lit = mk("path", "trail-route");
-      tsvg.appendChild(lit);
-      var tprints = mk("g", "trail-prints");
-      tsvg.appendChild(tprints);
-      var prints = [], printsOn = 0, STEP = 30;
-      // A waystone stands beside each section, carved with what the section is about, and motes drift round the route.
       var MARK = { does: "i-gamepad", talk: "i-mic", knows: "i-scroll", brains: "i-brain", privacy: "i-lock", install: "i-down", faq: "i-chat", help: "i-key" };
       var scenery = el("div", { class: "scenery", "aria-hidden": "true" });
       mainEl.insertBefore(scenery, mainEl.firstChild);
-      var tnodes = mk("g", "trail-nodes");
-      tsvg.appendChild(tnodes);
-      mainEl.insertBefore(tsvg, mainEl.firstChild);
       var WIDE = { demo: 1, characters: 1, price: 1, end: 1 };
       var secs = all("#main > section").slice(1);
-      var tlen = 0, tcur = 0, tgoal = 0, stops = [], journey = false, mainTop = 0;
-      // the map's lines light up round the walker (and round the pointer, further down)
-      var walkLit = el("i", { class: "map-lit", "aria-hidden": "true", style: "display:none" });
-      mainEl.insertBefore(walkLit, mainEl.firstChild);
-      var walker = byId("buddy");
-      var lenAtY = function (y) {
-        var lo = 0, hi = tlen;
-        for (var i = 0; i < 18; i += 1) { var mid = (lo + hi) / 2; if (lit.getPointAtLength(mid).y < y) lo = mid; else hi = mid; }
-        return lo;
-      };
-      var layTrail = function () {
+      var stops = [], journey = false, mainTop = 0;
+      var layScene = function () {
         journey = window.innerWidth >= 1100;
         doc.classList.toggle("journey", journey);
-        var side = 0, afterWide = false, hadNarrow = false;
+        var side = 0, no = 0;
         secs.forEach(function (sec) {
+          var k = sec.querySelector(".sec-head .kicker");
+          if (k) { no += 1; k.setAttribute("data-no", (no < 10 ? "0" : "") + no); }
           sec.classList.remove("j-l", "j-r", "j-wide");
           if (!journey) return;
-          if (WIDE[sec.id]) { sec.classList.add("j-wide"); afterWide = true; return; }
-          // after a full-width section the route is still on the edge it came down, so the next lane stays on that side
-          if (afterWide && hadNarrow) side = 1 - side;
-          sec.classList.add(side ? "j-r" : "j-l");
-          side = 1 - side; afterWide = false; hadNarrow = true;
+          if (WIDE[sec.id]) sec.classList.add("j-wide");
+          else { sec.classList.add(side ? "j-r" : "j-l"); side = 1 - side; }
         });
-        if (!journey) {
-          // without the trail the chapters still carry their numbers
-          secs.forEach(function (sec, i) {
-            var k = sec.querySelector(".sec-head .kicker");
-            if (k) k.setAttribute("data-no", (i < 9 ? "0" : "") + (i + 1));
-          });
-          tsvg.style.display = "none";
-          if (walker.parentNode !== document.body) document.body.appendChild(walker);
-          walker.classList.remove("walker", "moving");
-          walker.style.transform = "";
-          walkLit.style.display = "none";
-          placeOrbit();
-          return;
-        }
-        if (walker.parentNode !== mainEl) mainEl.appendChild(walker);
-        walker.classList.add("walker");
-        tsvg.style.display = "";
-        var W = mainEl.clientWidth, H = mainEl.offsetHeight;
+        scenery.textContent = "";
+        stops = [];
+        if (!journey) { placeOrbit(); return; }
         var mr = mainEl.getBoundingClientRect();
         mainTop = mr.top + window.scrollY;
         var wr = secs[0].querySelector(".wrap").getBoundingClientRect();
         var wl = wr.left - mr.left, ww = wr.width;
-        tsvg.setAttribute("viewBox", "0 0 " + W + " " + H);
-        tsvg.style.height = H + "px";
-        // the room each side gets: text on one, the route on the other
+        // the room each side gets: text on one, the waystone on the other
         var cw = Math.min(700, Math.round(ww * 0.6)), laneHalf = (ww - cw) / 2, kk = Math.min(1, laneHalf / 240);
         doc.style.setProperty("--jw", cw + "px");
-        // The route is one broad, sweeping S after another (his sketch): it bulges out beside a section, swings
-        // across through the gap to the next one, and bulges out the other way. Each anchor is the far point of
-        // a bulge; between two anchors the line eases over like half a wave, so it is never straight and never kinks.
-        var pts = [], marks = [], edge = 1, ended = false;
-        secs.forEach(function (sec) {
+        secs.forEach(function (sec, q) {
           var r = sec.getBoundingClientRect();
-          var top = r.top - mr.top, bot = r.bottom - mr.top;
-          if (bot - top < 200 || ended) return;
-          if (sec.id === "end") {
-            var fr = sec.querySelector(".campfire").getBoundingClientRect();
-            pts.push({ x: fr.left - mr.left - 50, y: fr.bottom - mr.top - 6 });
-            marks.push({ sec: sec, y: fr.bottom - mr.top - 8 });
-            ended = true;
-            return;
-          }
-          if (!pts.length) pts.push({ x: W / 2, y: top - 90 });
-          marks.push({ sec: sec, y: top + 70 });
-          if (sec.classList.contains("j-wide")) {
-            var room = wl + (W <= 1560 ? 84 : 0); // from the window's edge to the section's content
-            var m = Math.max(46, room / 2);
-            var x = edge ? wl + ww + wl - m : m;
-            var bulge = Math.max(0, Math.min(80, room / 2 - 60)) * (edge ? -1 : 1);
-            var span = bot - top, nb = Math.max(1, Math.round(span / 700));
-            // along an edge there is little room, so it rocks gently in and out
-            for (var q = 0; q <= nb; q += 1) pts.push({ x: x + (q % 2 ? bulge : -bulge * 0.5), y: top + 120 + (span - 240) * q / nb });
-          } else {
-            var left = sec.classList.contains("j-l");
-            var lane = left ? wl + ww - laneHalf * 0.78 : wl + laneHalf * 0.78;
-            edge = left ? 1 : 0;
-            // It holds its side from a little inside the section's top to a little inside its bottom, rocking
-            // out and back as it goes, so most of the swing across happens in the gap between two sections.
-            var y0 = top + 350, y1 = bot - 350;
-            if (y1 - y0 < 200) { y0 = y1 = (top + bot) / 2; }
-            var n = y1 > y0 ? Math.max(2, Math.round((y1 - y0) / 520)) : 0;
-            var out = (left ? 1 : -1) * kk;
-            for (var j = 0; j <= n; j += 1) pts.push({ x: lane + out * (j % 2 ? 95 : -45), y: n ? y0 + (y1 - y0) * j / n : y0 });
-          }
-        });
-        var d = "", np = pts.length, seg = 0;
-        for (var yy = pts[0].y; ; yy += 12) {
-          var last = yy >= pts[np - 1].y;
-          if (last) yy = pts[np - 1].y;
-          while (seg < np - 2 && yy > pts[seg + 1].y) seg += 1;
-          var t = (yy - pts[seg].y) / (pts[seg + 1].y - pts[seg].y);
-          var e = (1 - Math.cos(Math.PI * t)) / 2;
-          d += (d ? " L" : "M") + (pts[seg].x + (pts[seg + 1].x - pts[seg].x) * e).toFixed(1) + " " + yy.toFixed(1);
-          if (last) break;
-        }
-        lit.setAttribute("d", d);
-        tlen = lit.getTotalLength();
-        tprints.textContent = "";
-        prints = [];
-        printsOn = 0;
-        for (var L = 40, f = 0; L < tlen - 10; L += STEP, f += 1) {
-          var a0 = lit.getPointAtLength(L), a1 = lit.getPointAtLength(L + 6);
-          var ang = Math.atan2(a1.y - a0.y, a1.x - a0.x);
-          var off = (f % 2 ? 1 : -1) * 11;
-          var fp = mk("path", "print");
-          fp.setAttribute("d", "M-5.500 4.500v-6a5.500 5.500 0 0 1 11 0v6a5.500 4.500 0 0 1-11 0zM-5-11.500a2 2 0 1 1 .01 0zM0-13a2 2 0 1 1 .01 0zM5-11.500a2 2 0 1 1 .01 0z");
-          fp.setAttribute("transform", "translate(" + (a0.x - Math.sin(ang) * off).toFixed(1) + " " + (a0.y + Math.cos(ang) * off).toFixed(1) + ") rotate(" + (ang * 180 / Math.PI + 90 + (f % 2 ? 8 : -8)).toFixed(1) + ")");
-          tprints.appendChild(fp);
-          prints.push(fp);
-        }
-        tnodes.textContent = "";
-        scenery.textContent = "";
-        stops = [];
-        marks.forEach(function (mk0) {
-          var mp0 = lit.getPointAtLength(lenAtY(mk0.y));
-          var p = { x: mp0.x, y: mp0.y, sec: mk0.sec };
-          var g = mk("g", "trail-stop");
-          g.setAttribute("transform", "translate(" + p.x + " " + p.y + ")");
-          var ring = mk("circle", "stop-ring"); ring.setAttribute("r", 22);
-          var dot = mk("circle", "stop-dot"); dot.setAttribute("r", 15);
-          var t = mk("text"); t.setAttribute("text-anchor", "middle"); t.setAttribute("dy", "5");
-          t.textContent = (stops.length + 1 < 10 ? "0" : "") + (stops.length + 1);
-          g.appendChild(ring); g.appendChild(dot); g.appendChild(t);
-          tnodes.appendChild(g);
-          var st = { g: g, sec: p.sec, at: lenAtY(p.y), on: false, stone: null };
+          var top = r.top - mr.top;
+          if (r.height < 200) return;
+          var st = { sec: sec, y: top + 70, on: false, parts: [] };
+          if (sec.id === "end") st.y = sec.querySelector(".campfire").getBoundingClientRect().top - mr.top;
           stops.push(st);
-          var kick = p.sec.querySelector(".sec-head .kicker");
-          if (kick) kick.setAttribute("data-no", (stops.length < 10 ? "0" : "") + stops.length);
-          if (p.sec.classList.contains("j-wide")) return;
-          // the waystone: in the lane, on whichever side of the route has more room
-          var r = p.sec.getBoundingClientRect();
-          var sy = r.top - mr.top + Math.min(r.height * 0.42, 420);
-          var left = p.sec.classList.contains("j-l");
-          var rp = lit.getPointAtLength(lenAtY(sy));
-          // beside the route, on whichever side of it the lane has more room
-          var laneMin = left ? wl + ww - laneHalf * 2 : wl, laneMax = laneMin + laneHalf * 2;
-          var sx = rp.x - laneMin > laneMax - rp.x ? rp.x - 150 * Math.max(0.7, kk) : rp.x + 150 * Math.max(0.7, kk);
-          // never up against the section's content, nor off the lane's outer side
-          var keepIn = 150 * Math.max(0.6, kk), keepOut = 60;
-          sx = left ? Math.max(laneMin + keepIn, Math.min(laneMax - keepOut, sx)) : Math.max(laneMin + keepOut, Math.min(laneMax - keepIn, sx));
-          var stone = el("div", { class: "waystone", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;--tilt:" + ((stops.length * 7) % 9 - 4) + "deg;scale:" + Math.max(0.6, kk).toFixed(2) },
-            '<svg class="icon"><use href="#' + (MARK[p.sec.id] || "i-sparkle") + '"/></svg>');
-          // behind it: a pool of light and the chapter's number, both waking with the stone
-          var no = (stops.length < 10 ? "0" : "") + stops.length;
+          if (sec.classList.contains("j-wide")) return;
+          var left = sec.classList.contains("j-l");
+          var sx = left ? wl + ww - laneHalf : wl + laneHalf;
+          var sy = top + Math.min(r.height * 0.42, 440);
+          var size = Math.max(0.6, kk).toFixed(2);
+          var kick = sec.querySelector(".sec-head .kicker");
           var glade = el("div", { class: "glade", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;--gx:" + (380 - sx).toFixed(0) + "px;--gy:" + (380 - sy).toFixed(0) + "px" });
-          var numeral = el("div", { class: "chapter", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;scale:" + Math.max(0.6, kk).toFixed(2) }, no);
+          var numeral = el("div", { class: "chapter", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;scale:" + size }, kick ? kick.getAttribute("data-no") : "");
+          var stone = el("div", { class: "waystone", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;--tilt:" + ((q * 7) % 9 - 4) + "deg;scale:" + size },
+            '<svg class="icon"><use href="#' + (MARK[sec.id] || "i-sparkle") + '"/></svg>');
           scenery.appendChild(glade);
-          if (window.innerWidth >= 1360) scenery.appendChild(numeral); // on a narrow lane the big number would crowd the trail
+          if (kick && window.innerWidth >= 1360) scenery.appendChild(numeral); // a narrow lane has no room for the big number
           scenery.appendChild(stone);
-          st.stone = stone;
-          st.extra = [glade, numeral];
-        });
-        // motes: a few lights adrift near the route, the same on every visit
-        if (!reduce) {
-          for (var q = 0; q < 46; q += 1) {
-            var mp = lit.getPointAtLength(tlen * (q + 0.5) / 46);
-            var mx = mp.x + (((q * 97) % 260) - 130), my = mp.y + (((q * 53) % 160) - 80);
-            scenery.appendChild(el("i", { class: "mote", style: "left:" + mx.toFixed(0) + "px;top:" + my.toFixed(0) + "px;--d:" + (5 + (q * 7) % 6) + "s;--w:" + (-(q * 1.3) % 7).toFixed(1) + "s;--s:" + (3 + (q * 5) % 4) + "px" }));
+          st.parts = [glade, numeral, stone];
+          // a few lights adrift round the stone, the same on every visit
+          if (!reduce) {
+            for (var m = 0; m < 5; m += 1) {
+              var mx = sx + (((q * 5 + m) * 97) % 300 - 150) * kk, my = sy + (((q * 3 + m) * 131) % 520 - 200);
+              scenery.appendChild(el("i", { class: "mote", style: "left:" + mx.toFixed(0) + "px;top:" + my.toFixed(0) + "px;--d:" + (5 + (m * 7 + q) % 6) + "s;--w:" + (-((m + q) * 1.3) % 7).toFixed(1) + "s;--s:" + (3 + (m * 5 + q) % 4) + "px" }));
+            }
           }
-        }
+        });
         placeOrbit();
-        aim();
-        tcur = tgoal;
-        paintTrail(true);
+        wakeScene(true);
       };
-      var aim = function () { if (journey && tlen) tgoal = lenAtY(window.scrollY + window.innerHeight * 0.56 - mainTop); };
       var happyTimer = 0;
-      var paintTrail = function (quietly) {
-        var want = Math.max(0, Math.min(prints.length, Math.floor((tcur - 40 - 34) / STEP) + 1)); // a little behind him
-        while (printsOn < want) { prints[printsOn].classList.add("on"); printsOn += 1; }
-        while (printsOn > want) { printsOn -= 1; prints[printsOn].classList.remove("on"); }
-        var pt = lit.getPointAtLength(tcur), ahead = lit.getPointAtLength(Math.min(tlen, tcur + 30));
-        var lean = Math.max(-9, Math.min(9, (ahead.x - pt.x) * 0.45));
-        walker.style.transform = "translate(" + pt.x.toFixed(1) + "px," + pt.y.toFixed(1) + "px)";
-        litMap(walkLit, pt.x, pt.y - 40);
-        walker.style.setProperty("--lean", lean.toFixed(1) + "deg");
+      // a section wakes once its top is a little above the middle of the window, and sleeps again if you go back up
+      var wakeScene = function (quietly) {
+        if (!journey) return;
+        var line = window.scrollY + window.innerHeight * 0.58 - mainTop;
         stops.forEach(function (st) {
-          var on = st.at <= tcur + 2;
+          var on = st.y <= line;
           if (on === st.on) return;
           st.on = on;
-          st.g.classList.toggle("on", on);
           st.sec.classList.toggle("reached", on);
-          if (st.stone) st.stone.classList.toggle("on", on);
-          if (st.extra) st.extra.forEach(function (x) { x.classList.toggle("on", on); });
-          if (on && !quietly) {
+          st.parts.forEach(function (x) { x.classList.toggle("on", on); });
+          if (on && quietly !== true) {
             var bg = byId("buddyGolem");
+            if (!bg) return;
             bg.classList.add("happy");
             clearTimeout(happyTimer);
             happyTimer = setTimeout(function () { bg.classList.remove("happy"); }, 900);
           }
         });
       };
-      var walkAt = 0;
-      var walk = function (now) {
-        requestAnimationFrame(walk);
-        var dt = Math.min(100, now - walkAt || 16.7);
-        walkAt = now;
-        if (!journey || !tlen) return;
-        var diff = tgoal - tcur;
-        if (Math.abs(diff) < 0.6) { if (walker.classList.contains("moving")) walker.classList.remove("moving"); return; }
-        tcur += reduce ? diff : diff * (1 - Math.pow(0.89, dt / 16.7)); // the same pace whatever the screen's frame rate
-        walker.classList.add("moving");
-        paintTrail(false);
-      };
-      var tTimer = 0;
-      new ResizeObserver(function () { clearTimeout(tTimer); tTimer = setTimeout(layTrail, 160); }).observe(mainEl);
-      window.addEventListener("scroll", aim, { passive: true });
-      layTrail();
-      requestAnimationFrame(walk);
+      var sceneWait = false, tTimer = 0;
+      window.addEventListener("scroll", function () {
+        if (sceneWait) return;
+        sceneWait = true;
+        requestAnimationFrame(function () { sceneWait = false; wakeScene(false); });
+      }, { passive: true });
+      new ResizeObserver(function () { clearTimeout(tTimer); tTimer = setTimeout(layScene, 160); }).observe(mainEl);
+      layScene();
     }
 
     // ---- the opening: a sleeping stone, and a ring of runes to carve into it ----
