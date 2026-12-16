@@ -727,12 +727,15 @@
       var layTrail = function () {
         journey = window.innerWidth >= 1100;
         doc.classList.toggle("journey", journey);
-        var side = 0;
+        var side = 0, afterWide = false, hadNarrow = false;
         secs.forEach(function (sec) {
           sec.classList.remove("j-l", "j-r", "j-wide");
           if (!journey) return;
-          if (WIDE[sec.id]) sec.classList.add("j-wide");
-          else { sec.classList.add(side ? "j-r" : "j-l"); side = 1 - side; }
+          if (WIDE[sec.id]) { sec.classList.add("j-wide"); afterWide = true; return; }
+          // after a full-width section the route is still on the edge it came down, so the next lane stays on that side
+          if (afterWide && hadNarrow) side = 1 - side;
+          sec.classList.add(side ? "j-r" : "j-l");
+          side = 1 - side; afterWide = false; hadNarrow = true;
         });
         if (!journey) {
           // without the trail the chapters still carry their numbers
@@ -770,19 +773,21 @@
           if (bot - top < 200 || ended) return;
           if (sec.id === "end") {
             var fr = sec.querySelector(".campfire").getBoundingClientRect();
-            pts.push({ x: fr.left - mr.left - 50, y: fr.bottom - mr.top - 6 });
+            pts.push({ x: fr.left - mr.left - 50, y: fr.bottom - mr.top - 6, amp: 0 });
             marks.push({ sec: sec, y: fr.bottom - mr.top - 8 });
             ended = true;
             return;
           }
-          if (!pts.length) pts.push({ x: W / 2, y: top - 90 });
+          if (!pts.length) pts.push({ x: W / 2, y: top - 90, amp: 0 });
           marks.push({ sec: sec, y: top + 70 });
           var ease = Math.min(360, (bot - top) * 0.24); // how far into the section the drift across still runs
           if (sec.classList.contains("j-wide")) {
-            var m = Math.max(46, wl / 2);
+            var room = wl + (W <= 1560 ? 84 : 0); // from the window's edge to the section's content
+            var m = Math.max(46, room / 2);
             var x = edge ? wl + ww + wl - m : m;
-            pts.push({ x: x, y: top + ease });
-            pts.push({ x: x, y: bot - ease });
+            var eamp = Math.max(0, Math.min(90, room / 2 - 60));
+            pts.push({ x: x, y: top + 60, amp: eamp });
+            pts.push({ x: x, y: bot - 60, amp: eamp });
           } else {
             var left = sec.classList.contains("j-l");
             var lane = left ? wl + ww - laneHalf * 0.9 : wl + laneHalf * 0.9;
@@ -791,7 +796,7 @@
             var n = Math.max(1, Math.round((y1 - y0) / 620));
             for (var j = 0; j <= n; j += 1) {
               var sway = (26 + ((k * 37 + j * 53) % 34)) * kk; // a slow, uneven wander, the same on every visit
-              pts.push({ x: lane + (j % 2 ? -1 : 1) * (left ? 1 : -1) * sway, y: y0 + (y1 - y0) * j / n });
+              pts.push({ x: lane + (j % 2 ? -1 : 1) * (left ? 1 : -1) * sway, y: y0 + (y1 - y0) * j / n, amp: 82 * kk });
             }
           }
         });
@@ -804,10 +809,20 @@
           else { var w1 = 2 * dy[b] + dy[b - 1], w2 = dy[b] + 2 * dy[b - 1]; tan.push((w1 + w2) / (w1 / sl[b - 1] + w2 / sl[b])); }
         }
         tan.push(sl[np - 2]);
-        var d = "M" + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
-        for (var i = 0; i < np - 1; i += 1) {
-          var h3 = dy[i] / 3;
-          d += " C" + (pts[i].x + tan[i] * h3).toFixed(1) + " " + (pts[i].y + h3).toFixed(1) + " " + (pts[i + 1].x - tan[i + 1] * h3).toFixed(1) + " " + (pts[i + 1].y - h3).toFixed(1) + " " + pts[i + 1].x.toFixed(1) + " " + pts[i + 1].y.toFixed(1);
+        // On top of that line, a meander: two slow waves of different lengths, so it never runs straight and
+        // never repeats. How wide it swings depends on the room there is (wide in a lane, narrow along an edge).
+        var d = "", seg = 0;
+        for (var yy = pts[0].y; ; yy += 14) {
+          var last = yy >= pts[np - 1].y;
+          if (last) yy = pts[np - 1].y;
+          while (seg < np - 2 && yy > pts[seg + 1].y) seg += 1;
+          var t = (yy - pts[seg].y) / dy[seg], t2 = t * t, t3 = t2 * t;
+          var bx = (2 * t3 - 3 * t2 + 1) * pts[seg].x + (t3 - 2 * t2 + t) * dy[seg] * tan[seg] + (-2 * t3 + 3 * t2) * pts[seg + 1].x + (t3 - t2) * dy[seg] * tan[seg + 1];
+          var st = t2 * (3 - 2 * t);
+          var amp = pts[seg].amp + (pts[seg + 1].amp - pts[seg].amp) * st;
+          var wave = 0.62 * Math.sin(yy / 560 * 6.2832 + 1.3) + 0.38 * Math.sin(yy / 910 * 6.2832 + 4.1);
+          d += (d ? " L" : "M") + (bx + amp * wave).toFixed(1) + " " + yy.toFixed(1);
+          if (last) break;
         }
         lit.setAttribute("d", d);
         tlen = lit.getTotalLength();
