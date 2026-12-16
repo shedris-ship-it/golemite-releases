@@ -845,3 +845,59 @@ html.asleep .buddy { display: none; }
 .ticks .icon, .card .ico { border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; }
 figure.real img, .real { border-radius: 30px 38px 28px 40px / 36px 28px 38px 30px; }
 #main { isolation: isolate; }
+
+/* ================= the trail ================= */
+.vein { display: none; }
+.trail { position: absolute; left: 0; top: 0; width: 100%; z-index: -1; pointer-events: none; overflow: visible; }
+.trail path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trail-shadow { stroke: rgba(0, 0, 0, .5); stroke-width: 46; }
+.trail-base { stroke: #17191e; stroke-width: 36; }
+.trail-cobble { stroke: #262930; stroke-width: 24; stroke-dasharray: 16 15; }
+.trail-lit { stroke: var(--rune); stroke-width: 4; opacity: .95; transition: stroke .5s; }
+.trail-glow { stroke: var(--rune); stroke-width: 18; opacity: .16; transition: stroke .5s; }
+.trail-stop .stop-dot { fill: #111318; stroke: #3a3e48; stroke-width: 2; transition: stroke .4s, fill .4s; }
+.trail-stop .stop-ring { fill: none; stroke: var(--rune); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.trail-stop text { font: 700 12px var(--sans); fill: #6f7480; letter-spacing: .04em; transition: fill .4s; }
+.trail-stop.on .stop-dot { stroke: var(--rune); fill: color-mix(in srgb, var(--rune) 24%, #111318); }
+.trail-stop.on text { fill: #fff; }
+.trail-stop.on .stop-ring { animation: stop-burst 1s var(--ease) both; }
+@keyframes stop-burst { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(3.4); } }
+
+/* sections stand to one side of the trail, then the other */
+html.journey #main > section:not(.hero) { padding: 130px 0; }
+html.journey section.j-l > .wrap > *, html.journey section.j-r > .wrap > * { max-width: 700px; }
+html.journey section.j-l > .wrap > * { margin-left: 0; margin-right: auto; }
+html.journey section.j-r > .wrap > * { margin-left: auto; margin-right: 0; }
+html.journey :is(.j-l, .j-r) :is(.grid3, .steps, .help, .talk-grid, .knows, .faq-grid) { grid-template-columns: 1fr; gap: 20px; }
+html.journey :is(.j-l, .j-r) .news-row { grid-template-columns: 1fr 1fr; }
+html.journey :is(.j-l, .j-r) :is(.grid3, .steps, .help) > * { width: 82%; translate: none; }
+html.journey :is(.j-l, .j-r) :is(.grid3, .steps, .help) > :nth-child(even) { margin-left: 18%; }
+html.journey :is(.j-l, .j-r) :is(.grid3, .steps, .help) > :nth-child(3n) { margin-left: 8%; }
+html.journey :is(.j-l, .j-r) .faq-side { position: static; }
+html.journey :is(.j-l, .j-r) .ticks.priv { grid-template-columns: 1fr; }
+html.journey :is(.j-l, .j-r) .finale { margin-top: 80px; }
+html.journey .news { border: 0; background: none; }
+/* a section wakes when the trail reaches it */
+html.journey #main > section .kicker { transition: color .5s, letter-spacing .6s var(--ease); }
+html.journey #main > section:not(.reached) .kicker { color: var(--muted); }
+html.journey #main > section:not(.reached) .kicker::before { background: var(--muted); box-shadow: none; }
+html.journey #main > section.reached .kicker { letter-spacing: .2em; }
+html.journey #main > section .sec-head h2 { transition: opacity .7s, transform .8s var(--ease); }
+html.journey #main > section.j-l:not(.reached) .sec-head h2 { opacity: .35; transform: translateX(-26px); }
+html.journey #main > section.j-r:not(.reached) .sec-head h2 { opacity: .35; transform: translateX(26px); }
+html.journey #main > section.j-wide:not(.reached) .sec-head h2 { opacity: .35; }
+
+/* the companion walks the trail */
+.buddy.walker { position: absolute; left: 0; top: 0; right: auto; bottom: auto; width: 0; height: 0; display: block; opacity: 1; visibility: visible; transition: none; z-index: 6; }
+.buddy.walker .buddy-btn { position: absolute; left: -48px; top: -86px; width: 96px; rotate: var(--lean, 0deg); transition: rotate .3s ease-out, box-shadow .3s; background: none; border: 0; box-shadow: none; backdrop-filter: none; border-radius: 50%; }
+.buddy.walker .buddy-btn::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 2px; height: 10px; z-index: -1; border-radius: 50%; background: rgba(0, 0, 0, .55); filter: blur(4px); }
+.buddy.walker .buddy-btn .mascot { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--rune) 60%, transparent)); }
+.buddy.walker.moving .buddy-btn .mascot { animation: hop .32s ease-out infinite alternate; }
+.buddy.walker .buddy-wheel { position: absolute; left: 60px; top: -150px; }
+
+/* wide sections leave the trail its edge on smaller screens */
+@media (min-width: 1280px) and (max-width: 1560px) { html.journey section.j-wide > .wrap { padding-inline: 84px; } }
+
+#main { overflow-x: clip; }
+html, body { overflow-x: clip; }
+html.asleep { overflow: hidden; }

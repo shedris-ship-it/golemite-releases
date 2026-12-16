@@ -682,61 +682,141 @@
       requestAnimationFrame(orbitLoop);
     }
 
-    // ---- a carved vein runs down the page and fills as you go ----
+    // ---- the trail: a stone path winds down the page, sections stand to either side of it, and your
+    // Golemite walks it as you scroll ----
     var mainEl = byId("main");
-    if (mainEl && !reduce && window.ResizeObserver) {
+    if (mainEl && window.ResizeObserver) {
       var NS = "http://www.w3.org/2000/svg";
-      var vsvg = document.createElementNS(NS, "svg");
-      vsvg.setAttribute("class", "vein");
-      vsvg.setAttribute("aria-hidden", "true");
-      var vback = document.createElementNS(NS, "path"), vfill = document.createElementNS(NS, "path"), vdots = document.createElementNS(NS, "g");
-      vback.setAttribute("class", "vein-back"); vfill.setAttribute("class", "vein-fill");
-      vsvg.appendChild(vback); vsvg.appendChild(vfill); vsvg.appendChild(vdots);
-      mainEl.insertBefore(vsvg, mainEl.firstChild);
-      var vlen = 0, vH = 1, vWait = false;
-      var drawVein = function () {
+      var mk = function (tag, cls) { var n = document.createElementNS(NS, tag); if (cls) n.setAttribute("class", cls); return n; };
+      var tsvg = mk("svg", "trail");
+      tsvg.setAttribute("aria-hidden", "true");
+      var layers = ["trail-shadow", "trail-base", "trail-cobble", "trail-glow", "trail-lit"].map(function (c) { var p = mk("path", c); tsvg.appendChild(p); return p; });
+      var glow = layers[3], lit = layers[4];
+      var tnodes = mk("g", "trail-nodes");
+      tsvg.appendChild(tnodes);
+      mainEl.insertBefore(tsvg, mainEl.firstChild);
+      var WIDE = { demo: 1, characters: 1, price: 1 };
+      var secs = all("#main > section").slice(1);
+      var tlen = 0, tcur = 0, tgoal = 0, stops = [], journey = false, mainTop = 0;
+      var walker = byId("buddy");
+      var lenAtY = function (y) {
+        var lo = 0, hi = tlen;
+        for (var i = 0; i < 18; i += 1) { var mid = (lo + hi) / 2; if (lit.getPointAtLength(mid).y < y) lo = mid; else hi = mid; }
+        return lo;
+      };
+      var layTrail = function () {
+        journey = window.innerWidth >= 1280;
+        doc.classList.toggle("journey", journey);
+        var side = 0;
+        secs.forEach(function (sec) {
+          sec.classList.remove("j-l", "j-r", "j-wide");
+          if (!journey) return;
+          if (WIDE[sec.id]) sec.classList.add("j-wide");
+          else { sec.classList.add(side ? "j-r" : "j-l"); side = 1 - side; }
+        });
+        if (!journey) {
+          tsvg.style.display = "none";
+          if (walker.parentNode !== document.body) document.body.appendChild(walker);
+          walker.classList.remove("walker", "moving");
+          walker.style.transform = "";
+          placeOrbit();
+          return;
+        }
+        if (walker.parentNode !== mainEl) mainEl.appendChild(walker);
+        walker.classList.add("walker");
+        tsvg.style.display = "";
         var W = mainEl.clientWidth, H = mainEl.offsetHeight;
-        vH = H;
-        if (W < 1100) { vsvg.style.display = "none"; return; }
-        vsvg.style.display = "";
-        vsvg.setAttribute("viewBox", "0 0 " + W + " " + H);
-        vsvg.style.height = H + "px";
-        var inset = Math.max(22, (W - 1180) / 2 - 46);
-        var xs = [inset, W - inset];
-        var secs = all("#main > section").slice(1);
-        var d = "", side = 0, mt = mainEl.getBoundingClientRect().top;
-        vdots.textContent = "";
+        var mr = mainEl.getBoundingClientRect();
+        mainTop = mr.top + window.scrollY;
+        var wr = secs[0].querySelector(".wrap").getBoundingClientRect();
+        var wl = wr.left - mr.left, ww = wr.width;
+        tsvg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        tsvg.style.height = H + "px";
+        var pts = [], edge = 1;
         secs.forEach(function (sec, k) {
           var r = sec.getBoundingClientRect();
-          var top = r.top - mt + 70, bot = r.bottom - mt - 70, x = xs[side];
-          if (bot <= top) return;
-          if (!d) d = "M" + W / 2 + " " + (top - 150) + " C" + W / 2 + " " + (top - 60) + " " + x + " " + (top - 90) + " " + x + " " + top;
-          d += " L" + x + " " + bot;
-          var dot = document.createElementNS(NS, "circle");
-          dot.setAttribute("cx", x); dot.setAttribute("cy", top + 34); dot.setAttribute("r", 4.5);
-          vdots.appendChild(dot);
-          var nx = secs[k + 1];
-          if (nx) {
-            var nt = nx.getBoundingClientRect().top - mt + 70, x2 = xs[1 - side], mid = (bot + nt) / 2;
-            d += " C" + x + " " + (mid + 10) + " " + x2 + " " + (mid - 10) + " " + x2 + " " + nt;
-            side = 1 - side;
+          var top = r.top - mr.top + 60, bot = r.bottom - mr.top - 60;
+          if (bot - top < 80) return;
+          if (!pts.length) pts.push({ x: W / 2, y: top - 150 });
+          if (sec.classList.contains("j-wide")) {
+            var m = Math.max(46, wl / 2);
+            var x = edge ? wl + ww + wl - m : m;
+            pts.push({ x: x, y: top, sec: sec });
+            pts.push({ x: x, y: bot });
+          } else {
+            var left = sec.classList.contains("j-l");
+            var lane = left ? wl + ww - 215 : wl + 215;
+            edge = left ? 1 : 0;
+            var n = Math.max(1, Math.round((bot - top) / 380));
+            for (var j = 0; j <= n; j += 1) {
+              pts.push({ x: lane + (j % 2 ? -1 : 1) * (left ? 1 : -1) * 105, y: top + (bot - top) * j / n, sec: j === 0 ? sec : null });
+            }
           }
         });
-        vback.setAttribute("d", d); vfill.setAttribute("d", d);
-        vlen = vfill.getTotalLength();
-        vfill.style.strokeDasharray = vlen;
-        fillVein();
+        var d = "M" + pts[0].x + " " + pts[0].y;
+        for (var i = 1; i < pts.length; i += 1) {
+          var ym = (pts[i - 1].y + pts[i].y) / 2;
+          d += " C" + pts[i - 1].x + " " + ym + " " + pts[i].x + " " + ym + " " + pts[i].x + " " + pts[i].y;
+        }
+        layers.forEach(function (p) { p.setAttribute("d", d); });
+        tlen = lit.getTotalLength();
+        lit.style.strokeDasharray = tlen;
+        glow.style.strokeDasharray = tlen;
+        tnodes.textContent = "";
+        stops = [];
+        pts.forEach(function (p) {
+          if (!p.sec) return;
+          var g = mk("g", "trail-stop");
+          g.setAttribute("transform", "translate(" + p.x + " " + p.y + ")");
+          var ring = mk("circle", "stop-ring"); ring.setAttribute("r", 22);
+          var dot = mk("circle", "stop-dot"); dot.setAttribute("r", 15);
+          var t = mk("text"); t.setAttribute("text-anchor", "middle"); t.setAttribute("dy", "5");
+          t.textContent = (stops.length + 1 < 10 ? "0" : "") + (stops.length + 1);
+          g.appendChild(ring); g.appendChild(dot); g.appendChild(t);
+          tnodes.appendChild(g);
+          stops.push({ g: g, sec: p.sec, at: lenAtY(p.y), on: false });
+        });
+        placeOrbit();
+        aim();
+        tcur = tgoal;
+        paintTrail(true);
       };
-      var fillVein = function () {
-        vWait = false;
-        if (!vlen) return;
-        var mt = mainEl.getBoundingClientRect().top;
-        var p = Math.max(0, Math.min(1, (window.innerHeight * 0.62 - mt) / vH));
-        vfill.style.strokeDashoffset = (vlen * (1 - p)).toFixed(1);
+      var aim = function () { if (journey && tlen) tgoal = lenAtY(window.scrollY + window.innerHeight * 0.56 - mainTop); };
+      var happyTimer = 0;
+      var paintTrail = function (quietly) {
+        lit.style.strokeDashoffset = glow.style.strokeDashoffset = (tlen - tcur).toFixed(1);
+        var pt = lit.getPointAtLength(tcur), ahead = lit.getPointAtLength(Math.min(tlen, tcur + 30));
+        var lean = Math.max(-9, Math.min(9, (ahead.x - pt.x) * 0.45));
+        walker.style.transform = "translate(" + pt.x.toFixed(1) + "px," + pt.y.toFixed(1) + "px)";
+        walker.style.setProperty("--lean", lean.toFixed(1) + "deg");
+        stops.forEach(function (st) {
+          var on = st.at <= tcur + 2;
+          if (on === st.on) return;
+          st.on = on;
+          st.g.classList.toggle("on", on);
+          st.sec.classList.toggle("reached", on);
+          if (on && !quietly) {
+            var bg = byId("buddyGolem");
+            bg.classList.add("happy");
+            clearTimeout(happyTimer);
+            happyTimer = setTimeout(function () { bg.classList.remove("happy"); }, 900);
+          }
+        });
       };
-      var vTimer = 0;
-      new ResizeObserver(function () { clearTimeout(vTimer); vTimer = setTimeout(drawVein, 150); }).observe(mainEl);
-      window.addEventListener("scroll", function () { if (!vWait) { vWait = true; requestAnimationFrame(fillVein); } }, { passive: true });
+      var walk = function () {
+        requestAnimationFrame(walk);
+        if (!journey || !tlen) return;
+        var diff = tgoal - tcur;
+        if (Math.abs(diff) < 0.6) { if (walker.classList.contains("moving")) walker.classList.remove("moving"); return; }
+        tcur += reduce ? diff : diff * 0.11;
+        walker.classList.add("moving");
+        paintTrail(false);
+      };
+      var tTimer = 0;
+      new ResizeObserver(function () { clearTimeout(tTimer); tTimer = setTimeout(layTrail, 160); }).observe(mainEl);
+      window.addEventListener("scroll", aim, { passive: true });
+      layTrail();
+      requestAnimationFrame(walk);
     }
 
     // ---- the opening: a sleeping stone, and a ring of runes to carve into it ----
