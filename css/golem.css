@@ -17,7 +17,7 @@
 .golem[data-t=meemaw] { --s-hi: #e2d3d3; --s-hi2: #c2b0b3; --s-mid: #a59396; --s-lo: #655659; --carve: #524548; }
 .golem[data-t=don] { --s-hi: #e3e1dc; --s-hi2: #c2c0bb; --s-mid: #a3a19c; --s-lo: #5f5d5a; --carve: #48464a; }
 .golem[data-t=narrator] { --s-hi: #ddd0bb; --s-hi2: #bcae98; --s-mid: #9f927d; --s-lo: #5f5546; --carve: #4a4135; }
-.golem[data-t=crashout] { --s-hi: #b9bcc6; --s-hi2: #9a9da8; --s-mid: #7c7f8a; --s-lo: #44464f; --carve: #33353d; }
+.golem[data-t=crashout] { --s-hi: #94604f; --s-hi2: #734437; --s-mid: #542b24; --s-lo: #2b1411; --carve: #170908; }
 .golem[data-t=stoner] { --s-hi: #dccfae; --s-hi2: #bcae8c; --s-mid: #9f9272; --s-lo: #5f5540; --carve: #4a4130; }
 
 /* Stone looks (Golemite Plus): the same golem in another stone. After the temperaments, so the look wins. */
@@ -404,14 +404,23 @@
 .golem[data-t=don] .tufts, .golem[data-t=narrator] .tufts, .golem[data-t=crashout] .tufts, .golem[data-t=stoner] .tufts { display: none; }
 .golem[data-t=don] .hat-shade { display: inline; }
 .golem[data-t=don] .eye { y: 32px; height: 2.8px; }
-.golem[data-t=crashout] .eye { y: 31.8px; height: 3px; }
+.golem[data-t=crashout] .eyes rect.eye { display: none; }
+.golem[data-t=crashout] .eye { fill: color-mix(in srgb, var(--rune) 74%, #fff); stroke: color-mix(in srgb, var(--rune) 35%, #fff); stroke-width: .6; stroke-linejoin: round; }
+.mascot.sleep .golem[data-t=crashout] .eye { fill: var(--carve); stroke: none; }
+.golem .rage-crease { fill: none; stroke: var(--carve); stroke-width: .9; stroke-linecap: round; opacity: .75; }
+.golem .mouth .snarl { stroke: var(--carve); stroke-width: 1.1; }
+.golem[data-t=crashout] .eye-glints { display: none; }
+.golem[data-t=crashout] .eye-sockets { display: none; }
+.golem[data-t=crashout] .head > .crack { display: none; }
+.golem .brows .scowl { fill: var(--carve); stroke: var(--carve); stroke-width: .7; stroke-linejoin: round; }
+
 .golem[data-t=stoner] .eye { y: 31.4px; height: 3.6px; }
 .golem[data-t=don] .arm.left { transform: translate(5px, 13px); }
 .golem[data-t=don] .arm.right { transform: translate(-4px, 6px); }
 .golem[data-t=narrator] .arm.left { transform: translate(3px, 4px); }
 .golem[data-t=narrator] .arm.right { transform: translate(-2px, -3px); }
-.golem[data-t=crashout] .arm.left { transform: translate(6px, 14px); }
-.golem[data-t=crashout] .arm.right { transform: translate(-3px, -14px); }
+.golem[data-t=crashout] .arm.left { transform: translate(3px, -8px); }
+.golem[data-t=crashout] .arm.right { transform: translate(-4px, -22px); }
 .golem[data-t=stoner] .arm.left { transform: translate(3px, 8px); }
 .golem[data-t=stoner] .arm.right { transform: translate(-3px, 9px); }
 .golem[data-t=stoner] .head { animation: head-tilt 7.5s steps(30) infinite; }
@@ -453,19 +462,27 @@
 .golem .monocle .glass { fill: color-mix(in srgb, var(--rune) 14%, transparent); }
 .golem .monocle .glint { stroke: #fff; stroke-width: .8; opacity: .75; fill: none; stroke-linecap: round; }
 .golem .monocle .monocle-chain { fill: none; stroke: #e9cf7a; stroke-width: .7; stroke-linecap: round; stroke-dasharray: .1 1.5; }
-.golem .puffer > path:nth-child(-n+2) { fill: #1d2027; }
-.golem .puffer .puff { fill: none; stroke: #3a3e4b; stroke-width: 1; stroke-linecap: round; }
-.golem .puffer .zip { fill: none; stroke: #6b7080; stroke-width: .7; stroke-dasharray: .8 .6; }
-.golem .chain .chain-links { fill: none; stroke: #f1cf6b; stroke-width: 1.9; stroke-dasharray: 1.7 .8; stroke-linecap: round; }
-.golem .chain .chain-lo { fill: none; stroke: #000; stroke-width: 1.6; opacity: .3; }
-.golem .kicks > path:nth-child(-n+2) { fill: #f4f4f6; stroke: #8a8d96; stroke-width: .7; stroke-linejoin: round; }
-.golem .kicks .kick-stripe { fill: none; stroke: var(--rune); stroke-width: 1.2; stroke-linecap: round; }
-.golem .kicks .kick-sole { fill: none; stroke: #c9ccd4; stroke-width: 1; stroke-linecap: round; }
-.golem .mask .knit { fill: #17191e; stroke: #0b0c0f; stroke-width: .8; stroke-linejoin: round; }
-.golem .mask .rib { fill: none; stroke: #2b2e37; stroke-width: .7; stroke-linecap: round; }
-.golem .mask .hole-rim { fill: none; stroke: #343844; stroke-width: 1; }
-.golem[data-t=crashout] .mouth { stroke: #3d414d; }
-.golem[data-t=crashout] .rim.under { display: none; }
+.golem .lava path { fill: none; stroke: var(--hot); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: .85; animation: glow 1.25s steps(5) infinite alternate; }
+.golem .flush { fill: var(--rune); opacity: .5; }
+.golem .mouth .grit { fill: #f4efe6; stroke: var(--carve); stroke-width: 1; stroke-linejoin: round; }
+.golem .mouth .grit-line { fill: none; stroke: var(--carve); stroke-width: .7; }
+.golem .vein { fill: none; stroke: var(--rune); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; animation: glow 1.25s steps(5) infinite alternate; }
+.golem .anger-mark path { fill: none; stroke: var(--rune); stroke-width: 1.7; stroke-linecap: round; }
+.golem .anger-mark { transform-box: fill-box; transform-origin: center; animation: throb 1.25s steps(5) infinite alternate; }
+.golem[data-t=crashout] .head { animation: seethe .5s steps(4) infinite; }
+.golem[data-t=crashout] .glow-crack { opacity: .9; }
+.golem .lava.under path { stroke: var(--rune); stroke-width: 3.2; opacity: .28; animation: none; }
+.golem[data-t=crashout] .crack { stroke: var(--hot); opacity: .9; }
+.golem .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker .5s steps(4) infinite alternate; }
+.golem .flame.sh.r, .golem .flame.fi.l { animation-delay: -.25s; }
+.golem .flame.crown { animation-duration: .625s; }
+.golem .flame .f-out { fill: var(--rune); opacity: .92; }
+.golem .flame .f-in { fill: #ffd27a; }
+.golem .ember { fill: #ffb45a; animation: ember 2.5s steps(10) infinite; }
+.golem .ember.e1 { animation-delay: -.625s; } .golem .ember.e2 { animation-delay: -1.25s; } .golem .ember.e3 { animation-delay: -1.875s; }
+.mascot.sleep .golem .flame, .mascot.sleep .golem .embers { display: none; }
+.mascot.sleep .golem .lava path { animation: none; opacity: .25; }
+.mascot.sleep .golem .anger-mark { display: none; }
 .golem .baja > path:nth-child(-n+2) { fill: #3f7a68; }
 .golem .baja .stripe { fill: none; stroke-width: .9; }
 .golem .baja .stripe.wide { stroke-width: 1.8; }
@@ -487,4 +504,8 @@
 .golem .beanie-top { fill: #7fae2e; stroke: #4c6c16; stroke-width: .6; stroke-linejoin: round; }
 .golem .beanie-cuff { fill: #5f8a1e; stroke: #4c6c16; stroke-width: .6; stroke-linejoin: round; }
 .golem .beanie .rib { fill: none; stroke: #5f8a1e; stroke-width: .7; stroke-linecap: round; }
+@keyframes flicker { from { transform: scale(1, .88) skewX(-3deg); } to { transform: scale(1.04, 1.1) skewX(3deg); } }
+@keyframes ember { 0% { transform: translateY(3px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-7px); opacity: 0; } }
+@keyframes throb { from { transform: scale(.85); } to { transform: scale(1.15); } }
+@keyframes seethe { 0%, 100% { transform: translateX(-.5px); } 50% { transform: translateX(.5px); } }
 @keyframes smoke { 0%, 100% { transform: translateY(0); opacity: .12; } 50% { transform: translateY(-2px); opacity: .38; } }

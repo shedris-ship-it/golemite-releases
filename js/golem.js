@@ -1,5 +1,5 @@
-(()=>{var r={steady:"M8 2 L12 6.5 L4 14 M8 2 L4 6.5 L12 14",gruff:"M5.5 2 V14 M5.5 4.8 L10.8 8 L5.5 11.2",cheeky:"M10.8 3.2 L5.4 8 L10.8 12.8",hype:"M10.6 2.4 L5.4 6 L10.6 10 L5.4 13.6",sage:"M5.5 2 V14 M5.5 2.4 L10.8 6 M5.5 6.6 L10.8 10.2",righteous:"M8 2 V14 M3.4 6.6 L8 2 L12.6 6.6",bard:"M5.5 2 V14 M5.5 2 L10.6 5 L5.5 8 L10.6 11 L5.5 14",wicked:"M4 3 V13 L12 3 V13 Z",eldritch:"M8 2 V14 M8 2 L11.5 5.5 M8 14 L4.5 10.5",stack:"M4 5.2 L8 2.2 L12 5.2 M4 9.6 L8 6.6 L12 9.6 M4 14 L8 11 L12 14",salty:"M4.5 2 V14 M11.5 2 V14 M4.5 6 L11.5 10",meemaw:"M4 14 V2 L12 9 M12 14 V2 L4 9",don:"M5.5 2 V14 M5.5 7.2 L11 3.2 M5.5 11.4 L11 7.4",narrator:"M5.5 14 V2 L10.6 5 L5.5 8 L11 14",crashout:"M4.6 14 V2 L11.4 6.4 V14",stoner:"M6 14 V2 L11 6.6"},f=Object.keys(r);function x(t){return`<svg class="rune-glyph" viewBox="0 0 16 16" aria-hidden="true"><path d="${r[t]}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}var b=0;function m(t,e){var Q,y;let l=`g${b++}`,$=(Q=document.documentElement.dataset.temperament)!=null?Q:"steady",n=(y=e!=null?e:document.documentElement.dataset.stone)!=null?y:"",u=`${n?` data-stone="${n}"`:""}${e!==void 0?" data-fixed-stone":""}`,h=`url(#${l}-stone)`,d=`url(#${l}-stone2)`,a=`url(#${l}-brass)`,o=`url(#${l}-vol)`,s=(c,i)=>`<g class="only ${c}">${i}</g>`,M=(...c)=>c.map(([i,q,p])=>{let g=Math.max(1.3,p*.42);return`${p>=3.4?`<circle class="eye-glow" cx="${i}" cy="${q}" r="${(p*.95).toFixed(1)}" fill="url(#${l}-glow)"/>`:""}<rect class="eye more" x="${(i-p/2).toFixed(1)}" y="${(q-g/2).toFixed(1)}" width="${p}" height="${g.toFixed(1)}" rx="${(g/2).toFixed(1)}"/>`}).join("");return`
-<svg class="golem" ${t?`data-t="${t}" data-fixed`:`data-t="${$}"`}${u} viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Golemite">
+(()=>{var e={steady:"M8 2 L12 6.5 L4 14 M8 2 L4 6.5 L12 14",gruff:"M5.5 2 V14 M5.5 4.8 L10.8 8 L5.5 11.2",cheeky:"M10.8 3.2 L5.4 8 L10.8 12.8",hype:"M10.6 2.4 L5.4 6 L10.6 10 L5.4 13.6",sage:"M5.5 2 V14 M5.5 2.4 L10.8 6 M5.5 6.6 L10.8 10.2",righteous:"M8 2 V14 M3.4 6.6 L8 2 L12.6 6.6",bard:"M5.5 2 V14 M5.5 2 L10.6 5 L5.5 8 L10.6 11 L5.5 14",wicked:"M4 3 V13 L12 3 V13 Z",eldritch:"M8 2 V14 M8 2 L11.5 5.5 M8 14 L4.5 10.5",stack:"M4 5.2 L8 2.2 L12 5.2 M4 9.6 L8 6.6 L12 9.6 M4 14 L8 11 L12 14",salty:"M4.5 2 V14 M11.5 2 V14 M4.5 6 L11.5 10",meemaw:"M4 14 V2 L12 9 M12 14 V2 L4 9",don:"M5.5 2 V14 M5.5 7.2 L11 3.2 M5.5 11.4 L11 7.4",narrator:"M5.5 14 V2 L10.6 5 L5.5 8 L11 14",crashout:"M4.6 14 V2 L11.4 6.4 V14",stoner:"M6 14 V2 L11 6.6"},y=Object.keys(e);function q(t){return`<svg class="rune-glyph" viewBox="0 0 16 16" aria-hidden="true"><path d="${e[t]}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}var u=0;function f(t,o){let l=`g${u++}`,m=document.documentElement.dataset.temperament??"steady",n=o??document.documentElement.dataset.stone??"",L=`${n?` data-stone="${n}"`:""}${o!==void 0?" data-fixed-stone":""}`,r=`url(#${l}-stone)`,h=`url(#${l}-stone2)`,a=`url(#${l}-brass)`,p=`url(#${l}-vol)`,s=(c,i)=>`<g class="only ${c}">${i}</g>`,M=(...c)=>c.map(([i,Q,d])=>{let g=Math.max(1.3,d*.42);return`${d>=3.4?`<circle class="eye-glow" cx="${i}" cy="${Q}" r="${(d*.95).toFixed(1)}" fill="url(#${l}-glow)"/>`:""}<rect class="eye more" x="${(i-d/2).toFixed(1)}" y="${(Q-g/2).toFixed(1)}" width="${d}" height="${g.toFixed(1)}" rx="${(g/2).toFixed(1)}"/>`}).join("");return`
+<svg class="golem" ${t?`data-t="${t}" data-fixed`:`data-t="${m}"`}${L} viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Golemite">
   <defs>
     <linearGradient id="${l}-stone" x1="0" y1="0" x2="1" y2="1">
       <stop class="s-hi" offset="0" stop-color="#cbc2b1"/>
@@ -44,15 +44,15 @@
   <!-- Stack: the one on the bottom has feet, and somebody's ear is out -->
   ${s("stack",'<g class="goblin-feet"><path d="M38.5 107.4 q-.6 -5.4 8.6 -5.6 q7.4 0 7.6 5.2 q-8 2.8 -16.2 .4 z"/><path d="M81.5 107.4 q.6 -5.4 -8.6 -5.6 q-7.4 0 -7.6 5.2 q8 2.8 16.2 .4 z"/><path class="toes" d="M41.6 107.6 v-2 M44.8 108 v-2.2 M75.2 108 v-2.2 M78.4 107.6 v-2"/></g>')}
 
-  ${s("crashout",'<g class="kicks"><path d="M39 108 q-.5 -4.6 6 -5.2 q6.5 -.2 9.5 3.2 q.6 1.6 -.5 2.2 q-7.5 1.2 -15 -.2 z"/><path d="M81 108 q.5 -4.6 -6 -5.2 q-6.5 -.2 -9.5 3.2 q-.6 1.6 .5 2.2 q7.5 1.2 15 -.2 z"/><path class="kick-stripe" d="M42.5 105.4 l5.5 -.8 M77.5 105.4 l-5.5 -.8"/><path class="kick-sole" d="M39.2 108.2 q7.5 1.6 14.8 .2 M80.8 108.2 q-7.5 1.6 -14.8 .2"/></g>')}
+  
   ${s("stoner",'<g class="flops"><path d="M38.5 108.4 q8 -2.8 17 -.4 q-8.5 2.6 -17 .4 z"/><path d="M81.5 108.4 q-8 -2.8 -17 -.4 q8.5 2.6 17 .4 z"/><path class="flop-strap" d="M43 107.2 q3.5 -3.6 4.5 .2 q1 -3.8 5 -.4 M77 107.2 q-3.5 -3.6 -4.5 .2 q-1 -3.8 -5 -.4"/></g>')}
   <!-- Meemaw: fuzzy slippers -->
   ${s("meemaw",'<g class="slippers" transform="translate(0 2.2)"><path d="M40.5 107 q0 -5 8 -5 q6.5 .2 6.5 5 q-7 2.6 -14.5 0 z"/><path d="M79.5 107 q0 -5 -8 -5 q-6.5 .2 -6.5 5 q7 2.6 14.5 0 z"/><circle class="pom" cx="48" cy="102.8" r="2.3"/><circle class="pom" cx="72" cy="102.8" r="2.3"/></g>')}
 
   <g class="pebbles">
-    <g class="pebble p1"><path class="st" d="M15 44 l5.5 -3.5 l4.5 3 l-2 5.5 l-6.5 .5 z" fill="${d}"/><path class="facet-hi" d="M15 44 l5.5 -3.5 l4.5 3 l-5 1.6 z"/><path class="facet-lo" d="M20 45.1 l5 -1.6 l-2 5.5 l-6.5 .5 z"/></g>
-    <g class="pebble p2"><path class="st" d="M98 35 l4.5 -2.2 l3.2 3.2 l-2.2 4.2 l-4.5 0 z" fill="${d}"/><path class="facet-hi" d="M98 35 l4.5 -2.2 l3.2 3.2 l-4 .8 z"/></g>
-    <g class="pebble p3"><path class="st" d="M107.4 78 l3.2 -2 l3 2.2 l-1.2 3.2 l-4 0 z" fill="${d}"/><path class="facet-hi" d="M107.4 78 l3.2 -2 l3 2.2 l-3.2 .7 z"/></g>
+    <g class="pebble p1"><path class="st" d="M15 44 l5.5 -3.5 l4.5 3 l-2 5.5 l-6.5 .5 z" fill="${h}"/><path class="facet-hi" d="M15 44 l5.5 -3.5 l4.5 3 l-5 1.6 z"/><path class="facet-lo" d="M20 45.1 l5 -1.6 l-2 5.5 l-6.5 .5 z"/></g>
+    <g class="pebble p2"><path class="st" d="M98 35 l4.5 -2.2 l3.2 3.2 l-2.2 4.2 l-4.5 0 z" fill="${h}"/><path class="facet-hi" d="M98 35 l4.5 -2.2 l3.2 3.2 l-4 .8 z"/></g>
+    <g class="pebble p3"><path class="st" d="M107.4 78 l3.2 -2 l3 2.2 l-1.2 3.2 l-4 0 z" fill="${h}"/><path class="facet-hi" d="M107.4 78 l3.2 -2 l3 2.2 l-3.2 .7 z"/></g>
   </g>
   <!-- Sage: shards of crystal float where the pebbles were -->
   ${s("sage",`<g class="crystals"><g class="pebble p1"><circle cx="19" cy="44" r="9" fill="url(#${l}-glow)" opacity=".4"/><path class="crystal" d="M19 37 l3.6 7 l-3.6 7 l-3.6 -7 z"/><path class="facet-lo" d="M19 37 l3.6 7 l-3.6 7 z"/></g><g class="pebble p2"><circle cx="102" cy="34.5" r="7" fill="url(#${l}-glow)" opacity=".4"/><path class="crystal" d="M102 29 l2.8 5.5 l-2.8 5.5 l-2.8 -5.5 z"/><path class="facet-lo" d="M102 29 l2.8 5.5 l-2.8 5.5 z"/></g><g class="pebble p3"><path class="crystal" d="M107 71 l2.2 4.4 l-2.2 4.4 l-2.2 -4.4 z"/><path class="facet-lo" d="M107 71 l2.2 4.4 l-2.2 4.4 z"/></g></g>`)}
@@ -65,9 +65,10 @@
   <g class="motes"><circle class="mote m1" cx="33" cy="52" r=".8"/><circle class="mote m2" cx="89" cy="50" r=".65"/><circle class="mote m3" cx="29" cy="94" r=".6"/><circle class="mote m4" cx="92" cy="96" r=".8"/><circle class="mote m2" cx="60" cy="46.5" r=".55"/></g>
 
   <g class="body">
+    ${s("crashout",'<g class="flame sh l"><path class="f-out" d="M35.5 66 q-5.5 -6 -1.5 -13 q.6 4.4 3.2 4.8 q-1.4 -7 4.6 -10.6 q-.8 5.6 3 7.6 q.6 -2.6 0 -4.4 q4.6 4 3 9.6 z"/><path class="f-in" d="M38 62.5 q-2.4 -3.4 -.4 -6.6 q.8 2.4 2.4 2.6 q-.2 -3 2 -4.8 q0 3.4 2 5 z"/></g><g class="flame sh r"><path class="f-out" d="M84.5 66 q5.5 -6 1.5 -13 q-.6 4.4 -3.2 4.8 q1.4 -7 -4.6 -10.6 q.8 5.6 -3 7.6 q-.6 -2.6 0 -4.4 q-4.6 4 -3 9.6 z"/><path class="f-in" d="M82 62.5 q2.4 -3.4 .4 -6.6 q-.8 2.4 -2.4 2.6 q.2 -3 -2 -4.8 q0 3.4 -2 5 z"/></g>')}
     <!-- torso -->
-    <path class="st" d="M36 102 q-6 -26 4 -42 q10 -10 20 -10 q10 0 20 10 q10 16 4 42 q-24 6 -48 0 z" fill="${h}"/>
-    <path d="M36 102 q-6 -26 4 -42 q10 -10 20 -10 q10 0 20 10 q10 16 4 42 q-24 6 -48 0 z" fill="${o}"/>
+    <path class="st" d="M36 102 q-6 -26 4 -42 q10 -10 20 -10 q10 0 20 10 q10 16 4 42 q-24 6 -48 0 z" fill="${r}"/>
+    <path d="M36 102 q-6 -26 4 -42 q10 -10 20 -10 q10 0 20 10 q10 16 4 42 q-24 6 -48 0 z" fill="${p}"/>
     <path d="M45 63 l9.5 -5.5 l4.5 6.5 l-6 9.5 l-8.5 -3 z" fill="#fff" opacity=".055"/>
     <path d="M65 89 l10 -6.5 l7.5 3.5 l-1.5 12 l-11.5 3 z" fill="#000" opacity=".05"/>
     <path class="edge-hi" d="M42 58 q8.8 -7.6 18 -7.6 q9.2 0 18 7.6"/>
@@ -96,7 +97,7 @@
     ${s("sage",'<g class="rope"><path class="rope-lo" d="M35.3 92.6 Q60 99.6 84.7 92.6"/><path class="rope-line" d="M35.3 91.6 Q60 98.6 84.7 91.6"/><path class="rope-tail" d="M47.6 96 l-1.4 5.2 M49 96.2 l.8 5"/><circle class="rope-knot" cx="48.2" cy="95.4" r="1.7"/><g transform="rotate(-10 73 95.6)"><rect class="scroll" x="68.4" y="93.4" width="9.6" height="4.4" rx="2.2"/><path class="scroll-end" d="M70 93.8 v3.6 M76.4 93.8 v3.6"/><path class="scroll-tie" d="M73.2 93.4 v4.4"/></g></g>')}
     ${s("don",'<g class="suit"><path d="M40.5 59.5 Q46 54 52.5 51.5 L51 72 Q50 88 51.5 103.6 Q43 103.4 36.3 102 Q31.5 79 40.5 59.5 Z"/><path d="M79.5 59.5 Q74 54 67.5 51.5 L69 72 Q70 88 68.5 103.6 Q77 103.4 83.7 102 Q88.5 79 79.5 59.5 Z"/><path class="pin" d="M38.6 64 Q36.6 82 38.8 101.6 M 81.4 64 Q 83.4 82 81.2 101.6 M42.5 58.6 Q40.2 82 42.6 102.8 M 77.5 58.6 Q 79.8 82 77.4 102.8 M46.5 55.6 Q44.6 82 46.6 103.3 M 73.5 55.6 Q 75.4 82 73.4 103.3"/><path class="shade" d="M79.5 59.5 Q88.5 79 83.7 102 Q80.5 102.8 77 103.2 Q81.5 80 75.5 56 Z"/><path class="lapel" d="M52.5 51.5 L51.2 71 L44.6 60.8 Z M67.5 51.5 L68.8 71 L75.4 60.8 Z"/><path class="shirt" d="M52.5 51.5 L57.4 55.6 L53.6 58.6 Z M67.5 51.5 L62.6 55.6 L66.4 58.6 Z"/><path class="tie" d="M58.5 53 h3 l-.5 2.2 l1.5 6 l-2.5 3.2 l-2.5 -3.2 l1.5 -6 z"/><g class="carnation"><circle cx="46.8" cy="63" r="2"/><circle cx="46.3" cy="62.6" r=".9"/></g><path class="hanky" d="M70.6 63 l4.4 -1 l.4 2.4 l-4.4 .8 z"/></g>')}
     ${s("narrator",`<g class="waistcoat"><path d="M40.5 59.5 Q46 54 52.5 51.5 L51 72 Q50 88 51.5 103.6 Q43 103.4 36.3 102 Q31.5 79 40.5 59.5 Z"/><path d="M79.5 59.5 Q74 54 67.5 51.5 L69 72 Q70 88 68.5 103.6 Q77 103.4 83.7 102 Q88.5 79 79.5 59.5 Z"/><path class="tweed" d="M36.5 74 L50 86 M34.6 86 L50.4 99 M49.8 76 L35.2 90 M50.4 89 L37.6 101.6 M83.5 74 L70 86 M85.4 86 L69.6 99 M70.2 76 L84.8 90 M69.6 89 L82.4 101.6"/><path class="shade" d="M79.5 59.5 Q88.5 79 83.7 102 Q80.5 102.8 77 103.2 Q81.5 80 75.5 56 Z"/><circle class="button" cx="49.6" cy="78" r="1" fill="${a}"/><circle class="button" cx="49.5" cy="87" r="1" fill="${a}"/><circle class="button" cx="49.9" cy="96" r="1" fill="${a}"/><path class="watch-chain" d="M49.5 87 Q44.5 92.5 40.4 88.6"/></g><g class="bowtie"><path d="M60 55.6 l-5.4 -2.8 v5.6 z M60 55.6 l5.4 -2.8 v5.6 z"/><circle cx="60" cy="55.6" r="1.3"/></g>`)}
-    ${s("crashout",'<g class="puffer"><path d="M40.5 59.5 Q46 54 52.5 51.5 L51 72 Q50 88 51.5 103.6 Q43 103.4 36.3 102 Q31.5 79 40.5 59.5 Z"/><path d="M79.5 59.5 Q74 54 67.5 51.5 L69 72 Q70 88 68.5 103.6 Q77 103.4 83.7 102 Q88.5 79 79.5 59.5 Z"/><path class="puff" d="M36.5 70 Q44 72.5 50.8 72.6 M 83.5 70 Q 76 72.5 69.2 72.6 M34.8 80 Q43 83 50.3 83 M 85.2 80 Q 77 83 69.7 83 M35 90 Q43 93 50.6 93.2 M 85 90 Q 77 93 69.4 93.2"/><path class="shade" d="M79.5 59.5 Q88.5 79 83.7 102 Q80.5 102.8 77 103.2 Q81.5 80 75.5 56 Z"/><path class="gloss" d="M39.5 66 q.5 -4 3.5 -7"/><path class="zip" d="M52.5 51.5 L51 72 Q50 88 51.5 103.6 M67.5 51.5 L69 72 Q70 88 68.5 103.6"/></g><g class="chain"><path class="chain-lo" d="M45.5 57.3 Q60 73 74.5 57.3"/><path class="chain-links" d="M45.5 56.5 Q60 72 74.5 56.5"/></g>')}
+    ${s("crashout",'<g class="lava under"><path d="M51.5 69.5 l-5 -3.5 l-1 -5 M68.5 69.5 l5.5 -4 l.5 -4.5 M50.8 81 l-6.5 3 l-2 6 M69 82.5 l6 3.5 l1 6.5 M56 85.2 l-2 6 l2.5 5 M64 85.4 l3 5 l-1.5 6 M37.6 72 l4.4 2.4 l1 5.2 l-3 3.4 M82.4 74 l-4.2 2 l-1.4 5.6 l2.6 3 M45 57 l4.4 3 l-.6 4.2 M75 57 l-4.4 3.2 l.8 3.8 M59 52 l1.6 4 l-1.2 3 M60 96.4 l-1.4 5 M39 96 l4.4 -2.2 l3 2 M81 96.4 l-4.6 -2.4 M44.5 66 l-4 -1 M75.5 66.5 l4.5 -1.4 M47 90 l3.5 2.4 M73.5 92.5 l-3.5 1.5"/></g><g class="lava"><path d="M51.5 69.5 l-5 -3.5 l-1 -5 M68.5 69.5 l5.5 -4 l.5 -4.5 M50.8 81 l-6.5 3 l-2 6 M69 82.5 l6 3.5 l1 6.5 M56 85.2 l-2 6 l2.5 5 M64 85.4 l3 5 l-1.5 6 M37.6 72 l4.4 2.4 l1 5.2 l-3 3.4 M82.4 74 l-4.2 2 l-1.4 5.6 l2.6 3 M45 57 l4.4 3 l-.6 4.2 M75 57 l-4.4 3.2 l.8 3.8 M59 52 l1.6 4 l-1.2 3 M60 96.4 l-1.4 5 M39 96 l4.4 -2.2 l3 2 M81 96.4 l-4.6 -2.4 M44.5 66 l-4 -1 M75.5 66.5 l4.5 -1.4 M47 90 l3.5 2.4 M73.5 92.5 l-3.5 1.5"/></g>')}
     ${s("stoner",'<g class="baja"><path d="M40.5 59.5 Q46 54 52.5 51.5 L51 72 Q50 88 51.5 103.6 Q43 103.4 36.3 102 Q31.5 79 40.5 59.5 Z"/><path d="M79.5 59.5 Q74 54 67.5 51.5 L69 72 Q70 88 68.5 103.6 Q77 103.4 83.7 102 Q88.5 79 79.5 59.5 Z"/><path class="stripe a wide" d="M37.6 66.5 Q44.5 68.5 51.3 68.4 M 82.4 66.5 Q 75.5 68.5 68.7 68.4"/><path class="stripe b" d="M36.4 70.5 Q44 72.8 51.1 72.6 M 83.6 70.5 Q 76 72.8 68.9 72.6"/><path class="stripe c wide" d="M34.7 82 Q43 85 50.4 85 M 85.3 82 Q 77 85 69.6 85"/><path class="stripe a" d="M34.6 86.2 Q43 89.2 50.4 89.2 M 85.4 86.2 Q 77 89.2 69.6 89.2"/><path class="stripe b wide" d="M35.3 96.5 Q43 99.4 50.9 99.6 M 84.7 96.5 Q 77 99.4 69.1 99.6"/><path class="shade" d="M79.5 59.5 Q88.5 79 83.7 102 Q80.5 102.8 77 103.2 Q81.5 80 75.5 56 Z"/><path class="drawstring" d="M55.4 53.6 q-1.2 5.4 .4 9.6 M64.6 53.6 q1.2 5.4 -.4 9.6"/><circle class="string-end" cx="55.8" cy="63.8" r=".9"/><circle class="string-end" cx="64.2" cy="63.8" r=".9"/></g>')}
     <!-- Salty: hi-vis vest and a tool belt -->
     ${s("salty",`<g class="vest"><path d="M40.5 59.5 Q46 54 52.5 51.5 L51 72 Q50 88 51.5 103.6 Q43 103.4 36.3 102 Q31.5 79 40.5 59.5 Z"/><path d="M79.5 59.5 Q74 54 67.5 51.5 L69 72 Q70 88 68.5 103.6 Q77 103.4 83.7 102 Q88.5 79 79.5 59.5 Z"/><path class="vest-tape" d="M45.4 56.6 Q42 78 44 92 M74.6 56.6 Q78 78 76 92 M35.8 84.9 Q43 87 50.2 87.2 M84.2 84.9 Q77 87 69.8 87.2"/><rect class="name-patch" x="45.6" y="63.2" width="4.8" height="3.2" rx=".6"/><path class="name-line" d="M46.5 64.8 h3"/><path class="vest-edge" d="M52.5 51.5 L51 72 Q50 88 51.5 103.6 M67.5 51.5 L69 72 Q70 88 68.5 103.6"/><path class="shade" d="M79.5 59.5 Q88.5 79 83.7 102 Q80.5 102.8 77 103.2 Q81.5 80 75.5 56 Z"/></g><g class="toolbelt"><path class="belt" d="M34.9 92 Q60 99.5 85.1 92 L85 97.4 Q60 105 35.2 97.4 Z"/><path class="belt-stitch" d="M35.6 93.6 Q60 101 84.4 93.6"/><rect class="buckle" x="56.6" y="95.6" width="6.8" height="5.4" rx="1" fill="${a}"/><path class="pouch" d="M40 95.2 l8.5 1.7 l-.3 8 q-4.6 1 -8.4 -1.3 z"/><path class="hammer-grip" d="M76.5 96.5 V108"/><path class="hammer-head" d="M72 92.6 h8.6 v3.6 h-4 l-1.2 1.4 h-3.4 z"/></g>`)}
@@ -115,17 +116,18 @@
     <!-- Eldritch: a clock face that runs backwards -->
     ${s("eldritch",'<g class="clock"><circle class="clock-rim" cx="60" cy="76" r="13.8"/><path class="clock-ticks" d="M60.0 65.1 L60.0 62.8 M65.5 66.6 L66.2 65.3 M69.4 70.5 L70.7 69.8 M70.9 76.0 L73.2 76.0 M69.4 81.5 L70.7 82.1 M65.5 85.4 L66.2 86.7 M60.0 86.9 L60.0 89.2 M54.6 85.4 L53.9 86.7 M50.6 81.5 L49.3 82.2 M49.1 76.0 L46.8 76.0 M50.6 70.5 L49.3 69.8 M54.5 66.6 L53.8 65.3"/><g class="clock-hand"><path d="M60 62.4 l1.9 4 h-3.8 z"/></g></g>')}
     <g class="rune-mark" transform="translate(52 68)" fill="none">
-      ${f.map(c=>`<path class="only ${c} under" d="${r[c]}"/>`).join("")}
-      ${f.map(c=>`<path class="only ${c}" d="${r[c]}"/>`).join("")}
+      ${y.map(c=>`<path class="only ${c} under" d="${e[c]}"/>`).join("")}
+      ${y.map(c=>`<path class="only ${c}" d="${e[c]}"/>`).join("")}
     </g>
 
     <!-- fists: the outer group is the temperament's pose, the inner one floats -->
     <g class="arm left"><g class="fist left">
+      ${s("crashout",'<g class="flame fi l"><path class="f-out" d="M14.5 66 q-4 -8 1.5 -13 q0 4.4 3 4.6 q-.6 -7 5 -10 q-1 5.6 3 8 q1.6 -2.4 1.2 -4.6 q5 5 2.6 12 z"/><path class="f-in" d="M18.5 61 q-1.6 -3.6 1 -6 q.4 2.4 2.2 2.6 q.2 -3.2 2.6 -4.6 q-.2 3.6 2.4 5.6 z"/></g>')}
       ${s("stack",'<path class="stick" d="M41 84 L24 68"/><path class="stick-hand" d="M38.6 80.4 q2 -2.6 4 -.6 q1.6 2.2 -.8 4.2 q-2.4 1.4 -3.8 -.6 q-.8 -1.6 .6 -3 z"/>')}
       ${s("meemaw",'<path class="bag-strap" d="M17.4 68 Q14 78 18.6 85.4 M28.6 68 Q32 78 27.4 85.4"/>')}
       ${s("bard",'<g class="lute"><path class="lute-neck" d="M27.5 79 L13.5 56"/><path class="lute-head" d="M13.5 56 l-2.4 -2"/><path class="lute-peg" d="M14.6 53.6 l2.2 -1.4 M10.8 56.4 l-2.2 1.4 M12 52.2 l1 -2.2"/><ellipse class="lute-body" cx="29" cy="82.5" rx="6.8" ry="8.6" transform="rotate(-31 29 82.5)"/><circle class="lute-hole" cx="28.4" cy="81.4" r="2.1"/><path class="lute-string" d="M30.6 86 L13.8 56.4 M32 85 L14.6 55.6"/><path class="gloss" d="M24.6 80 q-.6 -3 1.6 -5.2"/></g>')}
-      <path class="st" d="M14 70 q-2 -9 7 -12 q9 -1 11 7 q1 9 -7 11 q-9 2 -11 -6 z" fill="${h}"/>
-      <path d="M14 70 q-2 -9 7 -12 q9 -1 11 7 q1 9 -7 11 q-9 2 -11 -6 z" fill="${o}"/>
+      <path class="st" d="M14 70 q-2 -9 7 -12 q9 -1 11 7 q1 9 -7 11 q-9 2 -11 -6 z" fill="${r}"/>
+      <path d="M14 70 q-2 -9 7 -12 q9 -1 11 7 q1 9 -7 11 q-9 2 -11 -6 z" fill="${p}"/>
       <path d="M16.5 66 q1 -5.5 6 -6.5 q-2.5 3 -2.5 8 z" fill="#fff" opacity=".1"/>
       <path class="edge-hi" d="M16.6 61.4 q2.8 -3 7.4 -3.2"/>
       <path class="rim kick" d="M31.8 64 q1.6 6.4 -3.4 10.2" fill="none"/>
@@ -137,12 +139,13 @@
       ${s("righteous",`<g class="shield" transform="translate(-2.5 5.5)"><path d="M11 58 L35 58 L35 70 Q34 80 23 85 Q12 80 11 70 Z" fill="${a}" stroke="#6b4d18" stroke-width="1.1" stroke-linejoin="round"/><path d="M14.2 61.2 L31.8 61.2 L31.8 70 Q31.2 77.2 23 81.2 Q14.8 77.2 14.2 70 Z" class="shield-face"/><path d="M23 64.5 V77 M18.5 69 L23 64.5 L27.5 69" class="shield-rune"/><path class="gloss-fill" d="M14.2 61.2 L21.5 61.2 L14.2 71.5 Z"/></g>`)}
     </g></g>
     <g class="arm right"><g class="fist right">
+      ${s("crashout",'<g class="flame fi r"><path class="f-out" d="M105.5 66 q4 -8 -1.5 -13 q0 4.4 -3 4.6 q.6 -7 -5 -10 q1 5.6 -3 8 q-1.6 -2.4 -1.2 -4.6 q-5 5 -2.6 12 z"/><path class="f-in" d="M101.5 61 q1.6 -3.6 -1 -6 q-.4 2.4 -2.2 2.6 q-.2 -3.2 -2.6 -4.6 q.2 3.6 -2.4 5.6 z"/></g>')}
       ${s("righteous",`<g class="lance"><path d="M97 78 V24" stroke="#6f5a3c" stroke-width="2.2" stroke-linecap="round"/><path d="M96.5 76 V26" stroke="#a88c5e" stroke-width=".6" stroke-linecap="round"/><path class="pennant" d="M98 25 L113 29 L98 34 Z"/><path d="M97 24 l-2.4 -6 l2.4 -4.5 l2.4 4.5 z" fill="${a}"/></g>`)}
       ${s("narrator",'<g class="quill"><path class="vane" d="M109 38 Q100.5 45 100.6 57 Q107 52 109.6 44 Q110.3 40.5 109 38 Z"/><path class="shaft" d="M97.5 67.5 L109 38"/></g>')}
       ${s("meemaw",'<g class="yarn"><path class="needle" d="M92.6 49.6 l11.4 9.4 M105.8 49.4 l-10.6 10.6"/><circle class="needle-end" cx="92.6" cy="49.6" r="1"/><circle class="needle-end" cx="105.8" cy="49.4" r="1"/><circle class="ball" cx="99" cy="56" r="5.2"/><path class="wrap" d="M94.6 54 q4.4 -3.4 8.8 0 M94 57 q5 -3 10 .2 M96.4 51.8 q-1.4 4.4 1.2 8.8 M100.4 51 q2.4 4.6 .4 9.8"/></g>')}
       ${s("salty",'<g class="thermos" transform="translate(0 7.5)"><rect class="thermos-cup" x="95.3" y="38.6" width="7.4" height="5.6" rx="1.4"/><rect class="thermos-body" x="94.4" y="43.4" width="9.2" height="20" rx="2"/><path class="thermos-band" d="M94.4 48.5 h9.2 M94.4 58.5 h9.2"/><path class="gloss" d="M96.4 45.5 v16"/></g>')}
-      <path class="st" d="M106 70 q2 -9 -7 -12 q-9 -1 -11 7 q-1 9 7 11 q9 2 11 -6 z" fill="${h}"/>
-      <path d="M106 70 q2 -9 -7 -12 q-9 -1 -11 7 q-1 9 7 11 q9 2 11 -6 z" fill="${o}"/>
+      <path class="st" d="M106 70 q2 -9 -7 -12 q-9 -1 -11 7 q-1 9 7 11 q9 2 11 -6 z" fill="${r}"/>
+      <path d="M106 70 q2 -9 -7 -12 q-9 -1 -11 7 q-1 9 7 11 q9 2 11 -6 z" fill="${p}"/>
       <path class="edge-hi" d="M90.6 61.4 q2.8 -3 7.4 -3.4"/>
       ${s("stack",'<g class="mitten"><path d="M107.5 70.5 q2.4 -10.6 -8.2 -14.2 q-10.6 -1.2 -13 8.3 q-1.2 10.6 8.2 13 q10.6 2.4 13 -7.1 z"/><path class="stitches" d="M89 61 l3 2.4 M93.4 58.4 l2 3.2 M98.6 58 l.6 3.6 M88 74.5 l3.2 -1.8"/><path class="mitten-cuff" d="M88.6 75.6 q5.6 4.8 14.6 1.2"/></g>')}
       <path d="M101 62 q-4 -2 -8 0 M102.5 67 q-3 -1.4 -6 -.4" class="crack"/>
@@ -159,15 +162,16 @@
 
     <!-- head -->
     <g class="look" transform="translate(0 3.5)"><g class="head">
-      ${s("cheeky",`<g class="ears"><path class="ear" d="M46 24 Q34 14.5 21.5 12.5 Q26.5 27 44 38.5 Z" fill="${h}"/><path d="M42.5 27.6 Q35 21 27.6 18.4 Q32 27.6 42.4 34.6 Z" class="ear-in"/><path class="ear" d="M74 24 Q86 14.5 98.5 12.5 Q93.5 27 76 38.5 Z" fill="${d}"/><path d="M77.5 27.6 Q85 21 92.4 18.4 Q88 27.6 77.6 34.6 Z" class="ear-in"/></g>`)}
+      ${s("crashout",'<g class="flame crown"><path class="f-out" d="M44.5 27 q-6 -9 -.5 -17 q.4 5.6 4 6.6 q-2.4 -9.6 5 -15.6 q-1.4 7.6 3.6 10.6 q1 -6 5.4 -9.6 q-.6 6.6 4 10 q2 -3 1.4 -6.4 q8 7 4 16 q2.6 -1 3.4 -4 q3 5.4 -.8 9.4 z"/><path class="f-in" d="M50.5 23 q-3 -5 0 -9.6 q.6 3.4 3 4 q-.6 -5.6 3.6 -9 q-.4 5 3 7.4 q1.4 -3 3.6 -4.6 q-.4 4.4 2.6 6.6 q1.4 -1.6 1.2 -3.6 q4 4.4 1.6 9 z"/></g>')}
+      ${s("cheeky",`<g class="ears"><path class="ear" d="M46 24 Q34 14.5 21.5 12.5 Q26.5 27 44 38.5 Z" fill="${r}"/><path d="M42.5 27.6 Q35 21 27.6 18.4 Q32 27.6 42.4 34.6 Z" class="ear-in"/><path class="ear" d="M74 24 Q86 14.5 98.5 12.5 Q93.5 27 76 38.5 Z" fill="${h}"/><path d="M77.5 27.6 Q85 21 92.4 18.4 Q88 27.6 77.6 34.6 Z" class="ear-in"/></g>`)}
       ${s("wicked",'<g class="horns"><path d="M49 22 Q38 18 38 4 Q45 13 56 18 Z"/><path d="M71 22 Q82 18 82 4 Q75 13 64 18 Z"/><path class="horn-tip" d="M38.5 9.5 Q38 7 38 4 Q40 7 42.3 9.6 Z"/><path class="horn-tip" d="M81.5 9.5 Q82 7 82 4 Q80 7 77.7 9.6 Z"/><path class="horn-ridge" d="M40.2 12.4 l3.4 -1.4 M42.8 15.8 l3.8 -1.8 M46.6 18.6 l3.2 -1.8 M79.8 12.4 l-3.4 -1.4 M77.2 15.8 l-3.8 -1.8 M73.4 18.6 l-3.2 -1.8"/></g>')}
-      ${s("eldritch",`<g class="mantle"><path d="M44.5 30 Q34 9 51 3.6 Q60 .8 69 3.6 Q86 9 75.5 30 Z" fill="${d}"/><path class="gloss" d="M47 11 Q50 6 56 4.8"/><path class="mantle-vein" d="M50 6 q-5 6 -4 15 M70 6 q5 6 4 15 M60 2.5 v9"/></g>`)}
+      ${s("eldritch",`<g class="mantle"><path d="M44.5 30 Q34 9 51 3.6 Q60 .8 69 3.6 Q86 9 75.5 30 Z" fill="${h}"/><path class="gloss" d="M47 11 Q50 6 56 4.8"/><path class="mantle-vein" d="M50 6 q-5 6 -4 15 M70 6 q5 6 4 15 M60 2.5 v9"/></g>`)}
       ${s("stack",'<g class="goblin-ear"><path d="M47 25.5 Q37.5 21.6 28.6 23.4 Q31.4 25.4 32.2 26.6 L31 27.2 Q38 31.6 47 34.5 Z"/><path class="ear-in" d="M45 27.6 Q39 25.2 33.8 25.6 Q38.6 29.6 45 32 Z"/><circle class="ear-ring" cx="36.6" cy="30.6" r="1.5"/></g>')}
       ${s("meemaw",'<path class="cig" d="M76.5 29.5 L87 24.6"/><path class="cig-filter" d="M76.5 29.5 L79.6 28"/>')}
       ${s("sage",'<path class="beard" d="M48.4 38.5 Q60 43 71.6 38.5 Q71.6 45.6 67 49 Q62.6 52 60 59 Q57.4 52 53 49 Q48.4 45.6 48.4 38.5 Z"/><path class="beard-line" d="M55.4 45 q.4 3.4 2 5.8 M60 45.5 v8.5 M64.6 45 q-.4 3.4 -2 5.8"/>')}
 
-      <path class="st" d="M42 40 q-2 -16 10 -21 q8 -3 16 0 q12 5 10 21 q-18 7 -36 0 z" fill="${h}"/>
-      <path d="M42 40 q-2 -16 10 -21 q8 -3 16 0 q12 5 10 21 q-18 7 -36 0 z" fill="${o}"/>
+      <path class="st" d="M42 40 q-2 -16 10 -21 q8 -3 16 0 q12 5 10 21 q-18 7 -36 0 z" fill="${r}"/>
+      <path d="M42 40 q-2 -16 10 -21 q8 -3 16 0 q12 5 10 21 q-18 7 -36 0 z" fill="${p}"/>
       <path class="edge-hi" d="M49.6 20.4 q5.2 -2.6 10.4 -2.6 q5.2 0 10.4 2.6"/>
       <path class="rim under" d="M47 41.6 q13 4 26 0" fill="none"/>
       <path class="hat-shade" d="M43.4 27 Q60 22.5 76.6 27 L77.3 31 Q60 26 42.7 31 Z"/>
@@ -181,13 +185,14 @@
 
       ${s("stack",'<g class="eyeholes"><ellipse cx="52" cy="33" rx="5.6" ry="4.2"/><ellipse cx="68" cy="33" rx="5.2" ry="3.8"/></g>')}
       ${s("meemaw",'<g class="cat-eyes"><path class="lens" d="M45.2 28.2 L56.8 30.6 Q57.2 36.6 52 36.9 Q47.4 36.7 47 32.2 Z M74.8 28.2 L63.2 30.6 Q62.8 36.6 68 36.9 Q72.6 36.7 73 32.2 Z"/></g>')}
-      ${s("crashout",'<g class="mask"><path class="knit" fill-rule="evenodd" d="M41.2 40.6 q-2.2 -17 10.6 -22.2 q8.2 -3 16.4 0 q12.8 5.2 10.6 22.2 q-.4 2.6 -1.6 4.4 q-17.2 5.4 -34.4 0 q-1.2 -1.8 -1.6 -4.4 z M48 25.8 h24 q4 0 4 4 v3.4 q0 4 -4 4 h-24 q-4 0 -4 -4 v-3.4 q0 -4 4 -4 z"/><path class="rib" d="M52 18.8 v6.4 M56 17.8 v7.4 M60 17.5 v7.7 M64 17.8 v7.4 M68 18.8 v6.4 M46 41.4 v3.6 M50 42.6 v3.6 M55 43.6 v3.6 M60 43.9 v3.7 M65 43.6 v3.6 M70 42.6 v3.6 M74 41.4 v3.6"/><path class="hole-rim" d="M48 25.8 h24 q4 0 4 4 v3.4 q0 4 -4 4 h-24 q-4 0 -4 -4 v-3.4 q0 -4 4 -4 z"/><path class="gloss" d="M46.5 25 q2.2 -4.2 7 -5.8"/></g>')}
+      ${s("crashout",'<path class="rage-crease" d="M46.6 38.2 q3 1.6 6.2 1 M73.4 38.2 q-3 1.6 -6.2 1 M58.4 35 q1.6 1 3.2 0"/>')}
       <g class="eye-sockets"><ellipse cx="52" cy="33.2" rx="5.2" ry="3.3"/><ellipse cx="68" cy="33.2" rx="5.2" ry="3.3"/></g>
       <circle class="eye-glow" cx="52" cy="33.2" r="7.5" fill="url(#${l}-glow)"/>
       <circle class="eye-glow" cx="68" cy="33.2" r="7.5" fill="url(#${l}-glow)"/>
       <g class="eyes">
         <rect class="eye" x="48.5" y="31.5" width="7" height="3.4" rx="1.7"/>
         <rect class="eye" x="64.5" y="31.5" width="7" height="3.4" rx="1.7"/>
+        <path class="eye only crashout" d="M49.7 27.4 A5.1 5.1 0 0 0 57.5 32.7 Z"/><path class="eye only crashout" d="M70.3 27.4 A5.1 5.1 0 0 1 62.5 32.7 Z"/>
         <g class="eye-glints"><rect x="49.9" y="32.4" width="1.9" height=".9" rx=".45"/><rect x="66.1" y="32.4" width="1.9" height=".9" rx=".45"/></g>
       </g>
       <!-- mini Golemite reactions: happy ^ ^ eyes and dizzy x x eyes -->
@@ -209,7 +214,7 @@
         <g class="only meemaw"><path d="M48 26.6 q3.8 -2.2 7.5 -.2"/><path d="M64.5 26.4 q3.8 -2 7.5 .2"/></g>
         <g class="only don"><path d="M48 28.2 l7.5 -.4"/><path d="M64.5 27.2 q3.8 -1.8 7.5 .6"/></g>
         <g class="only narrator"><path d="M48 28.4 h7.5"/><path d="M63.8 25.4 q4 -2.6 8 .5"/></g>
-        <g class="only crashout"><path d="M47.6 27.8 l8.4 2.4"/><path d="M72.4 27.8 l-8.4 2.4"/></g>
+        <g class="only crashout"><path class="scowl" d="M45.2 24.3 L58.3 30.4 L57.8 32.9 Z"/><path class="scowl" d="M74.8 24.3 L61.7 30.4 L62.2 32.9 Z"/></g>
         <g class="only stoner"><path d="M48 28.4 q3.8 -2.2 7.5 -.2"/><path d="M64.5 28.2 q3.8 -2 7.5 .2"/></g>
       </g>
       <!-- and a mouth, carved until it speaks -->
@@ -227,13 +232,14 @@
         <path class="only salty" d="M55.5 39.2 q3 -1.6 8.5 -.6"/>
         <path class="only don" d="M56.5 39.6 q3.5 1.3 7 -.2"/>
         <path class="only narrator" d="M57.8 38.8 q2.2 -1 4.4 0"/>
-        <path class="only crashout" d="M56.5 40.4 h7"/>
+        <g class="only crashout"><path class="snarl" d="M51.4 37.6 l-1.8 2 M68.6 37.6 l1.8 2"/><path class="grit" d="M51.9 39 Q52 37 54.6 37.2 Q60 36.4 65.4 37.2 Q68 37 68.1 39 Q68.3 41.5 65.8 41.6 Q60 42.3 54.2 41.6 Q51.7 41.5 51.9 39 Z"/><path class="grit-line" d="M54.7 37.3 v4.3 M57.4 37 v4.9 M60 36.9 v5.1 M62.6 37 v4.9 M65.3 37.3 v4.3 M52 39.4 q8 .9 16 0"/></g>
         <path class="only stoner fill" d="M54.6 37.6 Q60 39.2 65.4 37.6 Q64.4 41.4 60 41.4 Q55.6 41.4 54.6 37.6 Z"/>
         <path class="only meemaw lips" d="M55.4 37.6 q2.3 -1.1 4.6 -.1 q2.3 -1 4.6 .1 q-4.6 4.8 -9.2 0 z"/>
       </g>
       ${s("don",'<path class="tache" d="M54.2 37.2 q2.9 -1.8 5.8 -.2 q2.9 -1.6 5.8 .2 q-2.9 1.1 -5.8 .2 q-2.9 .9 -5.8 -.2 z"/><g class="cigar"><path class="smoke" d="M73.8 39.4 q2.4 -2.6 .6 -5.4 q-1.8 -2.8 .8 -5.6"/><path class="leaf" d="M64 39.6 L72.6 41.5"/><path class="band" d="M66.6 40.2 l1.4 .3"/><circle class="ember" cx="73" cy="41.6" r="1.2"/></g>')}
       ${s("narrator",`<g class="hair"><path d="M43.4 29 Q42.6 24.5 45.6 21.4 Q45.4 25.4 46.4 28.6 Z M76.6 29 Q77.4 24.5 74.4 21.4 Q74.6 25.4 73.6 28.6 Z"/><path d="M46.5 21.6 Q52 15.4 60.5 15.7 Q69.5 15.5 73.8 22 Q66 18.4 58 19.3 Q51.5 19.8 46.5 21.6 Z"/><path class="parting" d="M56 16.6 q-2.2 1.6 -3.4 3.6"/></g><g class="monocle"><circle class="glass" cx="68" cy="33.2" r="5.5"/><circle cx="68" cy="33.2" r="5.5" fill="none" stroke="${a}" stroke-width="1.1"/><path class="glint" d="M64.9 31 l1.8 -1.6"/><path class="monocle-chain" d="M72.8 36.2 Q77.5 43 74.8 50"/></g>`)}
       ${s("stoner",'<g class="lids"><path d="M47.5 30.6 h9 v2.5 q-4.5 -1.3 -9 0 z M63.5 30.6 h9 v2.5 q-4.5 -1.3 -9 0 z"/><path class="lid-line" d="M47.5 33.1 q4.5 -1.3 9 0 M63.5 33.1 q4.5 -1.3 9 0"/><path class="eye-bag" d="M48.8 36.4 q3.2 1.2 6.4 0 M64.8 36.4 q3.2 1.2 6.4 0"/></g><g class="joint"><path class="smoke" d="M46.2 40.8 q-2.6 -2.4 -1 -5.4 q1.8 -3 -.8 -5.8"/><path class="paper" d="M55.4 39.8 L47.8 42.5"/><circle class="ember" cx="47.3" cy="42.7" r=".95"/></g>')}
+      ${s("crashout",'<g class="lava under"><path d="M60 24 l-1.2 -2.4 l1.4 -2.2 M52.2 19.6 l1.2 2 M43.4 33.6 l1.2 2.6 l-.6 2 M76.6 33.6 l-1.2 2.6 l.6 2 M48 42 l2 -1 M72 42 l-2 -1"/></g><g class="lava"><path d="M60 24 l-1.2 -2.4 l1.4 -2.2 M52.2 19.6 l1.2 2 M43.4 33.6 l1.2 2.6 l-.6 2 M76.6 33.6 l-1.2 2.6 l.6 2 M48 42 l2 -1 M72 42 l-2 -1"/></g><g class="embers"><circle class="ember e0" cx="31" cy="34" r="0.9"/><circle class="ember e1" cx="91" cy="36" r="0.8"/><circle class="ember e2" cx="26" cy="24" r="0.6"/><circle class="ember e3" cx="96" cy="12" r="0.7"/><circle class="ember e0" cx="70" cy="2" r="0.7"/><circle class="ember e1" cx="49" cy="0" r="0.6"/><circle class="ember e2" cx="101" cy="30" r="0.6"/><circle class="ember e3" cx="20" cy="44" r="0.7"/></g><path class="vein" d="M67.2 19 l1.8 1.8 l-1 1.6 M69 20.8 l2 -.4"/><g class="anger-mark"><path d="M80.5 13.4 q2.4 .4 2.6 -2.2 M85.9 11.2 q-.4 2.4 2.2 2.6 M88.1 16.6 q-2.4 -.4 -2.6 2.2 M82.7 18.8 q.4 -2.4 -2.2 -2.6"/></g>')}
       ${s("gruff",'<path class="scar" d="M69.5 25.5 l-1.5 4.5 M68.8 36 l-1.3 3.6"/>')}
       ${s("hype",'<g class="blush"><ellipse cx="47.2" cy="37.2" rx="2" ry="1.1"/><ellipse cx="72.8" cy="37.2" rx="2" ry="1.1"/></g>')}
       ${s("sage",'<g class="specs" fill="none"><circle class="glass" cx="52" cy="33.2" r="5.2"/><circle class="glass" cx="68" cy="33.2" r="5.2"/><path d="M57.2 32.6 q2.8 -1.6 5.6 0"/><path class="glint" d="M48.8 31 l1.8 -1.6 M64.8 31 l1.8 -1.6"/></g><path class="tache" d="M60 37.4 Q56.4 35.8 52.6 39.8 Q57 40.8 60 38.8 Q63 40.8 67.4 39.8 Q63.6 35.8 60 37.4 Z"/><g class="crown-crystals"><path class="crystal" d="M60 6.5 l3.6 6.5 l-3.6 6 l-3.6 -6 z"/><path class="facet-lo" d="M60 6.5 l3.6 6.5 l-3.6 6 z"/><path class="crystal" d="M51.5 13 l2.4 4 l-2.4 3.6 l-2.4 -3.6 z"/><path class="facet-lo" d="M51.5 13 l2.4 4 l-2.4 3.6 z"/><path class="crystal" d="M68.5 13 l2.4 4 l-2.4 3.6 l-2.4 -3.6 z"/><path class="facet-lo" d="M68.5 13 l2.4 4 l-2.4 3.6 z"/></g>')}
@@ -258,4 +264,4 @@
     </g></g>
   </g>
   <g class="zz"><text x="84" y="22">z</text><text x="92" y="13" font-size="8">z</text></g>
-</svg>`}function L(t,e=document){for(let l of e.querySelectorAll(".golem:not([data-fixed])"))l.dataset.t=t}window.Golem={golemSvg:m,runeSvg:x,dressGolems:L,RUNE_PATHS:r};})();
+</svg>`}function x(t,o=document){for(let l of o.querySelectorAll(".golem:not([data-fixed])"))l.dataset.t=t}window.Golem={golemSvg:f,runeSvg:q,dressGolems:x,RUNE_PATHS:e};})();
