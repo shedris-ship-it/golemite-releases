@@ -13,6 +13,15 @@
   var tierOf = function (r) { return r.adult ? "adult" : r.plus ? "plus" : "free"; };
   var TIER_NAME = { free: "Free", plus: "Golemite Plus", adult: "Plus, 18+" };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Move a lit patch of the map to x, y (in #main's own coordinates) and keep its lines on the ground's lines.
+  var litMap = function (node, x, y) {
+    var h = node.offsetWidth / 2 || 280;
+    var pos = (h - x).toFixed(1) + "px " + (h - y).toFixed(1) + "px, 50% 50%";
+    node.style.display = "";
+    node.style.transform = "translate(" + (x - h).toFixed(1) + "px," + (y - h).toFixed(1) + "px)";
+    node.style.webkitMaskPosition = pos;
+    node.style.maskPosition = pos;
+  };
 
   function el(tag, attrs, html) {
     var n = document.createElement(tag);
@@ -706,6 +715,9 @@
       var WIDE = { demo: 1, characters: 1, price: 1, end: 1 };
       var secs = all("#main > section").slice(1);
       var tlen = 0, tcur = 0, tgoal = 0, stops = [], journey = false, mainTop = 0;
+      // the map's lines light up round the walker (and round the pointer, further down)
+      var walkLit = el("i", { class: "map-lit", "aria-hidden": "true", style: "display:none" });
+      mainEl.insertBefore(walkLit, mainEl.firstChild);
       var walker = byId("buddy");
       var lenAtY = function (y) {
         var lo = 0, hi = tlen;
@@ -727,6 +739,7 @@
           if (walker.parentNode !== document.body) document.body.appendChild(walker);
           walker.classList.remove("walker", "moving");
           walker.style.transform = "";
+          walkLit.style.display = "none";
           placeOrbit();
           return;
         }
@@ -820,7 +833,7 @@
             '<svg class="icon"><use href="#' + (MARK[p.sec.id] || "i-sparkle") + '"/></svg>');
           // behind it: a pool of light and the chapter's number, both waking with the stone
           var no = (stops.length < 10 ? "0" : "") + stops.length;
-          var glade = el("div", { class: "glade", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px" });
+          var glade = el("div", { class: "glade", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;--gx:" + (380 - sx).toFixed(0) + "px;--gy:" + (380 - sy).toFixed(0) + "px" });
           var numeral = el("div", { class: "chapter", style: "left:" + sx.toFixed(0) + "px;top:" + sy.toFixed(0) + "px;scale:" + Math.max(0.6, kk).toFixed(2) }, no);
           scenery.appendChild(glade);
           scenery.appendChild(numeral);
@@ -850,6 +863,7 @@
         var pt = lit.getPointAtLength(tcur), ahead = lit.getPointAtLength(Math.min(tlen, tcur + 30));
         var lean = Math.max(-9, Math.min(9, (ahead.x - pt.x) * 0.45));
         walker.style.transform = "translate(" + pt.x.toFixed(1) + "px," + pt.y.toFixed(1) + "px)";
+        litMap(walkLit, pt.x, pt.y - 40);
         walker.style.setProperty("--lean", lean.toFixed(1) + "deg");
         stops.forEach(function (st) {
           var on = st.at <= tcur + 2;
@@ -946,10 +960,21 @@
   }
 
   // ---- they keep an eye on the pointer, and a torch follows it ----
+  var pointLit = null, lastPX = -1, lastPY = -1;
+  var pointMap = function () {
+    if (!pointLit || lastPX < 0) return;
+    var b = pointLit.parentNode.getBoundingClientRect();
+    litMap(pointLit, lastPX - b.left, lastPY - b.top);
+  };
   var fine = !reduce && window.matchMedia && window.matchMedia("(pointer: fine)").matches;
   if (fine) {
     var lamp = el("div", { class: "lamp", "aria-hidden": "true" });
     document.body.appendChild(lamp);
+    if (byId("main")) {
+      pointLit = el("i", { class: "map-lit pointer", "aria-hidden": "true", style: "display:none" });
+      byId("main").insertBefore(pointLit, byId("main").firstChild);
+      window.addEventListener("scroll", pointMap, { passive: true });
+    }
     var eyeWait = false;
     window.addEventListener("pointermove", function (e) {
       if (eyeWait) return;
@@ -958,6 +983,8 @@
         eyeWait = false;
         lamp.style.setProperty("--px", e.clientX + "px");
         lamp.style.setProperty("--py", e.clientY + "px");
+        lastPX = e.clientX; lastPY = e.clientY;
+        pointMap();
         watchers.forEach(function (g) {
           var b = g.getBoundingClientRect();
           if (!b.width || b.bottom < 0 || b.top > window.innerHeight) return;

@@ -942,7 +942,7 @@ html.journey :is(.j-l, .j-r) .talk-grid, html.journey :is(.j-l, .j-r) .news-row 
     radial-gradient(1100px 620px at 50% calc(100% - 520px), rgba(255, 140, 50, .11), transparent 70%),
     linear-gradient(180deg, transparent 0, rgba(40, 70, 110, .10) 14%, rgba(40, 90, 60, .10) 40%, rgba(70, 50, 110, .09) 66%, rgba(110, 60, 30, .10) 93%, transparent 100%); }
 #main::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: .085;
-  background: url("../img/contours.svg") 50% 0 / 1200px 1200px;
+  background: url("../img/contours.svg") 0 0 / 1200px 1200px;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 700px, #000 calc(100% - 500px), transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0, #000 700px, #000 calc(100% - 500px), transparent 100%); }
 .kicker[data-no]::after { content: attr(data-no); order: -1; font: 640 15px var(--display); letter-spacing: .02em; color: var(--text); opacity: .9; }
@@ -955,3 +955,16 @@ html.journey :is(.j-l, .j-r) .talk-grid, html.journey :is(.j-l, .j-r) .news-row 
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, .07); transition: -webkit-text-stroke-color 1.2s, translate 1.2s var(--ease); }
 .chapter.on { -webkit-text-stroke-color: color-mix(in srgb, var(--rune) 38%, transparent); translate: -50% -124%; }
 @media print { #main::before, #main::after { display: none; } }
+
+/* the map lights up: round the walker, round the pointer, and for good round every stone that has been reached */
+.map-lit, .glade::after { background: var(--hot);
+  -webkit-mask-image: url("../img/contours.svg"), radial-gradient(closest-side, #000 10%, transparent);
+  mask-image: url("../img/contours.svg"), radial-gradient(closest-side, #000 10%, transparent);
+  -webkit-mask-size: 1200px 1200px, 100% 100%; mask-size: 1200px 1200px, 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.map-lit { position: absolute; left: 0; top: 0; width: 620px; height: 620px; z-index: -1; pointer-events: none; opacity: .55; will-change: transform; }
+.map-lit.pointer { width: 420px; height: 420px; opacity: .4; }
+.glade::after { content: ""; position: absolute; inset: 0; opacity: .5;
+  -webkit-mask-position: var(--gx) var(--gy), 50% 50%; mask-position: var(--gx) var(--gy), 50% 50%; }
+@media print { .map-lit { display: none !important; } }
